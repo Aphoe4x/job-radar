@@ -2,333 +2,824 @@
 $jobs = json_decode(file_get_contents(base_path('out/all.json')), true) ?: [];
 $keep = ['family', 'title', 'company', 'location', 'url', 'posted', 'source', 'level', 'region', 'score', 'ageDays'];
 $page = array_map(fn ($j) => array_intersect_key($j ?? [], array_flip($keep)), $jobs);
-$esc = fn ($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
-$famLabel = fn ($f) => match ($f) { 'ai' => 'AI / ML engineering', 'fullstack' => 'Full-stack', 'frontend' => 'Frontend', 'backend' => 'Backend', 'wordpress' => 'WordPress', default => $f };
-$famCount = []; foreach ($jobs as $j) $famCount[$j['family'] ?? 'backend'] = ($famCount[$j['family'] ?? 'backend'] ?? 0) + 1;
-$regCount = []; foreach ($jobs as $j) $regCount[$j['region'] ?? 'check'] = ($regCount[$j['region'] ?? 'check'] ?? 0) + 1;
+$famLabel = fn ($f) => match ($f) {
+    'ai' => 'AI / ML',
+    'fullstack' => 'Full-stack',
+    'frontend' => 'Frontend',
+    'backend' => 'Backend',
+    'wordpress' => 'WordPress',
+    default => $f,
+};
+$famCount = [];
+foreach ($jobs as $j) {
+    $famCount[$j['family'] ?? 'backend'] = ($famCount[$j['family'] ?? 'backend'] ?? 0) + 1;
+}
+$regCount = [];
+foreach ($jobs as $j) {
+    $regCount[$j['region'] ?? 'check'] = ($regCount[$j['region'] ?? 'check'] ?? 0) + 1;
+}
 $famOrder = ['ai', 'fullstack', 'frontend', 'backend', 'wordpress'];
-$regLabel = fn ($r) => match ($r) { 'africa' => 'Africa / Nigeria eligible', 'worldwide' => 'Worldwide', 'check' => 'Check region', 'no' => 'Region locked', default => $r };
+$regLabel = fn ($r) => match ($r) {
+    'africa' => 'Africa / Nigeria eligible',
+    'worldwide' => 'Worldwide',
+    'check' => 'Check region',
+    'no' => 'Region locked',
+    default => $r,
+};
+$updatedAt = @filemtime(base_path('out/all.json')) ?: time();
+$sources = [
+    ['Remotive', 'API'],
+    ['RemoteOK', 'API'],
+    ['Jobicy', 'API'],
+    ['Working Nomads', 'API'],
+    ['Himalayas', 'API'],
+    ['We Work Remotely', 'RSS'],
+    ['HN Who is hiring', 'Algolia'],
+    ['WordPress Jobs', 'RSS'],
+];
 @endphp
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Job radar — worldwide remote jobs for Nigeria-based applicants</title>
-  <meta name="description" content="Free worldwide-remote job radar for Nigeria-based applicants, built with PHP/Laravel. {{ count($jobs) }} active roles.">
+  <title>Job radar — remote jobs for Nigeria-based applicants</title>
+  <meta name="description" content="A free job radar for Nigeria-based applicants: worldwide-remote roles from public APIs, filtered and ranked. Built with PHP/Laravel.">
+  <meta name="theme-color" content="#f5f5f5">
+  <meta property="og:title" content="Job radar">
+  <meta property="og:description" content="Worldwide-remote roles filtered for Nigeria-based applicants. 36 active roles, updated from public APIs.">
+  <meta property="og:type" content="website">
   <style>
-    :root { color-scheme: light dark; }
+    :root {
+      color-scheme: light;
+      --bg: #f5f5f5;
+      --surface: #ffffff;
+      --ink: #161616;
+      --ink-2: #3f3f46;
+      --muted: #686868;
+      --border: #e8e8e8;
+      --divider: #f0f0f0;
+      --chip: #f5f5f5;
+      --accent: #0972d5;
+      --accent-2: #086ccc;
+      --tint: #eef8ff;
+      --ok: #187a42;
+      --ok-bg: #edf8f1;
+      --warn: #7a5a00;
+      --warn-bg: #fff8db;
+      --warn-bd: #f1dc8c;
+      --bad: #c4381f;
+      --bad-bg: #fff1ee;
+      --radius: 12px;
+      --mono: "SFMono-Regular", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+      --sans: "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
     body {
       margin: 0;
-      font-family: "Inter", "Segoe UI Variable", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #f4f5f7;
-      color: #1a1f2e;
-      line-height: 1.6;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-    header.hero {
-      position: relative;
-      overflow: hidden;
-      padding: 3.2rem 1.25rem 2.4rem;
-      text-align: center;
-      background: linear-gradient(135deg, #1e3a8a, #0ea5e9 40%, #6d28d9 110%);
-      color: #fff;
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px 80px; }
+
+    /* ---------- nav ---------- */
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245, 245, 245, 0.82);
+      backdrop-filter: saturate(1.4) blur(10px);
+      border-bottom: 1px solid var(--border);
     }
-    header.hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(520px 260px at 90% -10%, #fff3 4%, transparent 60%),
-        radial-gradient(420px 240px at 0% 110%, #bae6fd 3%, transparent 60%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100'%3E%3Ccircle cx='50' cy='20' r='8' fill='%23fff3' fill-opacity='0.55'/%3E%3Ccircle cx='180' cy='70' r='5' fill='%23fff3' fill-opacity='0.5'/%3E%3Ccircle cx='320' cy='20' r='6' fill='%23fff3' fill-opacity='0.6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-size: 100% auto;
-      opacity: 0.9;
-    }
-    header.hero .chip-grid {
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.45rem;
-      margin-top: 0.9rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
-    header.hero .chip {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.26);
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); }
+    .brand:hover { text-decoration: none; }
+    .logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--ink);
       color: #fff;
-      backdrop-filter: blur(8px);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .brand-text { font-weight: 600; letter-spacing: -0.02em; font-size: 0.95rem; }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 7px 11px;
+      border-radius: 8px;
+    }
+    .nav-links a:hover { color: var(--ink); background: #ececec; text-decoration: none; }
+    .nav-links a.ghost {
+      color: var(--ink);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .nav-links a.ghost:hover { background: #fafafa; }
+
+    /* ---------- hero ---------- */
+
+    .hero { text-align: center; padding: 64px 0 34px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 5px 11px;
+      border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 0.3rem 0.7rem;
-      font-size: 0.8rem;
+      background: var(--surface);
+    }
+    .hero h1 {
+      margin: 20px 0 0;
+      font-size: clamp(2.1rem, 5.2vw, 3.15rem);
+      line-height: 1.06;
+      letter-spacing: -0.045em;
       font-weight: 600;
     }
-    header.hero h1 {
-      margin: 0;
-      font-size: 2.9rem;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      background: linear-gradient(0deg, #fff -10%, #dbeafe 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      line-height: 1.05;
+    .lede {
+      max-width: 650px;
+      margin: 16px auto 0;
+      color: var(--muted);
+      font-size: 1.03rem;
+      line-height: 1.62;
     }
-    header.hero .tagline {
-      margin: 0.7rem auto 0;
-      max-width: 640px;
-      color: rgba(255, 255, 255, 0.88);
-      font-size: 1.05rem;
-    }
-    header.hero .meta {
-      margin-top: 0.75rem;
-      font-size: 0.85rem;
-      color: rgba(255, 255, 255, 0.7);
-    }
-    header.hero strong { color: #fff; }
-    main { max-width: 1180px; margin: 0 auto; padding: 2.5rem 1.25rem 3.5rem; }
-    section.card {
-      background: #fff;
-      border: 1px solid #e6eaef;
-      border-radius: 18px;
-      padding: 1.25rem 1.35rem;
-      margin-bottom: 1.6rem;
-      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03), 0 8px 24px rgba(16, 24, 40, 0.03);
-    }
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.75rem;
-    }
-    .stat {
-      background: #f6f8fa;
-      border: 1px solid #eaeef2;
-      border-radius: 12px;
-      padding: 0.9rem 1rem;
+    .lede b { color: var(--ink); font-weight: 600; }
+    .hero-actions {
       display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 26px;
+      flex-wrap: wrap;
     }
-    .stat .v { font-size: 1.35rem; font-weight: 700; color: #1a1f2e; }
-    .stat .k { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #57606a; font-weight: 600; }
-    .controls { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 0.75rem; }
-    .search-wrap { position: relative; flex: 1 1 260px; }
-    .search-wrap input {
-      width: 100%;
-      border: 1px solid #d0d7de;
-      border-radius: 12px;
-      padding: 0.5rem 0.75rem 0.5rem 2.6rem;
+
+    /* ---------- buttons ---------- */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       font: inherit;
-      color: #1a1f2e;
-      background: #fff;
-      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(24, 24, 27, 0.12);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.06s;
     }
-    .search-wrap input::placeholder { color: #8b949e; }
-    .search-wrap::before {
-      content: "\1F50E";
+    .btn:hover { background: #fafafa; text-decoration: none; }
+    .btn:active { transform: translateY(1px); }
+    .btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .btn.primary:hover { background: #000; }
+    .btn.small { padding: 7px 12px; font-size: 0.82rem; border-radius: 9px; }
+
+    /* ---------- metrics ---------- */
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 30px;
+    }
+    .metric {
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .metric .k {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .metric .v {
+      margin-top: 4px;
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .metric .s { font-size: 0.76rem; color: var(--muted); margin-top: 1px; }
+
+    /* ---------- sections ---------- */
+
+    .section { margin-top: 56px; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .section-head h2 {
+      font-size: 1.22rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      margin: 0;
+    }
+    .section-head .eyebrow { border: 0; background: none; padding: 0; }
+    .section-head .hint { font-size: 0.84rem; color: var(--muted); }
+
+    /* ---------- panel ---------- */
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(21, 18, 31, 0.04), 0 12px 40px rgba(21, 18, 31, 0.05);
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--divider);
+      background: #fcfcfc;
+    }
+    .search { position: relative; flex: 1 1 260px; }
+    .search svg {
       position: absolute;
-      left: 0.75rem;
+      left: 12px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 0.95rem;
+      color: var(--muted);
+      pointer-events: none;
     }
-    .search-wrap input:focus, select:focus { outline: 2px solid #1e6fb0; outline-offset: -1px; }
-    select {
+    .search input {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px 0 36px;
       font: inherit;
-      padding: 0.5rem 0.75rem;
-      border: 1px solid #d0d7de;
-      border-radius: 12px;
-      background: #fff;
-      color: #1a1f2e;
-      min-width: 210px;
+      font-size: 0.86rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
     }
-    table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
-    th, td { border-bottom: 1px solid #edf0f4; padding: 0.6rem 0.65rem; text-align: left; vertical-align: top; }
-    th {
-      background: #f8f9fc;
+    .search input::placeholder { color: var(--muted); }
+
+    select {
+      height: 38px;
+      padding: 0 30px 0 11px;
+      font: inherit;
+      font-size: 0.84rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      min-width: 190px;
+    }
+
+    .search input:focus,
+    select:focus,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--divider);
+      background: #fcfcfc;
+    }
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font: inherit;
+      font-size: 0.79rem;
+      font-weight: 500;
+      color: var(--ink-2);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .filter-chip span {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    .filter-chip:hover { background: var(--chip); }
+    .filter-chip.active {
+      background: var(--tint);
+      border-color: #b3dcfc;
+      color: var(--accent-2);
       font-weight: 600;
-      font-size: 0.72rem;
+    }
+    .filter-chip.active span { color: var(--accent-2); }
+
+    /* ---------- table ---------- */
+
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--divider);
+      vertical-align: middle;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #fcfcfc;
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
       white-space: nowrap;
     }
-    th.sortable { cursor: pointer; position: relative; user-select: none; }
+    th.sortable { cursor: pointer; user-select: none; }
     th.sortable::after {
-      content: "\2191";
-      position: absolute;
-      right: -0.25rem;
-      opacity: 0.3;
+      content: "↕";
+      margin-left: 5px;
+      opacity: 0.25;
+      font-size: 0.72rem;
     }
-    th.sortable[data-dir="asc"]::after, th.sortable[data-dir="desc"]::after { opacity: 1; color: #1e6fb0; }
-    th.sortable[data-dir="desc"]::after { content: "\2193"; }
-    a.role { color: #1e6fb0; font-weight: 600; text-decoration: none; }
-    a.role:hover { text-decoration: underline; }
-    tr:hover td { background: #f5f8fd; }
+    th.sortable[data-dir="asc"]::after,
+    th.sortable[data-dir="desc"]::after {
+      opacity: 1;
+      color: var(--accent);
+    }
+    th.sortable[data-dir="asc"]::after { content: "↑"; }
+    th.sortable[data-dir="desc"]::after { content: "↓"; }
+
+    td { color: var(--ink-2); }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover td { background: #fafcff; }
     tr.appearing { animation: fadeIn 0.35s ease both; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-    td.num, th.num { text-align: right; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .role { color: var(--accent); font-weight: 600; }
+    .role:hover { text-decoration: underline; }
+    .role-sub { margin-top: 2px; color: var(--muted); font-size: 0.76rem; }
+    .num { text-align: right; }
+    .score { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
+    .posted, .source { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
+
+    /* ---------- chips ---------- */
+
     .chip {
       display: inline-block;
-      padding: 0.16rem 0.6rem;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
+      font-size: 0.7rem;
+      font-weight: 600;
       border: 1px solid transparent;
-      letter-spacing: 0.03em;
+      white-space: nowrap;
     }
-    .chip-ai { background: #dbeafe; color: #1e40af; border-color: #bfd4fb; }
-    .chip-fullstack { background: #fff7c2; color: #7a5b00; border-color: #f2d24d; }
-    .chip-frontend { background: #f4ebff; color: #5b36b0; border-color: #d7c0fb; }
-    .chip-backend { background: #fbeee0; color: #8a4510; border-color: #f2c587; }
-    .chip-wordpress { background: #ede9fe; color: #5b35a5; border-color: #c3b3f2; }
-    .chip-worldwide { background: #e0f4e0; color: #155a18; border-color: #8ed78d; }
-    .chip-africa { background: #dbeafe; color: #1e40af; border-color: #bfd4fb; }
-    .chip-check { background: #fffbe6; color: #7a5b00; border-color: #f2d24d; }
-    .chip-no { background: #ffe4e4; color: #a50000; border-color: #ffb4b4; }
-    .row-meta { color: #6b7280; font-size: 0.82rem; }
-    .stats-line { color: #6b7280; font-size: 0.88rem; margin: 0.75rem 0 0; }
-    footer { text-align: center; color: #6b7280; font-size: 0.85rem; padding: 2rem 0 1.5rem; }
-    footer a { color: #1e6fb0; }
-    @media (max-width: 720px) {
-      header.hero h1 { font-size: 2.2rem; }
-      .stats-row { grid-template-columns: repeat(2, 1fr); }
-      table { font-size: 0.85rem; }
-      th, td { padding: 0.5rem; }
+    .chip-ai { background: #eef8ff; color: #086ccc; border-color: #cfe6fa; }
+    .chip-fullstack { background: #fff8db; color: #7a5a00; border-color: #f1dc8c; }
+    .chip-frontend { background: #f5f0ff; color: #5b36b0; border-color: #e2d6fb; }
+    .chip-backend { background: #fff3e8; color: #8a4510; border-color: #f3d3b3; }
+    .chip-wordpress { background: #f0edff; color: #5b35a5; border-color: #d9d1f7; }
+    .chip-worldwide { background: var(--ok-bg); color: var(--ok); border-color: #cfe9d9; }
+    .chip-africa { background: var(--tint); color: var(--accent-2); border-color: #cfe6fa; }
+    .chip-check { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-bd); }
+    .chip-no { background: var(--bad-bg); color: var(--bad); border-color: #f7d5cd; }
+
+    .panel-foot {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 11px 14px;
+      border-top: 1px solid var(--divider);
+      color: var(--muted);
+      font-size: 0.78rem;
+      background: #fcfcfc;
+    }
+    .panel-foot b { color: var(--ink); }
+    .panel-foot .sep { color: var(--border); }
+
+    .empty {
+      padding: 44px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .empty button {
+      font: inherit;
+      color: var(--accent);
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* ---------- sources ---------- */
+
+    .source-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .source-card {
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .source-card b { display: block; font-size: 0.86rem; font-weight: 600; }
+    .source-card span {
+      display: block;
+      margin-top: 1px;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ---------- footer ---------- */
+
+    .foot {
+      margin-top: 64px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    /* ---------- responsive ---------- */
+
+    @media (max-width: 980px) {
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .source-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links a:not(.ghost) { display: none; }
+    }
+    @media (max-width: 760px) {
+      .col-level, .col-posted, .col-source { display: none; }
+      .hero { padding-top: 44px; }
+      .hero h1 { font-size: clamp(1.9rem, 8vw, 2.4rem); }
+      .lede { font-size: 0.98rem; }
+      .panel-head { align-items: stretch; }
+      .search { flex-basis: 100%; }
+      select { flex: 1 1 auto; min-width: 0; }
+      .btn.small { flex: 0 0 auto; }
+      th, td { padding: 10px 11px; }
+      table { font-size: 0.82rem; }
+    }
+    @media (max-width: 560px) {
+      .wrap, .nav-inner { padding-left: 16px; padding-right: 16px; }
+      .metrics { grid-template-columns: 1fr 1fr; }
+      .metric .v { font-size: 1.15rem; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .foot { flex-direction: column; gap: 8px; }
+    }
+    @media (max-width: 420px) {
+      .metrics, .source-grid { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
-      * { animation: none !important; }
+      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     }
   </style>
 </head>
 <body>
-<header class="hero">
-  <h1>Job radar</h1>
-  <p class="tagline">Enticing worldwide-remote jobs for Nigeria-based applicants. Free, no keys, PHP/Laravel.</p>
-  <div class="chip-grid">
-    @foreach ($famOrder as $f)
-      <span class="chip">{{ $famLabel($f) }}</span>
-    @endforeach
-    <span class="chip">{{ count($jobs) }} active roles</span>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/jobs">
+      <span class="logo">JR</span>
+      <span class="brand-text">Job radar</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#roles">Roles</a>
+      <a href="#sources">Sources</a>
+      <a class="ghost" href="https://github.com/Aphoe4x/job-radar" target="_blank" rel="noopener">GitHub</a>
+    </nav>
   </div>
-  <div class="meta">For a Nigeria-based applicant. Remote-only, frontend / backend / full-stack / WordPress / AI &amp; ML.</div>
 </header>
 
-<main>
-  <section class="card stats-row">
-    <div class="stat"><div class="v" id="total">{{ count($jobs) }}</div><div class="k">Roles</div></div>
-    <div class="stat"><div class="v">{{ count($famOrder) }}</div><div class="k">Role families</div></div>
-    <div class="stat"><div class="v" id="regions">{{ implode(', ', array_map($regLabel, array_keys($regCount))) }}</div><div class="k">Regions in the shortlist</div></div>
-    <div class="stat"><div class="v">Intern / junior / mid +</div><div class="k">Target levels</div></div>
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">PHP / Laravel · free · no keys</span>
+    <h1>Remote jobs you<br>can actually take.</h1>
+    <p class="lede">
+      A job radar for Nigeria-based applicants. It pulls from public job APIs, drops roles that
+      won't hire here, and ranks the rest. <b>{{ count($jobs) }} active roles</b>, last refreshed
+      {{ date('j M Y', $updatedAt) }}.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#roles">Browse {{ count($jobs) }} roles</a>
+      <a class="btn" href="https://github.com/Aphoe4x/job-radar" target="_blank" rel="noopener">View the code</a>
+    </div>
   </section>
 
-  <section class="card">
-    <div class="controls">
-      <div class="search-wrap">
-        <input id="search" type="search" placeholder="Search roles, companies, locations…" aria-label="Search jobs">
+  <div class="metrics">
+    <div class="metric">
+      <div class="k">Active roles</div>
+      <div class="v" id="total">{{ count($jobs) }}</div>
+      <div class="s">ranked by fit and recency</div>
+    </div>
+    <div class="metric">
+      <div class="k">Role families</div>
+      <div class="v">{{ count($famOrder) }}</div>
+      <div class="s">AI, full-stack, frontend, backend, WordPress</div>
+    </div>
+    <div class="metric">
+      <div class="k">Regions</div>
+      <div class="v">{{ count($regCount) }}</div>
+      <div class="s">{{ implode(' · ', array_map($regLabel, array_keys($regCount))) }}</div>
+    </div>
+    <div class="metric">
+      <div class="k">Updated</div>
+      <div class="v">{{ date('j M Y', $updatedAt) }}</div>
+      <div class="s">from public APIs</div>
+    </div>
+  </div>
+
+  <section class="section" id="roles">
+    <div class="section-head">
+      <span class="eyebrow">01 — shortlist</span>
+      <h2>Ranked roles</h2>
+      <span class="hint">search, filter, sort</span>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div class="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input id="search" type="search" placeholder="Search roles, companies, locations…" aria-label="Search jobs">
+        </div>
+        <select id="region" aria-label="Filter by region">
+          <option value="">All regions ({{ count($jobs) }})</option>
+          @foreach (['worldwide', 'africa', 'check', 'no'] as $r)
+            @if (($regCount[$r] ?? 0) > 0)
+              <option value="{{ $r }}">{{ $regLabel($r) }} ({{ $regCount[$r] }})</option>
+            @endif
+          @endforeach
+        </select>
+        <button class="btn small" id="reset" type="button">Reset</button>
       </div>
-      <select id="family" aria-label="Filter by family">
-        <option value="">All families ({{ count($jobs) }})</option>
+
+      <div class="chip-row" id="family-chips">
+        <button class="filter-chip active" type="button" data-family="">All <span>{{ count($jobs) }}</span></button>
         @foreach ($famOrder as $f)
-          <option value="{{ $f }}">{{ $famLabel($f) }} ({{ $famCount[$f] ?? 0 }})</option>
+          <button class="filter-chip" type="button" data-family="{{ $f }}">{{ $famLabel($f) }} <span>{{ $famCount[$f] ?? 0 }}</span></button>
         @endforeach
-      </select>
-      <select id="region" aria-label="Filter by region">
-        <option value="">All regions ({{ count($jobs) }})</option>
-        @foreach (['worldwide', 'africa', 'check', 'no'] as $r)
-          @if (($regCount[$r] ?? 0) > 0)
-            <option value="{{ $r }}">{{ $regLabel($r) }} ({{ $regCount[$r] }})</option>
-          @endif
-        @endforeach
-      </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="sortable" data-col="family" scope="col">Family</th>
+              <th class="sortable" data-col="title" scope="col">Role</th>
+              <th class="sortable" data-col="region" scope="col">Region</th>
+              <th class="sortable col-level" data-col="level" scope="col">Level</th>
+              <th class="sortable num" data-col="score" scope="col">Score</th>
+              <th class="sortable col-posted" data-col="posted" scope="col">Posted</th>
+              <th class="sortable col-source" data-col="source" scope="col">Source</th>
+            </tr>
+          </thead>
+          <tbody id="jobs-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel-foot">
+        Showing <b id="shown">{{ count($jobs) }}</b> of <b>{{ count($jobs) }}</b> roles
+        <span class="sep">·</span>
+        click a column to sort
+      </div>
     </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th class="sortable" data-col="family">Family</th>
-            <th class="sortable" data-col="title">Role</th>
-            <th class="sortable" data-col="company">Company</th>
-            <th class="sortable" data-col="region">Region</th>
-            <th class="sortable" data-col="level">Level</th>
-            <th class="num sortable" data-col="score">Score</th>
-            <th class="sortable" data-col="posted">Posted</th>
-            <th>Source</th>
-          </tr>
-        </thead>
-        <tbody id="jobs-tbody"></tbody>
-      </table>
-    </div>
-    <p class="stats-line">Showing <b id="shown">{{ count($jobs) }}</b> of <b>{{ count($jobs) }}</b> roles.</p>
   </section>
+
+  <section class="section" id="sources">
+    <div class="section-head">
+      <span class="eyebrow">02 — sources</span>
+      <h2>Where the roles come from</h2>
+      <span class="hint">8 public feeds, no keys</span>
+    </div>
+    <div class="source-grid">
+      @foreach ($sources as $source)
+        <div class="source-card">
+          <b>{{ $source[0] }}</b>
+          <span>{{ $source[1] }}</span>
+        </div>
+      @endforeach
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Built with Laravel + FrankenPHP. No API keys, no paid services.</span>
+    <span>
+      <a href="https://github.com/Aphoe4x/job-radar" target="_blank" rel="noopener">Source</a> ·
+      <a href="https://github.com/Aphoe4x/job-radar/blob/main/app/Console/Commands/RadarCommand.php" target="_blank" rel="noopener">php artisan radar</a> ·
+      <a href="https://aphoe4x.github.io/job-radar/" target="_blank" rel="noopener">Static mirror</a>
+    </span>
+  </footer>
 </main>
 
-<footer>
-  <a href="https://github.com/Aphoe4x/job-radar">View the job-radar repo on GitHub</a> ·
-  <a href="https://github.com/Aphoe4x/job-radar/blob/main/app/Console/Commands/RadarCommand.php">RadarCommand (php artisan radar)</a>
-</footer>
 <script>
 (function () {
   'use strict';
+
   const jobs = {!! json_encode($page, JSON_HEX_TAG) !!};
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const chipClass = { ai: 'chip-ai', fullstack: 'chip-fullstack', frontend: 'chip-frontend', backend: 'chip-backend', wordpress: 'chip-wordpress' };
-  const regionClass = (r) => 'chip-' + r;
+
+  const FAMILY = { ai: 'AI / ML', fullstack: 'Full-stack', frontend: 'Frontend', backend: 'Backend', wordpress: 'WordPress' };
+  const REGION = { worldwide: 'Worldwide', africa: 'Africa', check: 'Check', no: 'Locked' };
+  const FAMILY_KEYS = Object.keys(FAMILY);
+  const REGION_KEYS = Object.keys(REGION);
 
   const search = document.getElementById('search');
-  const family = document.getElementById('family');
   const region = document.getElementById('region');
   const tbody = document.getElementById('jobs-tbody');
   const shown = document.getElementById('shown');
 
+  let familyFilter = '';
   let sortCol = 'score';
   let sortAsc = false;
 
   const filtered = () => {
     const q = search.value.trim().toLowerCase();
-    const f = family.value;
     const r = region.value;
     return jobs.filter((j) =>
       (!q || (j.title + ' ' + j.company + ' ' + (j.location || '')).toLowerCase().includes(q)) &&
-      (!f || j.family === f) &&
+      (!familyFilter || j.family === familyFilter) &&
       (!r || j.region === r)
     );
   };
 
-  const render = () => {
-    let list = filtered().slice();
-    list.sort((a, b) => {
-      const A = Number(a[sortCol] ?? 0) || 0;
-      const B = Number(b[sortCol] ?? 0) || 0;
-      if (A === B) return 0;
-      return sortAsc ? A - B : B - A;
-    });
-    tbody.innerHTML = list.map((j) => `
-      <tr class="appearing">
-        <td><span class="${esc(chipClass[j.family] || 'chip-default')}">${esc(j.family)}</span></td>
-        <td><a class="role" href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></td>
-        <td>${esc(j.company)}</td>
-        <td><span class="${esc(regionClass(j.region))}">${esc(j.region)}</span></td>
-        <td>${esc(j.level)}</td>
-        <td class="num">${esc(j.score)}</td>
-        <td>${esc(j.posted ? j.posted.slice(0, 10) : 'date unknown')}</td>
-        <td>${esc(j.source)}</td>
-      </tr>`).join('');
-    shown.textContent = list.length;
-    document.getElementById('total').textContent = jobs.length;
+  const sortValue = (j, col) => {
+    if (col === 'score') return Number(j.score) || 0;
+    if (col === 'posted') {
+      const t = Date.parse(j.posted || '');
+      return Number.isNaN(t) ? 0 : t;
+    }
+    return String(j[col] ?? '').toLowerCase();
   };
 
-  for (const th of document.querySelectorAll('thead th.sortable')) {
-    th.addEventListener('click', () => {
-      if (th.dataset.col === sortCol) sortAsc = !sortAsc;
-      else { sortCol = th.dataset.col; sortAsc = false; }
-      document.querySelectorAll('thead th.sortable').forEach((t) => { if (t !== th) delete t.dataset.dir; });
-      th.dataset.dir = sortAsc ? 'asc' : 'desc';
+  const ageLabel = (j) => {
+    const raw = j.ageDays;
+    const age = raw === null || raw === undefined || raw === '' ? NaN : Number(raw);
+    if (Number.isFinite(age)) {
+      if (age <= 0) return 'today';
+      if (age === 1) return '1d ago';
+      return `${age}d ago`;
+    }
+    return j.posted ? String(j.posted).slice(0, 10) : '—';
+  };
+
+  const resetFilters = () => {
+    search.value = '';
+    region.value = '';
+    familyFilter = '';
+    sortCol = 'score';
+    sortAsc = false;
+    document.querySelectorAll('#family-chips .filter-chip').forEach((b) => {
+      b.classList.toggle('active', b.dataset.family === '');
+    });
+    document.querySelectorAll('thead th.sortable').forEach((t) => {
+      delete t.dataset.dir;
+      t.removeAttribute('aria-sort');
+    });
+    const scoreTh = document.querySelector('th[data-col="score"]');
+    if (scoreTh) {
+      scoreTh.dataset.dir = 'desc';
+      scoreTh.setAttribute('aria-sort', 'descending');
+    }
+    render();
+  };
+
+  const render = () => {
+    const list = filtered().slice().sort((a, b) => {
+      const A = sortValue(a, sortCol);
+      const B = sortValue(b, sortCol);
+      if (A === B) return 0;
+      if (A < B) return sortAsc ? -1 : 1;
+      return sortAsc ? 1 : -1;
+    });
+
+    if (!list.length) {
+      tbody.innerHTML = '<tr><td colspan="7"><div class="empty">No roles match those filters. <button type="button" id="empty-reset">Clear filters</button></div></td></tr>';
+      const emptyReset = document.getElementById('empty-reset');
+      if (emptyReset) emptyReset.addEventListener('click', resetFilters);
+    } else {
+      tbody.innerHTML = list.map((j) => {
+        const fam = FAMILY_KEYS.includes(j.family) ? j.family : 'backend';
+        const reg = REGION_KEYS.includes(j.region) ? j.region : 'check';
+        const posted = j.posted ? String(j.posted).slice(0, 10) : '';
+        return `
+          <tr class="appearing">
+            <td><span class="chip chip-${fam}">${esc(FAMILY[fam])}</span></td>
+            <td>
+              <a class="role" href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>
+              <div class="role-sub">${esc(j.company)}${j.location ? ' · ' + esc(j.location) : ''}</div>
+            </td>
+            <td><span class="chip chip-${reg}">${esc(REGION[reg])}</span></td>
+            <td class="col-level">${esc(j.level || '—')}</td>
+            <td class="num score">${esc(j.score)}</td>
+            <td class="col-posted posted" title="${esc(posted)}">${esc(ageLabel(j))}</td>
+            <td class="col-source source">${esc(j.source || '—')}</td>
+          </tr>`;
+      }).join('');
+    }
+
+    shown.textContent = list.length;
+  };
+
+  document.querySelectorAll('#family-chips .filter-chip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      familyFilter = btn.dataset.family;
+      document.querySelectorAll('#family-chips .filter-chip').forEach((b) => {
+        b.classList.toggle('active', b === btn);
+      });
       render();
     });
+  });
+
+  document.querySelectorAll('thead th.sortable').forEach((th) => {
+    th.addEventListener('click', () => {
+      if (th.dataset.col === sortCol) {
+        sortAsc = !sortAsc;
+      } else {
+        sortCol = th.dataset.col;
+        sortAsc = ['family', 'title', 'region', 'level', 'source'].includes(sortCol);
+      }
+      document.querySelectorAll('thead th.sortable').forEach((t) => {
+        delete t.dataset.dir;
+        t.removeAttribute('aria-sort');
+      });
+      th.dataset.dir = sortAsc ? 'asc' : 'desc';
+      th.setAttribute('aria-sort', sortAsc ? 'ascending' : 'descending');
+      render();
+    });
+  });
+
+  search.addEventListener('input', render);
+  region.addEventListener('change', render);
+  document.getElementById('reset').addEventListener('click', resetFilters);
+
+  const scoreTh = document.querySelector('th[data-col="score"]');
+  if (scoreTh) {
+    scoreTh.dataset.dir = 'desc';
+    scoreTh.setAttribute('aria-sort', 'descending');
   }
-  [search, family, region].forEach((el) => el.addEventListener('input', render));
+
   render();
 })();
 </script>
