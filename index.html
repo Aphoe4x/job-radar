@@ -1,459 +1,813 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Job radar — worldwide remote jobs for Nigeria-based applicants</title>
-<meta name="description" content="Free worldwide-remote job radar for Nigeria-based applicants. 36 roles from 8 free public sources.">
-<style>
-:root { color-scheme: light dark; }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background: #0d1117;
-  color: #e6edf3;
-  line-height: 1.6;
-}
-header { padding: 2.5rem 1.25rem 1.25rem; text-align: center; }
-h1 { margin: 0 0 0.4rem; font-size: 2.2rem; letter-spacing: -0.02em; }
-.tagline { margin: 0 0 2rem; color: #8b949e; font-size: 1.15rem; }
-main { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem 3rem; }
-section { margin: 0 0 2.5rem; }
-h2 { font-size: 1.5rem; border-bottom: 1px solid #21262d; padding-bottom: 0.45rem; margin: 0 0 1rem; }
-code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.875rem; }
-pre {
-  background: #161b22;
-  border: 1px solid #21262d;
-  border-radius: 8px;
-  padding: 0.9rem 1.1rem;
-  overflow-x: auto;
-  color: #e6edf3;
-}
-.table-wrap { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
-th, td { border: 1px solid #21262d; padding: 0.5rem 0.6rem; text-align: left; }
-th { background: #161b22; color: #8b949e; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
-tr:nth-child(even) td { background: #0f141b; }
-td.num, th.num { text-align: right; }
-a { color: #58a6ff; text-decoration: none; }
-footer { border-top: 1px solid #21262d; text-align: center; padding: 1.4rem; color: #8b949e; font-size: 0.9rem; }
-footer a { color: #58a6ff; }
-@media (prefers-color-scheme: light) {
-  body { background: #ffffff; color: #1f2328; }
-  .tagline, footer { color: #57606a; }
-  h1 { color: #1f2328; }
-  pre { background: #f6f8fa; border-color: #d0d7de; }
-  th { background: #f6f8fa; color: #57606a; }
-  tr:nth-child(even) td { background: #f6f8fa; }
-  a { color: #0969da; }
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job radar — remote jobs for Nigeria-based applicants</title>
+  <meta name="description" content="A free job radar for Nigeria-based applicants: worldwide-remote roles from public APIs, filtered and ranked. Built with PHP/Laravel.">
+  <meta name="theme-color" content="#f5f5f5">
+  <meta property="og:title" content="Job radar">
+  <meta property="og:description" content="Worldwide-remote roles filtered for Nigeria-based applicants. 36 active roles, updated from public APIs.">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f5f5;
+      --surface: #ffffff;
+      --ink: #161616;
+      --ink-2: #3f3f46;
+      --muted: #686868;
+      --border: #e8e8e8;
+      --divider: #f0f0f0;
+      --chip: #f5f5f5;
+      --accent: #0972d5;
+      --accent-2: #086ccc;
+      --tint: #eef8ff;
+      --ok: #187a42;
+      --ok-bg: #edf8f1;
+      --warn: #7a5a00;
+      --warn-bg: #fff8db;
+      --warn-bd: #f1dc8c;
+      --bad: #c4381f;
+      --bad-bg: #fff1ee;
+      --radius: 12px;
+      --mono: "SFMono-Regular", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+      --sans: "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px 80px; }
+
+    /* ---------- nav ---------- */
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245, 245, 245, 0.82);
+      backdrop-filter: saturate(1.4) blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); }
+    .brand:hover { text-decoration: none; }
+    .logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--ink);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .brand-text { font-weight: 600; letter-spacing: -0.02em; font-size: 0.95rem; }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 7px 11px;
+      border-radius: 8px;
+    }
+    .nav-links a:hover { color: var(--ink); background: #ececec; text-decoration: none; }
+    .nav-links a.ghost {
+      color: var(--ink);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .nav-links a.ghost:hover { background: #fafafa; }
+
+    /* ---------- hero ---------- */
+
+    .hero { text-align: center; padding: 64px 0 34px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 5px 11px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+    }
+    .hero h1 {
+      margin: 20px 0 0;
+      font-size: clamp(2.1rem, 5.2vw, 3.15rem);
+      line-height: 1.06;
+      letter-spacing: -0.045em;
+      font-weight: 600;
+    }
+    .lede {
+      max-width: 650px;
+      margin: 16px auto 0;
+      color: var(--muted);
+      font-size: 1.03rem;
+      line-height: 1.62;
+    }
+    .lede b { color: var(--ink); font-weight: 600; }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 26px;
+      flex-wrap: wrap;
+    }
+
+    /* ---------- buttons ---------- */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(24, 24, 27, 0.12);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.06s;
+    }
+    .btn:hover { background: #fafafa; text-decoration: none; }
+    .btn:active { transform: translateY(1px); }
+    .btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .btn.primary:hover { background: #000; }
+    .btn.small { padding: 7px 12px; font-size: 0.82rem; border-radius: 9px; }
+
+    /* ---------- metrics ---------- */
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 30px;
+    }
+    .metric {
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .metric .k {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .metric .v {
+      margin-top: 4px;
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .metric .s { font-size: 0.76rem; color: var(--muted); margin-top: 1px; }
+
+    /* ---------- sections ---------- */
+
+    .section { margin-top: 56px; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .section-head h2 {
+      font-size: 1.22rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      margin: 0;
+    }
+    .section-head .eyebrow { border: 0; background: none; padding: 0; }
+    .section-head .hint { font-size: 0.84rem; color: var(--muted); }
+
+    /* ---------- panel ---------- */
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(21, 18, 31, 0.04), 0 12px 40px rgba(21, 18, 31, 0.05);
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--divider);
+      background: #fcfcfc;
+    }
+    .search { position: relative; flex: 1 1 260px; }
+    .search svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search input {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px 0 36px;
+      font: inherit;
+      font-size: 0.86rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+    .search input::placeholder { color: var(--muted); }
+
+    select {
+      height: 38px;
+      padding: 0 30px 0 11px;
+      font: inherit;
+      font-size: 0.84rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      min-width: 190px;
+    }
+
+    .search input:focus,
+    select:focus,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--divider);
+      background: #fcfcfc;
+    }
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font: inherit;
+      font-size: 0.79rem;
+      font-weight: 500;
+      color: var(--ink-2);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .filter-chip span {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    .filter-chip:hover { background: var(--chip); }
+    .filter-chip.active {
+      background: var(--tint);
+      border-color: #b3dcfc;
+      color: var(--accent-2);
+      font-weight: 600;
+    }
+    .filter-chip.active span { color: var(--accent-2); }
+
+    /* ---------- table ---------- */
+
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--divider);
+      vertical-align: middle;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #fcfcfc;
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    th.sortable { cursor: pointer; user-select: none; }
+    th.sortable::after {
+      content: "↕";
+      margin-left: 5px;
+      opacity: 0.25;
+      font-size: 0.72rem;
+    }
+    th.sortable[data-dir="asc"]::after,
+    th.sortable[data-dir="desc"]::after {
+      opacity: 1;
+      color: var(--accent);
+    }
+    th.sortable[data-dir="asc"]::after { content: "↑"; }
+    th.sortable[data-dir="desc"]::after { content: "↓"; }
+
+    td { color: var(--ink-2); }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover td { background: #fafcff; }
+    tr.appearing { animation: fadeIn 0.35s ease both; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .role { color: var(--accent); font-weight: 600; }
+    .role:hover { text-decoration: underline; }
+    .role-sub { margin-top: 2px; color: var(--muted); font-size: 0.76rem; }
+    .num { text-align: right; }
+    .score { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
+    .posted, .source { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
+
+    /* ---------- chips ---------- */
+
+    .chip {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .chip-ai { background: #eef8ff; color: #086ccc; border-color: #cfe6fa; }
+    .chip-fullstack { background: #fff8db; color: #7a5a00; border-color: #f1dc8c; }
+    .chip-frontend { background: #f5f0ff; color: #5b36b0; border-color: #e2d6fb; }
+    .chip-backend { background: #fff3e8; color: #8a4510; border-color: #f3d3b3; }
+    .chip-wordpress { background: #f0edff; color: #5b35a5; border-color: #d9d1f7; }
+    .chip-worldwide { background: var(--ok-bg); color: var(--ok); border-color: #cfe9d9; }
+    .chip-africa { background: var(--tint); color: var(--accent-2); border-color: #cfe6fa; }
+    .chip-check { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-bd); }
+    .chip-no { background: var(--bad-bg); color: var(--bad); border-color: #f7d5cd; }
+
+    .panel-foot {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 11px 14px;
+      border-top: 1px solid var(--divider);
+      color: var(--muted);
+      font-size: 0.78rem;
+      background: #fcfcfc;
+    }
+    .panel-foot b { color: var(--ink); }
+    .panel-foot .sep { color: var(--border); }
+
+    .empty {
+      padding: 44px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .empty button {
+      font: inherit;
+      color: var(--accent);
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* ---------- sources ---------- */
+
+    .source-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .source-card {
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .source-card b { display: block; font-size: 0.86rem; font-weight: 600; }
+    .source-card span {
+      display: block;
+      margin-top: 1px;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ---------- footer ---------- */
+
+    .foot {
+      margin-top: 64px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    /* ---------- responsive ---------- */
+
+    @media (max-width: 980px) {
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .source-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links a:not(.ghost) { display: none; }
+    }
+    @media (max-width: 760px) {
+      .col-level, .col-posted, .col-source { display: none; }
+      .hero { padding-top: 44px; }
+      .hero h1 { font-size: clamp(1.9rem, 8vw, 2.4rem); }
+      .lede { font-size: 0.98rem; }
+      .panel-head { align-items: stretch; }
+      .search { flex-basis: 100%; }
+      select { flex: 1 1 auto; min-width: 0; }
+      .btn.small { flex: 0 0 auto; }
+      th, td { padding: 10px 11px; }
+      table { font-size: 0.82rem; }
+    }
+    @media (max-width: 560px) {
+      .wrap, .nav-inner { padding-left: 16px; padding-right: 16px; }
+      .metrics { grid-template-columns: 1fr 1fr; }
+      .metric .v { font-size: 1.15rem; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .foot { flex-direction: column; gap: 8px; }
+    }
+    @media (max-width: 420px) {
+      .metrics, .source-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
 </head>
 <body>
-<header>
-  <h1>Job radar</h1>
-  <p class="tagline">Free worldwide-remote jobs for Nigeria-based applicants — from public sources, no keys, no LLM.</p>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="./">
+      <span class="logo">JR</span>
+      <span class="brand-text">Job radar</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#roles">Roles</a>
+      <a href="#sources">Sources</a>
+      <a class="ghost" href="https://github.com/Aphoe4x/job-radar" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
 </header>
 
-<main>
-  <section>
-    <p>
-      A free, no-key job-search pipeline for Nigeria-based applicants who want
-      worldwide-remote roles: frontend, backend, full-stack, WordPress, and AI/ML.
-      The radar pulls from 8 public job sources and keeps only roles a Nigeria-based
-      applicant can realistically take.
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">PHP / Laravel · free · no keys</span>
+    <h1>Remote jobs you<br>can actually take.</h1>
+    <p class="lede">
+      A job radar for Nigeria-based applicants. It pulls from public job APIs, drops roles that
+      won't hire here, and ranks the rest. <b>36 active roles</b>, last refreshed
+      29 Nov 2026.
     </p>
-    <p class="out">Live data below: 2026-11-20 from Remotive, RemoteOK, Jobicy, Working Nomads, Himalayas, We Work Remotely, HN Who is hiring, WordPress Jobs.. Total roles kept: <b>36</b>.</p>
-  </section>
-
-  <section>
-    <h2>Current shortlist — 36 roles</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Family</th>
-            <th>Role</th>
-            <th>Company</th>
-            <th>Region</th>
-            <th>Level</th>
-            <th class="num">Score</th>
-            <th>Posted</th>
-            <th>Source</th>
-          </tr>
-        </thead>
-        <tbody>
-      <tr>
-        <td>backend</td>
-        <td><a href="https://weworkremotely.com/remote-jobs/sezzle-data-engineer-ii-credit-reporting" target="_blank" rel="noopener">Data Engineer II, Credit Reporting</a></td>
-        <td>Sezzle</td>
-        <td>africa</td>
-        <td>mid</td>
-        <td>78</td>
-        <td>2026-11-11</td>
-        <td>We Work Remotely</td>
-      </tr>
-      <tr>
-        <td>fullstack</td>
-        <td><a href="https://weworkremotely.com/remote-jobs/cockroach-labs-escalation-engineer" target="_blank" rel="noopener">Escalation Engineer</a></td>
-        <td>Cockroach Labs</td>
-        <td>worldwide</td>
-        <td>mid</td>
-        <td>75</td>
-        <td>2026-11-20</td>
-        <td>We Work Remotely</td>
-      </tr>
-      <tr>
-        <td>fullstack</td>
-        <td><a href="https://weworkremotely.com/remote-jobs/ritual-ecosystem-engineer" target="_blank" rel="noopener">Ecosystem Engineer</a></td>
-        <td>Ritual</td>
-        <td>worldwide</td>
-        <td>mid</td>
-        <td>75</td>
-        <td>2026-11-20</td>
-        <td>We Work Remotely</td>
-      </tr>
-      <tr>
-        <td>ai</td>
-        <td><a href="https://weworkremotely.com/remote-jobs/airbnb-machine-learning-engineer-assistance-engineering" target="_blank" rel="noopener">Machine Learning Engineer, Assistance Engineering</a></td>
-        <td>Airbnb</td>
-        <td>worldwide</td>
-        <td>mid</td>
-        <td>75</td>
-        <td>2026-11-19</td>
-        <td>We Work Remotely</td>
-      </tr>
-      <tr>
-        <td>fullstack</td>
-        <td><a href="https://weworkremotely.com/remote-jobs/fin-forward-deployed-engineer" target="_blank" rel="noopener">Forward Deployed Engineer</a></td>
-        <td>Fin</td>
-        <td>worldwide</td>
-        <td>mid</td>
-        <td>75</td>
-        <td>2026-11-19</td>
-        <td>We Work Remotely</td>
-      </tr>
-      <tr>
-        <td>fullstack</td>
-        <td><a href="https://jobicy.com/jobs/155939-full-stack-engineer-backend-leaning-creative-agents" target="_blank" rel="noopener">Full-Stack Engineer (Backend Leaning) - Creative Agents</a></td>
-        <td>Elevenlabs</td>
-        <td>worldwide</td>
-        <td>mid</td>
-        <td>75</td>
-        <td>2026-11-19</td>
-        <td>Jobicy</td>
-      </tr>
-      <tr>
-        <td>frontend</td>
-        <td><a href="https://jobicy.com/jobs/153449-software-engineer-auth" target="_blank" rel="noopener">Software Engineer - Auth</a></td>
-        <td>Supabase</td>
-        <td>worldwide</td>
-        <td>mid</td>
-        <td>75</td>
-        <td>2026-11-18</td>
-        <td>Jobicy</td>
-      </tr>
-      <tr>
-        <td>backend</td>
-        <td><a href="https://jobicy.com/jobs/153446-postgres-deployment-engineer-nix" target="_blank" rel="noopener">Postgres Deployment Engineer (Nix)</a></td>
-        <td>Supabase</td>
-        <td>worldwide</td>
-        <td>mid</td>
-        <td>75</td>
-        <td>2026-11-18</td>
-        <td>Jobicy</td>
-      </tr>
-      <tr>
-        <td>ai</td>
-        <td><a href="https://weworkremotely.com/remote-jobs/elvoro-ai-creative-engineer-social-media" target="_blank" rel="noopener">AI Creative Engineer (Social Media)</a></td>
-        <td>Elvoro</td>
-        <td>worldwide</td>
-        <td>mid</td>
-        <td>75</td>
-        <td>2026-11-18</td>
-        <td>We Work Remotely</td>
-      </tr>
-      <tr>
-        <td>backend</td>
-        <td><a href="https://jobicy.com/jobs/162979-platform-engineer-compute" target="_blank" rel="noopener">Platform Engineer - Compute</a></td>
-        <td>Supabase</td>
-        <td>worldwide</td>
-        <td>mid</td>
-        <td>72</td>
-        <td>2026-11-17</td>
-        <td>Jobicy</td>
-      </tr>
-      <tr>
-        <td>backend</td>
-        <td><a href="https://jobicy.com/jobs/155391-site-reliability-engineer-4" target="_blank" rel="noopener">Site Reliability Engineer</a></td>
-        <td>Supabase</td>
-        <td>worldwide</td>
-        <td>mid</td>
-        <td>72</td>
-        <td>2026-11-15</td>
-        <td>Jobicy</td>
-      </tr>
-      <tr>
-        <td>backend</td>
-        <td><a href="https://jobicy.com/jobs/155389-platform-engineer-managed-postgres" target="_blank" rel="noopener">Platform Engineer, Managed Postgres</a></td>
-        <td>Supabase</td>
-        <td>worldwide</td>
-        <td>mid</td>
-        <td>72</td>
-        <td>2026-11-15</td>
-        <td>Jobicy</td>
-      </tr>
-      <tr>
-        <td>ai</td>
-        <td><a href="https://jobicy.com/jobs/155385-ai-platform-engineer" target="_blank" rel="noopener">AI Platform Engineer</a></td>
-        <td>Supabase</td>
-        <td>worldwide</td>
-        <td>mid</td>
-        <td>72</td>
-        <td>2026-11-15</td>
-        <td>Jobicy</td>
-      </tr>
-      <tr>
-        <td>fullstack</td>
-        <td><a href="https://weworkremotely.com/remote-jobs/opentrain-ai-full-stack-engineer" target="_blank" rel="noopener">Full-Stack Engineer</a></td>
-        <td>OpenTrain AI</td>
-        <td>worldwide</td>
-        <td>mid</td>
-        <td>68</td>
-        <td>2026-11-06</td>
-        <td>We Work Remotely</td>
-      </tr>
-      <tr>
-        <td>backend</td>
-        <td><a href="https://weworkremotely.com/remote-jobs/dropbox-backend-product-software-engineer-1" target="_blank" rel="noopener">Backend Product Software Engineer</a></td>
-        <td>Dropbox</td>
-        <td>worldwide</td>
-        <td>mid</td>
-        <td>64</td>
-        <td>2026-10-31</td>
-        <td>We Work Remotely</td>
-      </tr>
-      <tr>
-        <td>backend</td>
-        <td><a href="https://weworkremotely.com/remote-jobs/gitlab-backend-engineer-knowledge-graph" target="_blank" rel="noopener">Backend Engineer, Knowledge Graph</a></td>
-        <td>GitLab</td>
-        <td>worldwide</td>
-        <td>mid</td>
-        <td>64</td>
-        <td>2026-10-31</td>
-        <td>We Work Remotely</td>
-      </tr>
-      <tr>
-        <td>fullstack</td>
-        <td><a href="https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165" target="_blank" rel="noopener">Full-Stack Developer</a></td>
-        <td>Fluence International, Inc.</td>
-        <td>worldwide</td>
-        <td>mid</td>
-        <td>64</td>
-        <td>2026-10-30</td>
-        <td>Remotive</td>
-      </tr>
-      <tr>
-        <td>backend</td>
-        <td><a href="https://weworkremotely.com/remote-jobs/bitovi-backend-platform-developer-consultant-temporal-kubernetes" target="_blank" rel="noopener">Backend / Platform Developer Consultant (Temporal &amp;amp; Kubernetes)</a></td>
-        <td>Bitovi</td>
-        <td>worldwide</td>
-        <td>mid</td>
-        <td>64</td>
-        <td>2026-10-29</td>
-        <td>We Work Remotely</td>
-      </tr>
-      <tr>
-        <td>frontend</td>
-        <td><a href="https://weworkremotely.com/remote-jobs/cambridge-information-group-inc-front-end-developer" target="_blank" rel="noopener">Front-End Developer</a></td>
-        <td>Cambridge Information Group Inc</td>
-        <td>worldwide</td>
-        <td>mid</td>
-        <td>64</td>
-        <td>2026-10-28</td>
-        <td>We Work Remotely</td>
-      </tr>
-      <tr>
-        <td>frontend</td>
-        <td><a href="https://weworkremotely.com/remote-jobs/reddit-frontend-engineer-ads" target="_blank" rel="noopener">Frontend Engineer, Ads</a></td>
-        <td>Reddit</td>
-        <td>worldwide</td>
-        <td>mid</td>
-        <td>64</td>
-        <td>2026-10-26</td>
-        <td>We Work Remotely</td>
-      </tr>
-      <tr>
-        <td>fullstack</td>
-        <td><a href="https://weworkremotely.com/remote-jobs/planetscale-software-engineer-planetscale-postgres" target="_blank" rel="noopener">Software Engineer - PlanetScale Postgres</a></td>
-        <td>PlanetScale</td>
-        <td>worldwide</td>
-        <td>mid</td>
-        <td>64</td>
-        <td>2026-10-25</td>
-        <td>We Work Remotely</td>
-      </tr>
-      <tr>
-        <td>wordpress</td>
-        <td><a href="https://jobs.wordpress.net/job/wordpress-plugin-growth-marketer-part-time-5-8-hrs-week-remote/" target="_blank" rel="noopener">WordPress Plugin Growth Marketer (Part-Time, 5-8 hrs/week, Remote)</a></td>
-        <td></td>
-        <td>check</td>
-        <td>mid</td>
-        <td>48</td>
-        <td>2026-11-20</td>
-        <td>WordPress Jobs</td>
-      </tr>
-      <tr>
-        <td>wordpress</td>
-        <td><a href="https://jobs.wordpress.net/job/astra-devops-engineer-wordpress-hosting/" target="_blank" rel="noopener">[Astra] DevOps Engineer (WordPress &amp;#038; Hosting)</a></td>
-        <td></td>
-        <td>check</td>
-        <td>mid</td>
-        <td>48</td>
-        <td>2026-11-18</td>
-        <td>WordPress Jobs</td>
-      </tr>
-      <tr>
-        <td>ai</td>
-        <td><a href="https://himalayas.app/companies/mercor/jobs/ai-safety-practitioner-expert-evaluator?utm_source=api" target="_blank" rel="noopener">AI Safety Practitioner - Expert Evaluator</a></td>
-        <td>mercor</td>
-        <td>check</td>
-        <td>mid</td>
-        <td>45</td>
-        <td>2026-11-20</td>
-        <td>Himalayas</td>
-      </tr>
-      <tr>
-        <td>ai</td>
-        <td><a href="https://himalayas.app/companies/mercor/jobs/ai-safety-red-teamer-expert-726938312?utm_source=api" target="_blank" rel="noopener">AI Safety Red Teamer Expert</a></td>
-        <td>mercor</td>
-        <td>check</td>
-        <td>mid</td>
-        <td>45</td>
-        <td>2026-11-20</td>
-        <td>Himalayas</td>
-      </tr>
-      <tr>
-        <td>backend</td>
-        <td><a href="https://remoteOK.com/remote-jobs/remote-engineer-software-defined-vehicle-simulation-and-development-niki-digital-engineering-1137839" target="_blank" rel="noopener">Engineer Software Defined Vehicle Simulation and Development</a></td>
-        <td>NIKI Digital Engineering</td>
-        <td>check</td>
-        <td>mid</td>
-        <td>45</td>
-        <td>2026-11-19</td>
-        <td>RemoteOK</td>
-      </tr>
-      <tr>
-        <td>fullstack</td>
-        <td><a href="https://weworkremotely.com/remote-jobs/go1-australia-finance-systems-engineer" target="_blank" rel="noopener">Finance Systems Engineer</a></td>
-        <td>Go1 Australia</td>
-        <td>check</td>
-        <td>mid</td>
-        <td>45</td>
-        <td>2026-11-19</td>
-        <td>We Work Remotely</td>
-      </tr>
-      <tr>
-        <td>ai</td>
-        <td><a href="https://remoteOK.com/remote-jobs/remote-software-engineer-ai-coding-tasks-askable-1137808" target="_blank" rel="noopener">Software Engineer AI Coding Tasks</a></td>
-        <td>Askable</td>
-        <td>check</td>
-        <td>mid</td>
-        <td>45</td>
-        <td>2026-11-19</td>
-        <td>RemoteOK</td>
-      </tr>
-      <tr>
-        <td>fullstack</td>
-        <td><a href="https://remoteOK.com/remote-jobs/remote-seo-full-stack-engineer-treatwell-1137805" target="_blank" rel="noopener">SEO Full Stack Engineer</a></td>
-        <td>Treatwell</td>
-        <td>check</td>
-        <td>mid</td>
-        <td>45</td>
-        <td>2026-11-18</td>
-        <td>RemoteOK</td>
-      </tr>
-      <tr>
-        <td>wordpress</td>
-        <td><a href="https://jobs.wordpress.net/job/web-developer-partner/" target="_blank" rel="noopener">Web Developer/Partner</a></td>
-        <td></td>
-        <td>check</td>
-        <td>mid</td>
-        <td>45</td>
-        <td>2026-11-17</td>
-        <td>WordPress Jobs</td>
-      </tr>
-      <tr>
-        <td>ai</td>
-        <td><a href="https://remoteOK.com/remote-jobs/remote-expert-talent-pool-physical-ai-clera-1137799" target="_blank" rel="noopener">Expert Talent Pool Physical AI</a></td>
-        <td>Clera</td>
-        <td>check</td>
-        <td>mid</td>
-        <td>42</td>
-        <td>2026-11-17</td>
-        <td>RemoteOK</td>
-      </tr>
-      <tr>
-        <td>wordpress</td>
-        <td><a href="https://jobs.wordpress.net/job/wordpress-expert-38/" target="_blank" rel="noopener">WordPress expert</a></td>
-        <td></td>
-        <td>check</td>
-        <td>mid</td>
-        <td>41</td>
-        <td>2026-11-11</td>
-        <td>WordPress Jobs</td>
-      </tr>
-      <tr>
-        <td>wordpress</td>
-        <td><a href="https://jobs.wordpress.net/job/web-site-developer-project/" target="_blank" rel="noopener">Web Site Developer &amp;#8211; Project</a></td>
-        <td></td>
-        <td>check</td>
-        <td>mid</td>
-        <td>41</td>
-        <td>2026-11-11</td>
-        <td>WordPress Jobs</td>
-      </tr>
-      <tr>
-        <td>ai</td>
-        <td><a href="https://remoteOK.com/remote-jobs/remote-software-engineer-ai-tooling-supabase-1137793" target="_blank" rel="noopener">Software Engineer AI Tooling</a></td>
-        <td>Supabase</td>
-        <td>check</td>
-        <td>mid</td>
-        <td>38</td>
-        <td>2026-11-13</td>
-        <td>RemoteOK</td>
-      </tr>
-      <tr>
-        <td>backend</td>
-        <td><a href="https://remoteOK.com/remote-jobs/remote-research-engineer-privacy-and-anonymization-pragmatike-1137792" target="_blank" rel="noopener">Research Engineer Privacy and Anonymization</a></td>
-        <td>Pragmatike</td>
-        <td>check</td>
-        <td>mid</td>
-        <td>38</td>
-        <td>2026-11-12</td>
-        <td>RemoteOK</td>
-      </tr>
-      <tr>
-        <td>backend</td>
-        <td><a href="https://remoteOK.com/remote-jobs/remote-data-engineer-addepto-1137714" target="_blank" rel="noopener">Data Engineer</a></td>
-        <td>Addepto</td>
-        <td>check</td>
-        <td>mid</td>
-        <td>38</td>
-        <td>2026-11-10</td>
-        <td>RemoteOK</td>
-      </tr>
-        </tbody>
-      </table>
+    <div class="hero-actions">
+      <a class="btn primary" href="#roles">Browse 36 roles</a>
+      <a class="btn" href="https://github.com/Aphoe4x/job-radar" target="_blank" rel="noopener">View the code</a>
     </div>
   </section>
+
+  <div class="metrics">
+    <div class="metric">
+      <div class="k">Active roles</div>
+      <div class="v" id="total">36</div>
+      <div class="s">ranked by fit and recency</div>
+    </div>
+    <div class="metric">
+      <div class="k">Role families</div>
+      <div class="v">5</div>
+      <div class="s">AI, full-stack, frontend, backend, WordPress</div>
+    </div>
+    <div class="metric">
+      <div class="k">Regions</div>
+      <div class="v">3</div>
+      <div class="s">Africa / Nigeria eligible · Worldwide · Check region</div>
+    </div>
+    <div class="metric">
+      <div class="k">Updated</div>
+      <div class="v">29 Nov 2026</div>
+      <div class="s">from public APIs</div>
+    </div>
+  </div>
+
+  <section class="section" id="roles">
+    <div class="section-head">
+      <span class="eyebrow">01 — shortlist</span>
+      <h2>Ranked roles</h2>
+      <span class="hint">search, filter, sort</span>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div class="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input id="search" type="search" placeholder="Search roles, companies, locations…" aria-label="Search jobs">
+        </div>
+        <select id="region" aria-label="Filter by region">
+          <option value="">All regions (36)</option>
+                                    <option value="worldwide">Worldwide (20)</option>
+                                                <option value="africa">Africa / Nigeria eligible (1)</option>
+                                                <option value="check">Check region (15)</option>
+                                                    </select>
+        <button class="btn small" id="reset" type="button">Reset</button>
+      </div>
+
+      <div class="chip-row" id="family-chips">
+        <button class="filter-chip active" type="button" data-family="">All <span>36</span></button>
+                  <button class="filter-chip" type="button" data-family="ai">AI / ML <span>6</span></button>
+                  <button class="filter-chip" type="button" data-family="fullstack">Full-stack <span>10</span></button>
+                  <button class="filter-chip" type="button" data-family="frontend">Frontend <span>3</span></button>
+                  <button class="filter-chip" type="button" data-family="backend">Backend <span>12</span></button>
+                  <button class="filter-chip" type="button" data-family="wordpress">WordPress <span>5</span></button>
+              </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="sortable" data-col="family" scope="col">Family</th>
+              <th class="sortable" data-col="title" scope="col">Role</th>
+              <th class="sortable" data-col="region" scope="col">Region</th>
+              <th class="sortable col-level" data-col="level" scope="col">Level</th>
+              <th class="sortable num" data-col="score" scope="col">Score</th>
+              <th class="sortable col-posted" data-col="posted" scope="col">Posted</th>
+              <th class="sortable col-source" data-col="source" scope="col">Source</th>
+            </tr>
+          </thead>
+          <tbody id="jobs-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel-foot">
+        Showing <b id="shown">36</b> of <b>36</b> roles
+        <span class="sep">·</span>
+        click a column to sort
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sources">
+    <div class="section-head">
+      <span class="eyebrow">02 — sources</span>
+      <h2>Where the roles come from</h2>
+      <span class="hint">8 public feeds, no keys</span>
+    </div>
+    <div class="source-grid">
+              <div class="source-card">
+          <b>Remotive</b>
+          <span>API</span>
+        </div>
+              <div class="source-card">
+          <b>RemoteOK</b>
+          <span>API</span>
+        </div>
+              <div class="source-card">
+          <b>Jobicy</b>
+          <span>API</span>
+        </div>
+              <div class="source-card">
+          <b>Working Nomads</b>
+          <span>API</span>
+        </div>
+              <div class="source-card">
+          <b>Himalayas</b>
+          <span>API</span>
+        </div>
+              <div class="source-card">
+          <b>We Work Remotely</b>
+          <span>RSS</span>
+        </div>
+              <div class="source-card">
+          <b>HN Who is hiring</b>
+          <span>Algolia</span>
+        </div>
+              <div class="source-card">
+          <b>WordPress Jobs</b>
+          <span>RSS</span>
+        </div>
+          </div>
+  </section>
+
+  <footer class="foot">
+    <span>Built with Laravel + FrankenPHP. No API keys, no paid services.</span>
+    <span>
+      <a href="https://github.com/Aphoe4x/job-radar" target="_blank" rel="noopener">Source</a> ·
+      <a href="https://github.com/Aphoe4x/job-radar/blob/main/app/Console/Commands/RadarCommand.php" target="_blank" rel="noopener">php artisan radar</a> ·
+      <a href="https://aphoe4x.github.io/job-radar/" target="_blank" rel="noopener">Static mirror</a>
+    </span>
+  </footer>
 </main>
 
-<footer>
-  <a href="https://github.com/Aphoe4x/job-radar">View the job-radar repo on GitHub</a> &middot;
-  <a href="https://github.com/Aphoe4x/job-radar/blob/main/app/Console/Commands/RadarCommand.php">RadarCommand (php artisan radar)</a> &middot;
-  <a href="https://github.com/Aphoe4x/job-radar/tree/main/out">out/shortlist.md, out/shortlist.csv, out/all.json</a>
-</footer>
+<script>
+(function () {
+  'use strict';
+
+  const jobs = [{"source":"We Work Remotely","title":"Data Engineer II, Credit Reporting","company":"Sezzle","location":"EMEA Only","url":"https:\/\/weworkremotely.com\/remote-jobs\/sezzle-data-engineer-ii-credit-reporting","posted":"2026-11-11T17:01:13.000Z","family":"backend","level":"mid","region":"africa","score":78,"ageDays":9},{"source":"We Work Remotely","title":"Escalation Engineer","company":"Cockroach Labs","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/cockroach-labs-escalation-engineer","posted":"2026-11-20T18:32:40.000Z","family":"fullstack","level":"mid","region":"worldwide","score":75,"ageDays":0},{"source":"We Work Remotely","title":"Ecosystem Engineer","company":"Ritual","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/ritual-ecosystem-engineer","posted":"2026-11-20T18:31:41.000Z","family":"fullstack","level":"mid","region":"worldwide","score":75,"ageDays":0},{"source":"We Work Remotely","title":"Machine Learning Engineer, Assistance Engineering","company":"Airbnb","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/airbnb-machine-learning-engineer-assistance-engineering","posted":"2026-11-19T18:31:42.000Z","family":"ai","level":"mid","region":"worldwide","score":75,"ageDays":1},{"source":"We Work Remotely","title":"Forward Deployed Engineer","company":"Fin","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/fin-forward-deployed-engineer","posted":"2026-11-19T18:31:40.000Z","family":"fullstack","level":"mid","region":"worldwide","score":75,"ageDays":1},{"source":"Jobicy","title":"Full-Stack Engineer (Backend Leaning) - Creative Agents","company":"Elevenlabs","location":"Anywhere","url":"https:\/\/jobicy.com\/jobs\/155939-full-stack-engineer-backend-leaning-creative-agents","posted":"2026-11-19T03:30:18.000Z","family":"fullstack","level":"mid","region":"worldwide","score":75,"ageDays":2},{"source":"Jobicy","title":"Software Engineer - Auth","company":"Supabase","location":"Anywhere","url":"https:\/\/jobicy.com\/jobs\/153449-software-engineer-auth","posted":"2026-11-18T03:05:09.000Z","family":"frontend","level":"mid","region":"worldwide","score":75,"ageDays":3},{"source":"Jobicy","title":"Postgres Deployment Engineer (Nix)","company":"Supabase","location":"Anywhere","url":"https:\/\/jobicy.com\/jobs\/153446-postgres-deployment-engineer-nix","posted":"2026-11-18T03:05:06.000Z","family":"backend","level":"mid","region":"worldwide","score":75,"ageDays":3},{"source":"We Work Remotely","title":"AI Creative Engineer (Social Media)","company":"Elvoro","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/elvoro-ai-creative-engineer-social-media","posted":"2026-11-18T00:12:31.000Z","family":"ai","level":"mid","region":"worldwide","score":75,"ageDays":3},{"source":"Jobicy","title":"Platform Engineer - Compute","company":"Supabase","location":"Anywhere","url":"https:\/\/jobicy.com\/jobs\/162979-platform-engineer-compute","posted":"2026-11-17T13:39:12.000Z","family":"backend","level":"mid","region":"worldwide","score":72,"ageDays":3},{"source":"Jobicy","title":"Site Reliability Engineer","company":"Supabase","location":"Anywhere","url":"https:\/\/jobicy.com\/jobs\/155391-site-reliability-engineer-4","posted":"2026-11-15T03:45:14.000Z","family":"backend","level":"mid","region":"worldwide","score":72,"ageDays":6},{"source":"Jobicy","title":"Platform Engineer, Managed Postgres","company":"Supabase","location":"Anywhere","url":"https:\/\/jobicy.com\/jobs\/155389-platform-engineer-managed-postgres","posted":"2026-11-15T03:45:12.000Z","family":"backend","level":"mid","region":"worldwide","score":72,"ageDays":6},{"source":"Jobicy","title":"AI Platform Engineer","company":"Supabase","location":"Anywhere","url":"https:\/\/jobicy.com\/jobs\/155385-ai-platform-engineer","posted":"2026-11-15T03:45:11.000Z","family":"ai","level":"mid","region":"worldwide","score":72,"ageDays":6},{"source":"We Work Remotely","title":"Full-Stack Engineer","company":"OpenTrain AI","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/opentrain-ai-full-stack-engineer","posted":"2026-11-06T20:13:18.000Z","family":"fullstack","level":"mid","region":"worldwide","score":64,"ageDays":14},{"source":"We Work Remotely","title":"Backend Product Software Engineer","company":"Dropbox","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/dropbox-backend-product-software-engineer-1","posted":"2026-10-31T07:31:12.000Z","family":"backend","level":"mid","region":"worldwide","score":64,"ageDays":21},{"source":"We Work Remotely","title":"Backend Engineer, Knowledge Graph","company":"GitLab","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/gitlab-backend-engineer-knowledge-graph","posted":"2026-10-31T07:31:02.000Z","family":"backend","level":"mid","region":"worldwide","score":64,"ageDays":21},{"source":"Remotive","title":"Full-Stack Developer","company":"Fluence International, Inc.","location":"Worldwide","url":"https:\/\/remotive.com\/remote-jobs\/software-development\/full-stack-developer-2091165","posted":"2026-10-29T18:22:41.000Z","family":"fullstack","level":"mid","region":"worldwide","score":64,"ageDays":22},{"source":"We Work Remotely","title":"Backend \/ Platform Developer Consultant (Temporal &amp; Kubernetes)","company":"Bitovi","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/bitovi-backend-platform-developer-consultant-temporal-kubernetes","posted":"2026-10-29T22:31:03.000Z","family":"backend","level":"mid","region":"worldwide","score":64,"ageDays":22},{"source":"We Work Remotely","title":"Front-End Developer","company":"Cambridge Information Group Inc","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/cambridge-information-group-inc-front-end-developer","posted":"2026-10-28T21:42:43.000Z","family":"frontend","level":"mid","region":"worldwide","score":64,"ageDays":23},{"source":"We Work Remotely","title":"Frontend Engineer, Ads","company":"Reddit","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/reddit-frontend-engineer-ads","posted":"2026-10-26T07:31:27.000Z","family":"frontend","level":"mid","region":"worldwide","score":64,"ageDays":26},{"source":"We Work Remotely","title":"Software Engineer - PlanetScale Postgres","company":"PlanetScale","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/planetscale-software-engineer-planetscale-postgres","posted":"2026-10-25T07:30:54.000Z","family":"fullstack","level":"mid","region":"worldwide","score":64,"ageDays":27},{"source":"Himalayas","title":"Full Stack Developer Intern","company":"ASG Company","location":"","url":"https:\/\/himalayas.app\/companies\/asg-company\/jobs\/full-stack-developer-intern?utm_source=api","posted":"2026-11-20T19:30:27.000Z","family":"fullstack","level":"intern","region":"check","score":55,"ageDays":0},{"source":"WordPress Jobs","title":"WordPress Plugin Growth Marketer (Part-Time, 5-8 hrs\/week, Remote)","company":"","location":"","url":"https:\/\/jobs.wordpress.net\/job\/wordpress-plugin-growth-marketer-part-time-5-8-hrs-week-remote\/","posted":"2026-11-20T18:24:13.000Z","family":"wordpress","level":"mid","region":"check","score":48,"ageDays":0},{"source":"WordPress Jobs","title":"[Astra] DevOps Engineer (WordPress &#038; Hosting)","company":"","location":"Remote work Flexible working hours Competitive pay Paid time off A","url":"https:\/\/jobs.wordpress.net\/job\/astra-devops-engineer-wordpress-hosting\/","posted":"2026-11-18T18:57:08.000Z","family":"wordpress","level":"mid","region":"check","score":48,"ageDays":2},{"source":"RemoteOK","title":"Infrastructure Software Engineer","company":"Dropbox","location":"North America","url":"https:\/\/remoteOK.com\/remote-jobs\/remote-infrastructure-software-engineer-dropbox-1137857","posted":"2026-11-19T20:30:17.000Z","family":"backend","level":"mid","region":"check","score":45,"ageDays":1},{"source":"RemoteOK","title":"Engineer Software Defined Vehicle Simulation and Development","company":"NIKI Digital Engineering","location":"","url":"https:\/\/remoteOK.com\/remote-jobs\/remote-engineer-software-defined-vehicle-simulation-and-development-niki-digital-engineering-1137839","posted":"2026-11-19T16:00:34.000Z","family":"backend","level":"mid","region":"check","score":45,"ageDays":1},{"source":"We Work Remotely","title":"Finance Systems Engineer","company":"Go1 Australia","location":"Oceania Only","url":"https:\/\/weworkremotely.com\/remote-jobs\/go1-australia-finance-systems-engineer","posted":"2026-11-19T17:03:28.000Z","family":"fullstack","level":"mid","region":"check","score":45,"ageDays":1},{"source":"RemoteOK","title":"Software Engineer AI Coding Tasks","company":"Askable","location":"","url":"https:\/\/remoteOK.com\/remote-jobs\/remote-software-engineer-ai-coding-tasks-askable-1137808","posted":"2026-11-19T05:56:01.000Z","family":"ai","level":"mid","region":"check","score":45,"ageDays":2},{"source":"RemoteOK","title":"SEO Full Stack Engineer","company":"Treatwell","location":"","url":"https:\/\/remoteOK.com\/remote-jobs\/remote-seo-full-stack-engineer-treatwell-1137805","posted":"2026-11-18T16:00:31.000Z","family":"fullstack","level":"mid","region":"check","score":45,"ageDays":2},{"source":"WordPress Jobs","title":"Web Developer\/Partner","company":"","location":"","url":"https:\/\/jobs.wordpress.net\/job\/web-developer-partner\/","posted":"2026-11-17T19:13:29.000Z","family":"wordpress","level":"mid","region":"check","score":45,"ageDays":3},{"source":"RemoteOK","title":"Expert Talent Pool Physical AI","company":"Clera","location":"","url":"https:\/\/remoteOK.com\/remote-jobs\/remote-expert-talent-pool-physical-ai-clera-1137799","posted":"2026-11-17T00:00:29.000Z","family":"ai","level":"mid","region":"check","score":42,"ageDays":4},{"source":"WordPress Jobs","title":"WordPress expert","company":"","location":"","url":"https:\/\/jobs.wordpress.net\/job\/wordpress-expert-38\/","posted":"2026-11-11T21:16:47.000Z","family":"wordpress","level":"mid","region":"check","score":41,"ageDays":9},{"source":"WordPress Jobs","title":"Web Site Developer &#8211; Project","company":"","location":"","url":"https:\/\/jobs.wordpress.net\/job\/web-site-developer-project\/","posted":"2026-11-11T21:15:08.000Z","family":"wordpress","level":"mid","region":"check","score":41,"ageDays":9},{"source":"RemoteOK","title":"Software Engineer AI Tooling","company":"Supabase","location":"","url":"https:\/\/remoteOK.com\/remote-jobs\/remote-software-engineer-ai-tooling-supabase-1137793","posted":"2026-11-13T00:00:15.000Z","family":"ai","level":"mid","region":"check","score":38,"ageDays":8},{"source":"RemoteOK","title":"Research Engineer Privacy and Anonymization","company":"Pragmatike","location":"","url":"https:\/\/remoteOK.com\/remote-jobs\/remote-research-engineer-privacy-and-anonymization-pragmatike-1137792","posted":"2026-11-12T16:00:38.000Z","family":"backend","level":"mid","region":"check","score":38,"ageDays":8},{"source":"RemoteOK","title":"Data Engineer","company":"Addepto","location":"","url":"https:\/\/remoteOK.com\/remote-jobs\/remote-data-engineer-addepto-1137714","posted":"2026-11-10T16:00:04.000Z","family":"backend","level":"mid","region":"check","score":38,"ageDays":10}];
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const FAMILY = { ai: 'AI / ML', fullstack: 'Full-stack', frontend: 'Frontend', backend: 'Backend', wordpress: 'WordPress' };
+  const REGION = { worldwide: 'Worldwide', africa: 'Africa', check: 'Check', no: 'Locked' };
+  const FAMILY_KEYS = Object.keys(FAMILY);
+  const REGION_KEYS = Object.keys(REGION);
+
+  const search = document.getElementById('search');
+  const region = document.getElementById('region');
+  const tbody = document.getElementById('jobs-tbody');
+  const shown = document.getElementById('shown');
+
+  let familyFilter = '';
+  let sortCol = 'score';
+  let sortAsc = false;
+
+  const filtered = () => {
+    const q = search.value.trim().toLowerCase();
+    const r = region.value;
+    return jobs.filter((j) =>
+      (!q || (j.title + ' ' + j.company + ' ' + (j.location || '')).toLowerCase().includes(q)) &&
+      (!familyFilter || j.family === familyFilter) &&
+      (!r || j.region === r)
+    );
+  };
+
+  const sortValue = (j, col) => {
+    if (col === 'score') return Number(j.score) || 0;
+    if (col === 'posted') {
+      const t = Date.parse(j.posted || '');
+      return Number.isNaN(t) ? 0 : t;
+    }
+    return String(j[col] ?? '').toLowerCase();
+  };
+
+  const ageLabel = (j) => {
+    const raw = j.ageDays;
+    const age = raw === null || raw === undefined || raw === '' ? NaN : Number(raw);
+    if (Number.isFinite(age)) {
+      if (age <= 0) return 'today';
+      if (age === 1) return '1d ago';
+      return `${age}d ago`;
+    }
+    return j.posted ? String(j.posted).slice(0, 10) : '—';
+  };
+
+  const resetFilters = () => {
+    search.value = '';
+    region.value = '';
+    familyFilter = '';
+    sortCol = 'score';
+    sortAsc = false;
+    document.querySelectorAll('#family-chips .filter-chip').forEach((b) => {
+      b.classList.toggle('active', b.dataset.family === '');
+    });
+    document.querySelectorAll('thead th.sortable').forEach((t) => {
+      delete t.dataset.dir;
+      t.removeAttribute('aria-sort');
+    });
+    const scoreTh = document.querySelector('th[data-col="score"]');
+    if (scoreTh) {
+      scoreTh.dataset.dir = 'desc';
+      scoreTh.setAttribute('aria-sort', 'descending');
+    }
+    render();
+  };
+
+  const render = () => {
+    const list = filtered().slice().sort((a, b) => {
+      const A = sortValue(a, sortCol);
+      const B = sortValue(b, sortCol);
+      if (A === B) return 0;
+      if (A < B) return sortAsc ? -1 : 1;
+      return sortAsc ? 1 : -1;
+    });
+
+    if (!list.length) {
+      tbody.innerHTML = '<tr><td colspan="7"><div class="empty">No roles match those filters. <button type="button" id="empty-reset">Clear filters</button></div></td></tr>';
+      const emptyReset = document.getElementById('empty-reset');
+      if (emptyReset) emptyReset.addEventListener('click', resetFilters);
+    } else {
+      tbody.innerHTML = list.map((j) => {
+        const fam = FAMILY_KEYS.includes(j.family) ? j.family : 'backend';
+        const reg = REGION_KEYS.includes(j.region) ? j.region : 'check';
+        const posted = j.posted ? String(j.posted).slice(0, 10) : '';
+        return `
+          <tr class="appearing">
+            <td><span class="chip chip-${fam}">${esc(FAMILY[fam])}</span></td>
+            <td>
+              <a class="role" href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>
+              <div class="role-sub">${esc(j.company)}${j.location ? ' · ' + esc(j.location) : ''}</div>
+            </td>
+            <td><span class="chip chip-${reg}">${esc(REGION[reg])}</span></td>
+            <td class="col-level">${esc(j.level || '—')}</td>
+            <td class="num score">${esc(j.score)}</td>
+            <td class="col-posted posted" title="${esc(posted)}">${esc(ageLabel(j))}</td>
+            <td class="col-source source">${esc(j.source || '—')}</td>
+          </tr>`;
+      }).join('');
+    }
+
+    shown.textContent = list.length;
+  };
+
+  document.querySelectorAll('#family-chips .filter-chip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      familyFilter = btn.dataset.family;
+      document.querySelectorAll('#family-chips .filter-chip').forEach((b) => {
+        b.classList.toggle('active', b === btn);
+      });
+      render();
+    });
+  });
+
+  document.querySelectorAll('thead th.sortable').forEach((th) => {
+    th.addEventListener('click', () => {
+      if (th.dataset.col === sortCol) {
+        sortAsc = !sortAsc;
+      } else {
+        sortCol = th.dataset.col;
+        sortAsc = ['family', 'title', 'region', 'level', 'source'].includes(sortCol);
+      }
+      document.querySelectorAll('thead th.sortable').forEach((t) => {
+        delete t.dataset.dir;
+        t.removeAttribute('aria-sort');
+      });
+      th.dataset.dir = sortAsc ? 'asc' : 'desc';
+      th.setAttribute('aria-sort', sortAsc ? 'ascending' : 'descending');
+      render();
+    });
+  });
+
+  search.addEventListener('input', render);
+  region.addEventListener('change', render);
+  document.getElementById('reset').addEventListener('click', resetFilters);
+
+  const scoreTh = document.querySelector('th[data-col="score"]');
+  if (scoreTh) {
+    scoreTh.dataset.dir = 'desc';
+    scoreTh.setAttribute('aria-sort', 'descending');
+  }
+
+  render();
+})();
+</script>
 </body>
 </html>
