@@ -12,6 +12,8 @@ No API keys, no paid services, no LLM calls.
 **Live Laravel app:** https://job-radar-ivory-one.vercel.app/jobs  
 **Static view (same data):** https://aphoe4x.github.io/job-radar/
 
+[![CI](https://github.com/Aphoe4x/job-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/Aphoe4x/job-radar/actions/workflows/ci.yml)
+
 ![Job radar shortlist: metric cards, family filters and a sortable role table](docs/screenshot.png)
 
 ## Usage
