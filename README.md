@@ -9,7 +9,8 @@ applicant can take, and writes the shortlist files to `out/`:
 
 No API keys, no paid services, no LLM calls.
 
-**Live view (same data as the repo):** https://aphoe4x.github.io/job-radar/
+**Live Laravel app:** https://job-radar-ivory-one.vercel.app/jobs  
+**Static view (same data):** https://aphoe4x.github.io/job-radar/
 
 ## Usage
 
@@ -47,3 +48,13 @@ Emea-or-unclear.
 Re-run `php artisan radar` to re-fetch. The GitHub Pages site
 (`gh-pages` branch) renders `out/all.json`; to point it at new data, push the
 fresh `out/` files.
+
+## Deploy
+
+The app ships as a container (`Dockerfile.vercel` + `Caddyfile`) and runs on
+Vercel's container runtime with FrankenPHP. `/health` returns
+`{"status":"ok"}`; the shortlist is at `/jobs`.
+
+Set `APP_KEY` in the Vercel project's environment before the first request.
+The container is stateless: cache and sessions use the `array` driver, and
+`out/` is baked into the image.
