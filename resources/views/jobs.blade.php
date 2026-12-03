@@ -1,6 +1,6 @@
 @php
 $jobs = json_decode(file_get_contents(base_path('out/all.json')), true) ?: [];
-$keep = ['family', 'title', 'company', 'location', 'url', 'posted', 'source', 'level', 'region', 'score', 'ageDays'];
+$keep = ['family', 'title', 'company', 'location', 'url', 'posted', 'source', 'level', 'region', 'regionReason', 'score', 'ageDays'];
 $page = array_map(fn ($j) => array_intersect_key($j ?? [], array_flip($keep)), $jobs);
 $famLabel = fn ($f) => match ($f) {
     'ai' => 'AI / ML',
@@ -22,10 +22,14 @@ $famOrder = ['ai', 'fullstack', 'frontend', 'backend', 'wordpress'];
 $regLabel = fn ($r) => match ($r) {
     'africa' => 'Africa / Nigeria eligible',
     'worldwide' => 'Worldwide',
-    'check' => 'Check region',
+    'check' => 'Verify region',
     'no' => 'Region locked',
     default => $r,
 };
+$meta = json_decode(@file_get_contents(base_path('out/meta.json')) ?: '[]', true) ?: [];
+$regionLocked = (int)($meta['regionLocked'] ?? 0);
+$openCount = ($regCount['africa'] ?? 0) + ($regCount['worldwide'] ?? 0);
+$verifyCount = $regCount['check'] ?? 0;
 $updatedAt = @filemtime(base_path('out/all.json')) ?: time();
 $sources = [
     ['Remotive', 'API'],
@@ -47,7 +51,7 @@ $sources = [
   <meta name="description" content="A free job radar for Nigeria-based applicants: worldwide-remote roles from public APIs, filtered and ranked. Built with PHP/Laravel.">
   <meta name="theme-color" content="#f5f5f5">
   <meta property="og:title" content="Job radar">
-  <meta property="og:description" content="Worldwide-remote roles filtered for Nigeria-based applicants. 36 active roles, updated from public APIs.">
+  <meta property="og:description" content="Worldwide-remote roles filtered for Nigeria-based applicants. {{ count($jobs) }} active roles, updated from public APIs.">
   <meta property="og:type" content="website">
   <style>
     :root {
@@ -553,11 +557,12 @@ $sources = [
 <main class="wrap">
   <section class="hero">
     <span class="eyebrow">PHP / Laravel · free · no keys</span>
-    <h1>Remote jobs you<br>can actually take.</h1>
+    <h1>Remote jobs,<br>filtered for Nigeria.</h1>
     <p class="lede">
-      A job radar for Nigeria-based applicants. It pulls from public job APIs, drops roles that
-      won't hire here, and ranks the rest. <b>{{ count($jobs) }} active roles</b>, last refreshed
-      {{ date('j M Y', $updatedAt) }}.
+      It pulls from public job APIs, reads each posting, and drops the roles that need US, Canadian
+      or EU work authorization — the ones a Nigeria-based applicant can't take.
+      <b>{{ count($jobs) }} roles left</b>, last refreshed {{ date('j M Y', $updatedAt) }}.
+      <b>{{ $regionLocked }} region-locked roles</b> were removed today.
     </p>
     <div class="hero-actions">
       <a class="btn primary" href="#roles">Browse {{ count($jobs) }} roles</a>
@@ -572,19 +577,19 @@ $sources = [
       <div class="s">ranked by fit and recency</div>
     </div>
     <div class="metric">
-      <div class="k">Role families</div>
-      <div class="v">{{ count($famOrder) }}</div>
-      <div class="s">AI, full-stack, frontend, backend, WordPress</div>
+      <div class="k">Open to Nigeria</div>
+      <div class="v">{{ $openCount }}</div>
+      <div class="s">worldwide or Africa-eligible</div>
     </div>
     <div class="metric">
-      <div class="k">Regions</div>
-      <div class="v">{{ count($regCount) }}</div>
-      <div class="s">{{ implode(' · ', array_map($regLabel, array_keys($regCount))) }}</div>
+      <div class="k">Verify first</div>
+      <div class="v">{{ $verifyCount }}</div>
+      <div class="s">region unclear — read before applying</div>
     </div>
     <div class="metric">
-      <div class="k">Updated</div>
-      <div class="v">{{ date('j M Y', $updatedAt) }}</div>
-      <div class="s">from public APIs</div>
+      <div class="k">Hidden</div>
+      <div class="v">{{ $regionLocked }}</div>
+      <div class="s">needed work authorization elsewhere</div>
     </div>
   </div>
 
@@ -643,6 +648,8 @@ $sources = [
         Showing <b id="shown">{{ count($jobs) }}</b> of <b>{{ count($jobs) }}</b> roles
         <span class="sep">·</span>
         click a column to sort
+        <span class="sep">·</span>
+        {{ $regionLocked }} region-locked roles were filtered out
       </div>
     </div>
   </section>
@@ -681,7 +688,7 @@ $sources = [
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const FAMILY = { ai: 'AI / ML', fullstack: 'Full-stack', frontend: 'Frontend', backend: 'Backend', wordpress: 'WordPress' };
-  const REGION = { worldwide: 'Worldwide', africa: 'Africa', check: 'Check', no: 'Locked' };
+  const REGION = { worldwide: 'Worldwide', africa: 'Africa', check: 'Verify', no: 'Locked' };
   const FAMILY_KEYS = Object.keys(FAMILY);
   const REGION_KEYS = Object.keys(REGION);
 
@@ -770,7 +777,7 @@ $sources = [
               <a class="role" href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>
               <div class="role-sub">${esc(j.company)}${j.location ? ' · ' + esc(j.location) : ''}</div>
             </td>
-            <td><span class="chip chip-${reg}">${esc(REGION[reg])}</span></td>
+            <td><span class="chip chip-${reg}" title="${esc(j.regionReason || '')}">${esc(REGION[reg])}</span></td>
             <td class="col-level">${esc(j.level || '—')}</td>
             <td class="num score">${esc(j.score)}</td>
             <td class="col-posted posted" title="${esc(posted)}">${esc(ageLabel(j))}</td>

@@ -1,11 +1,12 @@
 # Job radar — free worldwide-remote jobs for Nigeria-based applicants (PHP/Laravel)
 
-A Laravel app that pulls from public job APIs, keeps only roles a Nigeria-based
-applicant can take, and writes the shortlist files to `out/`:
+A Laravel app that pulls from public job APIs, reads each posting, and keeps
+only roles a Nigeria-based applicant can realistically take. It writes:
 
 - `out/shortlist.md` — human-readable, ranked, grouped by role family
 - `out/shortlist.csv` — one row per job, for spreadsheets
-- `out/all.json` — every normalized job, for re-filtering later
+- `out/all.json` — every kept job, with a `region` and `regionReason`
+- `out/meta.json` — how many roles were fetched, kept, and hidden as region-locked
 
 No API keys, no paid services, no LLM calls.
 
@@ -44,8 +45,30 @@ Target families: **AI/ML** (ai, ml, llm, machine learning, data scientist,
 platform engineer, …), **full-stack**, **frontend** (react, vue, angular, …),
 **backend** (node, python, PHP, Java/.NET, …) and **WordPress**.
 
-Target levels: **intern / junior / mid** (and above), worldwide / Africa /
-Emea-or-unclear.
+Target levels: **intern / junior / mid** (and above).
+
+## Eligibility filter
+
+The public feeds lie in both directions: We Work Remotely labels many
+country-locked posts "Anywhere in the World", while Remotive and Jobicy often
+leave the region blank. So `App\Support\RegionClassifier` reads the location
+field, the `Headquarters:` line, and the posting body, and returns one of:
+
+| Region | Meaning |
+| --- | --- |
+| `africa` | explicitly open to Africa / Nigeria / EMEA |
+| `worldwide` | location says anywhere / worldwide, and nothing contradicts it |
+| `check` | region unclear — read the post before applying |
+| `no` | locked to another country or region; the role is dropped |
+
+Hard blockers win over a vague "Anywhere in the World": work-authorization
+phrases ("must be authorized to work in the US"), "Headquarters: Remote,
+United States", "Remote (Canada)", a US state in the location, on-site/hybrid
+roles, and a country in the title such as "Python Developer (Ecuador)".
+
+The UI shows the `check` roles separately and reports how many region-locked
+roles were hidden, so the filter is visible rather than silent. The classifier
+has unit tests in `tests/Unit/RegionClassifierTest.php`.
 
 ## Refresh
 
