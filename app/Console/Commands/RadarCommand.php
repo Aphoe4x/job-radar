@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Support\RegionClassifier;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Http;
 
@@ -50,16 +51,6 @@ class RadarCommand extends Command
     private const SENIOR = '/\bsenior\b|\bsr\.?\b|\blead\b|\bstaff\b|\bprincipal\b|\bhead of\b|\bdirector\b|\bmanager\b|\bvp\b|\bchief\b|\barchitect\b/i';
     private const INTERN = '/\bintern(ship)?\b|\btrainee\b|\bgraduate\s?(program|scheme)?\b|\bworking student\b/i';
     private const JUNIOR = '/\bjunior\b|\bjr\.?\b|\bentry[\s-]?level\b|\bassociate\b|\bnew grad\b|\bfresher\b/i';
-
-    private const WORLDWIDE = '/world[\s-]?wide|anywhere in the world|anywhere|global(ly)?|all countries|most countries|international|remote\s*\(\s*world/i';
-    private const AFRICA = '/\bafrica\b|\bnigeria\b|\bemea\b|\bsub[\s-]?saharan\b|\bafrican\b/i';
-    private const BLOCKED_REGION = '/\b(us|u\.s\.|usa|united states|any state|canada|uk|united kingdom|europe|eu|eu only|eea|australia|india|latam|latin america|americas|apac|asia|brazil|mexico|germany|france|spain|netherlands|poland|portugal|ireland|chile|argentina|colombia|peru|china|japan|singapore|pakistan|philippines|indonesia|vietnam|israel|turkey|egypt|morocco|ukraine|california|new york|nyc|texas|washington|seattle|san francisco|bay area|boston|chicago|austin|denver|atlanta|toronto|vancouver)\b/i';
-
-    /** "must be authorized to work in the US", "remote (US)", … — bodies claiming US-only roles. */
-    private const BLOCKED_TEXT = '/(must|need to|required to|only)\s+(be\s+)?(authorized|eligible|legally)\s+to\s+work\s+in\s+the\s+(us|u\.s\.|usa|united states|canada|uk)|us\s+(citizens?|residents?)\s+only|must\s+(reside|live)\s+in\s+the\s+(us|u\.s\.|usa|united states|canada)|remote\s*[-–(]\s*(us|u\.s\.|usa|united states|canada)\s*\)?/i';
-
-    /** A US state abbreviation after a comma is a location lock: "Austin, TX". */
-    private const US_STATE = '/,\s*(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)\b/';
 
     private const FAMILY_ORDER = ['ai', 'fullstack', 'frontend', 'backend', 'wordpress'];
     private const FAMILY_LABEL = [
@@ -116,6 +107,9 @@ class RadarCommand extends Command
 
         $seen = [];
         $kept = [];
+        $classifier = new RegionClassifier();
+        $regionLocked = 0;
+        $regionReasons = [];
         foreach ($all as $job) {
             $key = $this->normalizeKey($job);
             if (isset($seen[$key])) continue;
@@ -124,7 +118,9 @@ class RadarCommand extends Command
             $age = $this->daysAgo($job['posted'] ?? null);
             if ($age > $maxAge) continue;
 
-            $title = (string)($job['title'] ?? '');
+            $title = $this->decode((string)($job['title'] ?? ''));
+            $job['title'] = $title;
+            $job['company'] = $this->decode((string)($job['company'] ?? ''));
             if (!preg_match(self::TECH_TITLE, $title) || preg_match(self::EXCLUDE_TITLE, $title)) continue;
 
             $family = $this->roleFamily($title, (string)($job['tags'] ?? ''), substr((string)($job['text'] ?? ''), 0, 1500));
@@ -134,8 +130,17 @@ class RadarCommand extends Command
             $level = $this->levelOf($title, (string)($job['text'] ?? ''));
             if ($level === 'senior') continue;
 
-            $region = $this->regionOf((string)($job['location'] ?? ''), (string)($job['text'] ?? ''), $title);
-            if ($region === 'no') continue;
+            [$region, $reason] = $classifier->classify(
+                (string)($job['location'] ?? ''),
+                (string)($job['text'] ?? ''),
+                $title,
+                (string)($job['hq'] ?? '')
+            );
+            if ($region === RegionClassifier::NO) {
+                $regionLocked++;
+                $regionReasons[$reason] = ($regionReasons[$reason] ?? 0) + 1;
+                continue;
+            }
 
             $score = $this->scoreJob($job, $family, $level, $region);
             if ($score < $minScore) continue;
@@ -143,6 +148,7 @@ class RadarCommand extends Command
             $job['family'] = $family;
             $job['level'] = $level;
             $job['region'] = $region;
+            $job['regionReason'] = $reason;
             $job['score'] = $score;
             $job['ageDays'] = (int)round($age);
             $kept[] = $job;
@@ -155,10 +161,11 @@ class RadarCommand extends Command
             $counts[$f] = count(array_filter($kept, fn ($j) => $j['family'] === $f));
         }
 
-        $this->writeOutputs($kept, array_column($sourceFns, 0), $maxAge, $counts);
+        $this->writeOutputs($kept, array_column($sourceFns, 0), $maxAge, $counts, count($all), $regionLocked, $regionReasons);
 
         $this->line('');
         $this->line('Kept ' . count($kept) . ' roles.');
+        $this->line('Dropped ' . $regionLocked . ' roles as region-locked.');
         foreach (self::FAMILY_ORDER as $f) $this->line('  ' . self::FAMILY_LABEL[$f] . ': ' . $counts[$f]);
         $this->line('');
         $this->line('Wrote ' . base_path('out/shortlist.md'));
@@ -196,13 +203,17 @@ class RadarCommand extends Command
         foreach ($m[0] as $raw) {
             $pick = fn ($tag) => $this->pickTag($raw, $tag);
             $text = $this->strip($pick('description') . ' ' . $pick('content:encoded'));
-            $where = [];
-            preg_match('/\b(remote|anywhere(?: in the world)?|worldwide)\b[^.]{0,60}/i', $text, $where);
+            // The body often starts "Remote work Flexible working hours…"; keep only the
+            // location phrase itself so the table doesn't show a whole paragraph.
+            $location = '';
+            if (preg_match('/\b(remote(?:ly)?(?:\s*[\(\-–]\s*[A-Za-z ,\/]{2,30}\))?|anywhere(?:\s+in\s+the\s+world)?|worldwide)\b/i', $text, $wm)) {
+                $location = trim(preg_replace('/\s+/', ' ', $wm[0]) ?? $wm[0]);
+            }
             $items[] = [
                 'source' => 'WordPress Jobs',
                 'title' => $pick('title'),
                 'company' => '',
-                'location' => $where ? $where[0] : '',
+                'location' => $location,
                 'url' => $pick('link'),
                 'posted' => $this->toIso($pick('pubDate')),
                 'tags' => 'wordpress php',
@@ -234,15 +245,23 @@ class RadarCommand extends Command
                     $parts = explode(':', $title);
                     $company = array_shift($parts);
                     $hasRest = count($parts) > 0;
+                    $hq = '';
+                    $decoded = html_entity_decode($pick('description'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                    if (preg_match('/<strong>Headquarters:<\/strong>\s*([^<]{0,120})/i', $decoded, $hm)) {
+                        $hq = trim((string)(preg_split('/\s+About\s+|\r?\n/u', $hm[1], 2)[0] ?? $hm[1]));
+                        $hq = trim(str_replace("\u{00A0}", ' ', $hq));
+                    }
+                    $desc = $this->strip($pick('description'));
                     $out[] = [
                         'source' => 'We Work Remotely',
                         'title' => $hasRest ? trim(implode(':', $parts)) : $title,
                         'company' => $hasRest ? trim((string)$company) : '',
                         'location' => $pick('region'),
+                        'hq' => $hq,
                         'url' => $pick('link'),
                         'posted' => $this->toIso($pick('pubDate')),
                         'tags' => $pick('category'),
-                        'text' => $this->strip($pick('description')),
+                        'text' => $desc,
                         'salary' => '',
                     ];
                 }
@@ -411,8 +430,8 @@ class RadarCommand extends Command
             preg_match('/\$[\d,.]+k?[^|,;.]{0,30}/i', $firstBlock, $salaryM);
             $out[] = [
                 'source' => 'HN Who is hiring',
-                'title' => substr(implode(' | ', array_slice($parts, 0, 3)), 0, 160),
-                'company' => substr((string)($parts[0] ?? ''), 0, 80),
+                'title' => substr(trim((string)($parts[1] ?? '')) ?: implode(' | ', array_slice($parts, 0, 3)), 0, 160),
+                'company' => substr(trim((string)($parts[0] ?? '')), 0, 80),
                 'location' => $regionM ? $regionM[0] : '',
                 'url' => 'https://news.ycombinator.com/item?id=' . $h['objectID'],
                 'posted' => $this->toIso($h['created_at'] ?? null),
@@ -451,25 +470,6 @@ class RadarCommand extends Command
         return 'mid'; // unlabelled roles are most often mid-level
     }
 
-    /**
-     * "worldwide"  -> open to Nigeria
-     * "africa"     -> open to Nigeria (or explicitly EMEA/Africa)
-     * "check"      -> region unclear; worth reading before applying
-     * "no"         -> explicitly locked to another region
-     */
-    private function regionOf(string $location, string $text, string $title = ''): string
-    {
-        $hay = $location . ' ' . substr($text, 0, 600);
-        if (preg_match(self::AFRICA, $location) || preg_match('/\bnigeria\b/i', $hay)) return 'africa';
-        if (preg_match(self::WORLDWIDE, $location)) return 'worldwide';
-        if (preg_match(self::BLOCKED_REGION, $location)) return 'no';
-        if ($location === '' && preg_match(self::BLOCKED_REGION, $title)) return 'no';
-        if (preg_match(self::US_STATE, $location . ' ' . $title)) return 'no';
-        if (preg_match(self::BLOCKED_TEXT, $hay)) return 'no';
-        if (preg_match(self::WORLDWIDE, $hay)) return 'worldwide';
-        return 'check';
-    }
-
     private function scoreJob(array $job, string $family, string $level, string $region): int
     {
         $score = 0;
@@ -503,17 +503,23 @@ class RadarCommand extends Command
      * Normalize HTML to readable plain text for the `text` field used by the
      * family/level/region classifiers.
      */
+    /** Decode entities in short fields such as titles and company names. */
+    private function decode(string $value): string
+    {
+        $value = html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $value = str_replace("\u{00A0}", ' ', $value);
+        return trim(preg_replace('/\s+/u', ' ', $value) ?? $value);
+    }
+
     private function strip(string $html): string
     {
         $html = preg_replace('/<script[\s\S]*?<\/script>/i', ' ', $html);
         $html = preg_replace('/<style[\s\S]*?<\/style>/i', ' ', $html);
+        // Descriptions are often entity-encoded HTML, so decode before removing tags.
+        $html = html_entity_decode($html, ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $html = preg_replace('/<[^>]+>/', ' ', $html);
-        $html = str_ireplace('&nbsp;', ' ', $html);
-        $html = str_ireplace('&amp;', '&', $html);
-        $html = str_ireplace('&lt;', '<', $html);
-        $html = str_ireplace('&gt;', '>', $html);
-        $html = preg_replace('/&#\d+;/', ' ', $html);
-        $html = preg_replace('/\s+/', ' ', $html);
+        $html = str_replace("\u{00A0}", ' ', (string)$html);
+        $html = preg_replace('/\s+/u', ' ', (string)$html);
         return trim((string)$html);
     }
 
@@ -545,10 +551,20 @@ class RadarCommand extends Command
     /* Output writers                                                      */
     /* ------------------------------------------------------------------ */
 
-    private function writeOutputs(array $kept, array $sourceNames, int $maxAge, array $counts): void
+    private function writeOutputs(array $kept, array $sourceNames, int $maxAge, array $counts, int $fetched, int $regionLocked, array $regionReasons): void
     {
         $out = base_path('out');
         if (!is_dir($out)) @mkdir($out, 0777, true);
+
+        // out/meta.json — how many roles were seen and why they were dropped.
+        arsort($regionReasons);
+        file_put_contents("$out/meta.json", (string)(json_encode([
+            'generatedAt' => gmdate('c'),
+            'fetched' => $fetched,
+            'kept' => count($kept),
+            'regionLocked' => $regionLocked,
+            'regionLockedReasons' => array_slice($regionReasons, 0, 8, true),
+        ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)));
 
         // out/all.json — every normalized job.
         file_put_contents("$out/all.json", (string)(json_encode($kept, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)));
@@ -569,6 +585,7 @@ class RadarCommand extends Command
         $lines[] = '';
         $lines[] = 'Generated ' . gmdate('Y-m-d') . ' from ' . implode(', ', $sourceNames) . '.';
         $lines[] = count($kept) . ' roles kept: intern/junior/mid, worldwide/Africa/check-region, posted in the last ' . $maxAge . ' days.';
+        $lines[] = $regionLocked . ' roles were dropped because they require work authorization outside Africa.';
         $lines[] = '';
         $lines[] = 'Region key: **Africa** = explicitly open to Africa/Nigeria, **Worldwide** = anywhere, **Check** = region unclear — read before applying.';
         $lines[] = '';
