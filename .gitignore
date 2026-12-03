@@ -25,3 +25,8 @@ Thumbs.db
 
 .vercel
 .env*
+
+/apply/profile.json
+/apply/assist.js
+/apply/packs/
+/apply/index.md

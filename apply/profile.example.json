@@ -1,0 +1,30 @@
+{
+  "firstName": "Ada",
+  "lastName": "Example",
+  "fullName": "Ada Example",
+  "email": "ada@example.com",
+  "phone": "08000000000",
+  "phoneInternational": "+2348000000000",
+  "dialCode": "+234",
+  "city": "Lagos",
+  "country": "Nigeria",
+  "timezone": "WAT (UTC+1)",
+  "linkedin": "https://www.linkedin.com/in/example/",
+  "github": "https://github.com/example/",
+  "portfolio": "https://example.com/",
+  "website": "https://example.com/",
+  "cv": "https://example.com/cv.pdf",
+  "headline": "Backend / full-stack developer (PHP, Laravel, Node.js)",
+  "yearsExperience": "3+",
+  "answers": {
+    "authorizedNow": "No",
+    "requiresSponsorship": "Yes",
+    "salary": "Negotiable — happy to discuss after learning about the role",
+    "notice": "2 weeks",
+    "startDate": "Immediately",
+    "remote": "Yes — remote, async-friendly",
+    "relocate": "Open to relocation with visa sponsorship",
+    "source": "Company careers page",
+    "why": "I want to work on a product that ships to real users, in a team that reviews code and keeps things simple."
+  }
+}

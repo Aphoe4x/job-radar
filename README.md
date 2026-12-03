@@ -28,6 +28,16 @@ php artisan serve
 
 Requirements: PHP 8.2+, Composer, Node not required.
 
+## Apply assist
+
+`php artisan apply:packs --top=8` writes a tailored cover letter and screening
+answers for the highest-scoring roles, plus `apply/assist.js`, a browser script
+that prefills application forms from `apply/profile.json` and stops before
+Submit. Nothing is submitted for you. See [apply/README.md](apply/README.md).
+
+Your profile, letters and generated script are git-ignored — this repository is
+public.
+
 ## Sources (all free, public)
 
 - Remotive API
