@@ -177,6 +177,9 @@ class ApplyPacksCommand extends Command
             . "| Links | {$profile['github']} · {$profile['portfolio']} · {$profile['cv']} |\n\n"
             . "## Why this role\n\n"
             . "The {$title} role {$why}. {$a['why']}\n\n"
+            . "## Reusable answers\n\n"
+            . "**How do you work remotely / async?** " . ($a['asyncRemote'] ?? '') . "\n\n"
+            . (($a['openSource'] ?? '') !== '' ? "**Open source.** " . $a['openSource'] . "\n\n" : '')
             . "## Before you submit\n\n"
             . "- [ ] Attach the CV: {$profile['cv']}\n"
             . "- [ ] Check the legal and salary answers above against the form\n"

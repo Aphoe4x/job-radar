@@ -25,6 +25,8 @@
     "remote": "Yes — remote, async-friendly",
     "relocate": "Open to relocation with visa sponsorship",
     "source": "Company careers page",
-    "why": "I want to work on a product that ships to real users, in a team that reviews code and keeps things simple."
+    "why": "I want to work on a product that ships to real users, in a team that reviews code and keeps things simple.",
+    "asyncRemote": "I have worked remotely since 2023 for teams in the UK, Canada and Nigeria, mostly async. My default is written first: a short brief on the task, acceptance criteria before code, and updates in the thread instead of meetings.",
+    "openSource": ""
   }
 }

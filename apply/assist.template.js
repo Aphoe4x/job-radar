@@ -81,13 +81,14 @@
     { re: /\bfirst name\b|\bgiven name\b/, value: () => PROFILE.firstName },
     { re: /\blast name\b|\bsurname\b|\bfamily name\b/, value: () => PROFILE.lastName },
     { re: /\bfull name\b|\byour name\b/, value: () => PROFILE.fullName, unless: /company|organization|employer|referrer/ },
+    { re: /\bname\b/, value: () => PROFILE.fullName, unless: /company|organi|employer|referr|user|file|first|last|middle|project/ },
     { re: /\be ?mail\b/, value: () => PROFILE.email },
     { re: /\bphone|\bmobile\b|\btelephone\b/, value: () => PROFILE.phoneInternational },
     { re: /\bcurrent location\b|\bwhere are you based\b|\blocation\b/, value: () => PROFILE.city + ', ' + PROFILE.country, unless: /company|job|office|time ?zone/ },
     { re: /\bcity\b|\btown\b/, value: () => PROFILE.city },
     { re: /\bcountry\b/, value: () => PROFILE.country, unless: /code/ },
     { re: /\btime ?zone\b/, value: () => PROFILE.timezone },
-    { re: /\bhow did you hear\b|\breferr/, value: () => PROFILE.answers.source },
+    { re: /\b(how|where) did you hear\b|\breferr/, value: () => PROFILE.answers.source },
   ];
 
   const filled = [];
@@ -186,6 +187,30 @@
       target.click();
       mark(target, true);
       filled.push({ label: question, value: answer, sensitive: true });
+    }
+  }
+
+  // ---------- essay questions ----------
+
+  const ESSAYS = [
+    { re: /async|remote environment|working remotely|remote work experience/, label: 'async / remote experience', value: () => PROFILE.answers.asyncRemote },
+    { re: /open source/, label: 'open source contributions', value: () => PROFILE.answers.openSource },
+  ];
+
+  for (const el of fields) {
+    if (el.tagName !== 'TEXTAREA') continue;
+    if (el.value && el.value.trim()) continue;
+    const text = textFor(el);
+    const essay = ESSAYS.find((e) => e.re.test(text));
+    if (!essay) continue;
+    const value = essay.value();
+    if (!value) {
+      skipped.push({ label: essay.label, reason: 'no answer in your profile — write it yourself' });
+      continue;
+    }
+    if (setValue(el, value)) {
+      mark(el, true);
+      filled.push({ label: essay.label + ' (draft)', value: value.slice(0, 60) + '…', sensitive: true });
     }
   }
 
