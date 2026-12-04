@@ -40,28 +40,30 @@ class RadarCommand extends Command
         ['ai', '/\b(ai|ml)\b|\bmachine learning\b|\bml\s?engineer\b|\bllm\b|\bgenai\b|\bgenerative ai\b|\bnlp\b|\bdeep learning\b|\bdata scientist\b|\bmlops\b/i'],
         ['frontend', '/\bfront[\s-]?end\b|\bfrontend\b|\breact(\.js)?\b|\bvue(\.js)?\b|\bangular\b|\bsvelte\b|\bnext\.js\b|\bui\s?(engineer|developer)\b/i'],
         ['backend', '/\bback[\s-]?end\b|\bbackend\b|\bnode(\.js)?\b|\bdjango\b|\blaravel\b|\brails\b|\bspring\b|\bgolang\b|\bjava\b|\bpython\b|\bphp\b|\bruby\b|\bc#\b|\.net\b|\bdata engineer\b|\bplatform engineer\b|\bdevops\b|\bsre\b|\bsite reliability\b|\binfrastructure\b|\bcloud engineer\b/i'],
+        ['web', '/\bweb\s?(?:designer|developer)\b|\bwebsite\s?(?:designer|developer)\b|\bwebmaster\b|\bwordpress\s?designer\b/i'],
     ];
 
     /** A real engineering/development title; non-technical titles are dropped even if the body mentions "AI". */
-    private const TECH_TITLE = '/\b(engineer|developer|programmer|software|full[\s-]?stack|front[\s-]?end|back[\s-]?end|wordpress|react|node|python|django|laravel|php|rails|golang|rust|ml|machine learning|ai|llm|data engineer|platform|devops|sre|site reliability|cloud|mobile|android|ios)\b/i';
+    private const TECH_TITLE = '/\b(engineer|developer|programmer|software|full[\s-]?stack|front[\s-]?end|back[\s-]?end|wordpress|react|node|python|django|laravel|php|rails|golang|rust|ml|machine learning|ai|llm|data engineer|platform|devops|sre|site reliability|cloud|mobile|android|ios|web\s?(?:designer|developer)|website\s?(?:designer|developer)|webmaster)\b/i';
 
     /** Titles that mention tech but are not hands-on development work (sales, analysts, designers, …). */
-    private const EXCLUDE_TITLE = '/\b(support|analyst|instructor|accountant|coordinator|rater|raters|reviewer|reviewers|tester|testers|estimator|controller|recruiter|sales|marketing|marketer|growth|operations|manager|animator|designer|writer|transcri\w*|attorney|nurse|teacher|administrator|audit|trainers?|interviewer|interviewers|specialist|analytics engineer|marketo|hubspot|solutions engineer|services engineer|implementation engineer|forward deployed sales|editor|video|virtual assistant|assistant|customer|success|advocate|evangelist|sourcer|scout|researcher|social media|annotation|annotator|distribution)\b/i';
+    private const EXCLUDE_TITLE = '/\b(support|analyst|instructor|accountant|coordinator|rater|raters|reviewer|reviewers|tester|testers|estimator|controller|recruiter|sales|marketing|marketer|growth|operations|manager|animator|writer|transcri\w*|attorney|nurse|teacher|administrator|audit|trainers?|interviewer|interviewers|specialist|analytics engineer|marketo|hubspot|solutions engineer|services engineer|implementation engineer|forward deployed sales|editor|video|virtual assistant|assistant|customer|success|advocate|evangelist|sourcer|scout|researcher|social media|annotation|annotator|distribution)\b/i';
 
     /** A country named in the title beats a vague "Anywhere in the World" region field. */
-    private const TITLE_REGION_LOCK = '/\b(u\.s\.|usa|us based|us-based|based in the us|united states|canada|colombia|brazil|mexico|argentina|india|pakistan|philippines|nigeria-based|uk|united kingdom|europe|emea only|latam|asia|poland|germany|france|spain|portugal|ukraine|israel|australia)\b/i';
+    private const TITLE_REGION_LOCK = '/\b(u\.s\.|usa|us based|us-based|based in the us|united states|canada|colombia|brazil|mexico|argentina|india|pakistan|philippines|uk|united kingdom|europe|emea only|latam|asia|poland|germany|france|spain|portugal|ukraine|israel|australia)\b/i';
 
     private const SENIOR = '/\bsenior\b|\bsr\.?\b|\blead\b|\bstaff\b|\bprincipal\b|\bhead of\b|\bdirector\b|\bmanager\b|\bvp\b|\bchief\b|\barchitect\b/i';
     private const INTERN = '/\bintern(ship)?\b|\btrainee\b|\bgraduate\s?(program|scheme)?\b|\bworking student\b/i';
     private const JUNIOR = '/\bjunior\b|\bjr\.?\b|\bentry[\s-]?level\b|\bassociate\b|\bnew grad\b|\bfresher\b/i';
 
-    private const FAMILY_ORDER = ['ai', 'fullstack', 'frontend', 'backend', 'wordpress'];
+    private const FAMILY_ORDER = ['ai', 'fullstack', 'frontend', 'backend', 'wordpress', 'web'];
     private const FAMILY_LABEL = [
         'ai' => 'AI / ML engineering',
         'fullstack' => 'Full-stack',
         'frontend' => 'Frontend',
         'backend' => 'Backend',
         'wordpress' => 'WordPress',
+        'web' => 'Web design & development',
     ];
     private const REGION_LABEL = [
         'africa' => 'Africa / Nigeria eligible',
@@ -564,6 +566,7 @@ class RadarCommand extends Command
         $age = $this->daysAgo($job['posted'] ?? null);
         $score += $age <= 3 ? 15 : ($age <= 7 ? 12 : ($age <= 14 ? 8 : ($age <= 30 ? 4 : 0)));
         if ($family === 'wordpress') $score += 3;
+        if ($family === 'web') $score += 5;
         if (preg_match('/nigeria/i', (string)($job['location'] ?? '') . ' ' . substr((string)($job['text'] ?? ''), 0, 800))) $score += 10;
         return $score;
     }
@@ -721,7 +724,7 @@ class RadarCommand extends Command
 
         // out/shortlist.md — human-readable, ranked, grouped by role family.
         $lines = [];
-        $lines[] = "# Worldwide remote roles — frontend, backend, full-stack, WordPress, AI";
+        $lines[] = "# Worldwide remote roles — AI, full-stack, frontend, backend, WordPress, web design";
         $lines[] = '';
         $lines[] = 'Generated ' . gmdate('Y-m-d') . ' from ' . implode(', ', $sourceNames) . '.';
         $lines[] = count($kept) . ' roles kept: intern/junior/mid, worldwide/Africa/check-region, posted in the last ' . $maxAge . ' days.';

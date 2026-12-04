@@ -6,4 +6,4 @@ score,family,level,region,title,company,location,posted,age_days,source,salary,u
 "68","frontend","mid","worldwide","Frontend Engineer","Ritual","Anywhere in the World","2026-11-21T06:02:45.000Z","14","We Work Remotely","","https://weworkremotely.com/remote-jobs/ritual-frontend-engineer"
 "45","ai","mid","check","AI Engineer / Founding Engineer","StaysUp","REMOTE (2h CET overlap) ","2026-12-03T07:54:32.000Z","2","HN Who is hiring","","https://news.ycombinator.com/item?id=50742258"
 "42","backend","mid","check","Software Engineer","Grist Labs","REMOTE ","2026-12-01T16:25:07.000Z","3","HN Who is hiring","$100k-$120k + equity ","https://news.ycombinator.com/item?id=50716993"
-"37","wordpress","mid","check","Web Developer/Partner","","","2026-11-17T19:13:29.000Z","17","WordPress Jobs","","https://jobs.wordpress.net/job/web-developer-partner/"
+"39","web","mid","check","Web Developer/Partner","","","2026-11-17T19:13:29.000Z","17","WordPress Jobs","","https://jobs.wordpress.net/job/web-developer-partner/"

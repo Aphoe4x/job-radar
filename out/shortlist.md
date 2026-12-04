@@ -1,4 +1,4 @@
-# Worldwide remote roles — frontend, backend, full-stack, WordPress, AI
+# Worldwide remote roles — AI, full-stack, frontend, backend, WordPress, web design
 
 Generated 2026-12-04 from Remotive, RemoteOK, Jobicy, Working Nomads, Himalayas, We Work Remotely, HN Who is hiring, WordPress Jobs, LaraJobs.
 8 roles kept: intern/junior/mid, worldwide/Africa/check-region, posted in the last 30 days.
@@ -13,7 +13,8 @@ Region key: **Africa** = explicitly open to Africa/Nigeria, **Worldwide** = anyw
 | Full-stack | 3 |
 | Frontend | 1 |
 | Backend | 1 |
-| WordPress | 1 |
+| WordPress | 0 |
+| Web design & development | 1 |
 
 ## AI / ML engineering (2)
 
@@ -34,9 +35,9 @@ Region key: **Africa** = explicitly open to Africa/Nigeria, **Worldwide** = anyw
 
 - **[Software Engineer](https://news.ycombinator.com/item?id=50716993)** — Grist Labs · REMOTE  · Check region · mid · 2026-12-01 · score 42
 
-## WordPress (1)
+## Web design & development (1)
 
-- **[Web Developer/Partner](https://jobs.wordpress.net/job/web-developer-partner/)** — unknown company · location unknown · Check region · mid · 2026-11-17 · score 37
+- **[Web Developer/Partner](https://jobs.wordpress.net/job/web-developer-partner/)** — unknown company · location unknown · Check region · mid · 2026-11-17 · score 39
 
 ---
 
