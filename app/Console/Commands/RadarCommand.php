@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Support\AtsLocation;
+use App\Support\LaraJobsFeed;
 use App\Support\RegionClassifier;
 use App\Support\RoleFit;
 use Illuminate\Console\Command;
@@ -71,7 +72,7 @@ class RadarCommand extends Command
 
     protected $signature = 'radar {--days=30} {--score=35}';
 
-    protected $description = 'Free worldwide-remote job radar for Nigeria-based applicants (Remotive, RemoteOK, Jobicy, Working Nomads, Himalayas, We Work Remotely, HN Who is hiring, WordPress Jobs)';
+    protected $description = 'Free worldwide-remote job radar for Nigeria-based applicants (Remotive, RemoteOK, Jobicy, Working Nomads, Himalayas, We Work Remotely, HN Who is hiring, WordPress Jobs, LaraJobs)';
 
     public function handle(): int
     {
@@ -88,6 +89,7 @@ class RadarCommand extends Command
             ['We Work Remotely', fn () => $this->weWorkRemotely()],
             ['HN Who is hiring', fn () => $this->hackerNewsHiring()],
             ['WordPress Jobs', fn () => $this->wordpressJobs()],
+            ['LaraJobs', fn () => $this->laraJobs()],
         ];
 
         $all = [];
@@ -161,7 +163,8 @@ class RadarCommand extends Command
 
             // The feed's region is often vague ("Remote"). The apply page is the
             // employer's own statement, so read it once and let it win.
-            if ($atsChecked < 40) {
+            // LaraJobs already carries a structured country list, so skip it.
+            if ($atsChecked < 40 && ($job['source'] ?? '') !== 'LaraJobs') {
                 $atsChecked++;
                 $atsLocation = $this->atsLocation($ats, $atsCache, (string)$job['url']);
                 if ($atsLocation !== null) {
@@ -273,6 +276,38 @@ class RadarCommand extends Command
             ];
         }
         return $items;
+    }
+
+    /**
+     * LaraJobs publishes its whole board as embedded JSON on the homepage.
+     * The headline record says where the job is; only the few roles that pass
+     * the region filter get their body fetched for the stack check.
+     */
+    private function laraJobs(): array
+    {
+        $jobs = LaraJobsFeed::extract($this->getText('https://larajobs.com/'));
+
+        $fetched = 0;
+        foreach ($jobs as &$job) {
+            if ($fetched >= 15) break;
+            if ($job['details'] === '' || $job['location'] === '') continue;
+            if (!preg_match('/\b(?:nigeria|africa|worldwide|emea)\b/i', $job['location'])) continue;
+
+            try {
+                $detail = $this->getText($job['details']);
+            } catch (\Throwable $err) {
+                continue;
+            }
+
+            $text = $this->strip($detail);
+            if ($text !== '') {
+                $job['text'] = $text;
+                $fetched++;
+            }
+        }
+        unset($job);
+
+        return $jobs;
     }
 
     /** RSS item field extractor (shared by WordPress Jobs and We Work Remotely). */

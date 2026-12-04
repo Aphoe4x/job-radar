@@ -47,6 +47,18 @@ class AtsLocationTest extends TestCase
                 '<html><script>window.__DATA__={"departmentExternalName":"Engineering","locationName":"Remote, United States"};</script></html>',
                 'Remote, United States',
             ],
+            'larajobs worldwide flag' => [
+                '<html><script>window.__JOB__={"remoteWorldwide":true,"locations":[{"label":"Germany","country":"DE"}]};</script></html>',
+                'Worldwide',
+            ],
+            'larajobs nigeria location' => [
+                '<html><script>window.__JOB__={"remoteWorldwide":false,"locations":[{"label":"Lagos, Lagos, Nigeria","country":"NG"}]};</script></html>',
+                'Lagos, Lagos, Nigeria',
+            ],
+            'larajobs country list' => [
+                '<html><script>window.__JOB__={"remoteWorldwide":false,"locations":[{"label":"Austria","country":"AT"},{"label":"Germany","country":"DE"}]};</script></html>',
+                'Austria / Germany',
+            ],
             'no location at all' => [
                 '<html><body><h1>Backend Engineer</h1><p>Build APIs. Work from anywhere.</p></body></html>',
                 null,

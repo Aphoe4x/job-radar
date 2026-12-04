@@ -39,6 +39,7 @@ final class AtsLocation
         'workatastartup.com',
         'rippling-ats.com',
         'wellfound.com',
+        'larajobs.com',
     ];
 
     private const COUNTRIES = 'United States|USA|U\.S\.|Canada|United Kingdom|UK|Ireland|Germany|France|Spain|Netherlands|Poland|Portugal|India|Brazil|Mexico|Argentina|Colombia|Chile|Peru|Kenya|South Africa|Nigeria|Egypt|Israel|Turkey|Singapore|Japan|Philippines|Indonesia|Vietnam|Pakistan|Bangladesh|Australia|New Zealand';
@@ -87,21 +88,35 @@ final class AtsLocation
             }
         }
 
-        // 2. Embedded state: Ashby's locationName, or a generic location field.
+        // 2. LaraJobs embeds the structured country list and a worldwide flag.
+        if (preg_match('/"remoteWorldwide"\s*:\s*true/i', $html)) {
+            return 'Worldwide';
+        }
+        if (preg_match('/"locations"\s*:\s*\[([\s\S]{0,6000}?)\]/i', $html, $lm)) {
+            if (preg_match('/"label"\s*:\s*"([^"]*(?:Nigeria|Africa)[^"]*)"/i', $lm[1], $nm)) {
+                return self::clean($nm[1]);
+            }
+            if (preg_match_all('/"label"\s*:\s*"([^"<>]{2,80})"/i', $lm[1], $labels)) {
+                $places = array_values(array_unique(array_map(fn ($v) => self::clean($v), $labels[1])));
+                if ($places) return implode(' / ', array_slice($places, 0, 8));
+            }
+        }
+
+        // 3. Embedded state: Ashby's locationName, or a generic location field.
         foreach (['locationName', 'location'] as $key) {
             if (!preg_match('/"' . $key . '"\s*:\s*"([^"<>]{2,80})"/i', $html, $m)) continue;
             $place = self::clean($m[1]);
             if (self::looksLikePlace($place)) return $place;
         }
 
-        // 3. The header block of the page: a location on its own line.
+        // 4. The header block of the page: a location on its own line.
         $text = self::text($html);
         foreach (array_slice(preg_split('/\n+/', $text) ?: [], 0, 120) as $line) {
             $place = self::placeLine(trim($line));
             if ($place !== null) return $place;
         }
 
-        // 4. Inline layouts: only the first 300 characters count as the header.
+        // 5. Inline layouts: only the first 300 characters count as the header.
         $head = mb_substr($text, 0, 300);
         if (preg_match('/([A-Z][A-Za-z.\'-]+(?:\s+[A-Z][A-Za-z.\'-]+){0,2}),\s*(?:([A-Z]{2}),\s*)?(' . self::COUNTRIES . ')\b/', $head, $m)) {
             return self::clean(implode(', ', array_filter([$m[1], $m[2] ?? '', $m[3] ?? ''])));
