@@ -1,16 +1,24 @@
 {
-    "generatedAt": "2026-12-03T13:18:20+00:00",
-    "fetched": 813,
-    "kept": 28,
-    "regionLocked": 70,
+    "generatedAt": "2026-12-04T08:45:52+00:00",
+    "fetched": 863,
+    "kept": 16,
+    "regionLocked": 65,
     "regionLockedReasons": {
-        "requires work authorization in the United States": 14,
-        "location says “Brazil”": 4,
-        "headquarters line says “United States”": 3,
+        "requires work authorization in the United States": 13,
+        "headquarters line says “United States”": 4,
+        "requires work authorization in Canada": 3,
         "requires work authorization in another country": 3,
         "on-site or hybrid role": 3,
-        "requires work authorization in Canada": 2,
+        "headquarters line says “Remote - Singapore”": 2,
         "headquarters line says “Remote, United Kingdom”": 2,
-        "headquarters line says “Remote, Poland”": 2
-    }
+        "location says “Americas, LATAM, Canada, USA timezones”": 1
+    },
+    "skillLocked": 5,
+    "skillLockedReasons": {
+        "needs Go": 2,
+        "needs Solidity": 2,
+        "needs Rust": 1
+    },
+    "atsChecked": 17,
+    "atsLocationRead": 1
 }

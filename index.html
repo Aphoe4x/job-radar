@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Job radar — remote jobs for Nigeria-based applicants</title>
-  <meta name="description" content="A free job radar for Nigeria-based applicants: worldwide-remote roles from public APIs, filtered and ranked. Built with PHP/Laravel.">
+  <meta name="description" content="A free job radar for Nigeria-based applicants: worldwide-remote roles from public APIs, filtered by location and stack. Built with PHP/Laravel.">
   <meta name="theme-color" content="#f5f5f5">
   <meta property="og:title" content="Job radar">
-  <meta property="og:description" content="Worldwide-remote roles filtered for Nigeria-based applicants. 28 active roles, updated from public APIs.">
+  <meta property="og:description" content="Worldwide-remote roles filtered for Nigeria-based applicants — location and stack. 16 active roles, updated from public APIs.">
   <meta property="og:type" content="website">
   <style>
     :root {
@@ -173,7 +173,7 @@
 
     .metrics {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 12px;
       margin-top: 30px;
     }
@@ -515,13 +515,14 @@
     <span class="eyebrow">PHP / Laravel · free · no keys</span>
     <h1>Remote jobs,<br>filtered for Nigeria.</h1>
     <p class="lede">
-      It pulls from public job APIs, reads each posting, and drops the roles that need US, Canadian
-      or EU work authorization — the ones a Nigeria-based applicant can't take.
-      <b>28 roles left</b>, last refreshed 3 Dec 2026.
-      <b>70 region-locked roles</b> were removed today.
+      It pulls from public job APIs, reads each posting, and drops the ones a Nigeria-based applicant
+      can't take: roles that need US, Canadian or EU work authorization, and roles that need a stack
+      outside PHP, Laravel, Node.js and TypeScript.
+      <b>16 roles left</b>, last refreshed 4 Dec 2026.
+      <b>65 region-locked</b> and <b>5 stack-mismatch</b> roles were removed.
     </p>
     <div class="hero-actions">
-      <a class="btn primary" href="#roles">Browse 28 roles</a>
+      <a class="btn primary" href="#roles">Browse 16 roles</a>
       <a class="btn" href="https://github.com/Aphoe4x/job-radar" target="_blank" rel="noopener">View the code</a>
     </div>
   </section>
@@ -529,23 +530,28 @@
   <div class="metrics">
     <div class="metric">
       <div class="k">Active roles</div>
-      <div class="v" id="total">28</div>
+      <div class="v" id="total">16</div>
       <div class="s">ranked by fit and recency</div>
     </div>
     <div class="metric">
       <div class="k">Open to Nigeria</div>
-      <div class="v">17</div>
+      <div class="v">10</div>
       <div class="s">worldwide or Africa-eligible</div>
     </div>
     <div class="metric">
       <div class="k">Verify first</div>
-      <div class="v">11</div>
+      <div class="v">6</div>
       <div class="s">region unclear — read before applying</div>
     </div>
-    <div class="metric">
-      <div class="k">Hidden</div>
-      <div class="v">70</div>
+    <div class="metric" title="13 × requires work authorization in the United States · 4 × headquarters line says “United States” · 3 × requires work authorization in Canada · 3 × requires work authorization in another country · 3 × on-site or hybrid role">
+      <div class="k">Region-locked</div>
+      <div class="v">65</div>
       <div class="s">needed work authorization elsewhere</div>
+    </div>
+    <div class="metric" title="2 × needs Go · 2 × needs Solidity · 1 × needs Rust">
+      <div class="k">Stack mismatch</div>
+      <div class="v">5</div>
+      <div class="s">needed Rust, Go, Java, C++…</div>
     </div>
   </div>
 
@@ -566,21 +572,21 @@
           <input id="search" type="search" placeholder="Search roles, companies, locations…" aria-label="Search jobs">
         </div>
         <select id="region" aria-label="Filter by region">
-          <option value="">All regions (28)</option>
-                                    <option value="worldwide">Worldwide (16)</option>
+          <option value="">All regions (16)</option>
+                                    <option value="worldwide">Worldwide (9)</option>
                                                 <option value="africa">Africa / Nigeria eligible (1)</option>
-                                                <option value="check">Verify region (11)</option>
+                                                <option value="check">Verify region (6)</option>
                                                     </select>
         <button class="btn small" id="reset" type="button">Reset</button>
       </div>
 
       <div class="chip-row" id="family-chips">
-        <button class="filter-chip active" type="button" data-family="">All <span>28</span></button>
-                  <button class="filter-chip" type="button" data-family="ai">AI / ML <span>8</span></button>
-                  <button class="filter-chip" type="button" data-family="fullstack">Full-stack <span>8</span></button>
-                  <button class="filter-chip" type="button" data-family="frontend">Frontend <span>2</span></button>
-                  <button class="filter-chip" type="button" data-family="backend">Backend <span>6</span></button>
-                  <button class="filter-chip" type="button" data-family="wordpress">WordPress <span>4</span></button>
+        <button class="filter-chip active" type="button" data-family="">All <span>16</span></button>
+                  <button class="filter-chip" type="button" data-family="ai">AI / ML <span>6</span></button>
+                  <button class="filter-chip" type="button" data-family="fullstack">Full-stack <span>3</span></button>
+                  <button class="filter-chip" type="button" data-family="frontend">Frontend <span>1</span></button>
+                  <button class="filter-chip" type="button" data-family="backend">Backend <span>4</span></button>
+                  <button class="filter-chip" type="button" data-family="wordpress">WordPress <span>2</span></button>
               </div>
 
       <div class="table-wrap">
@@ -601,11 +607,11 @@
       </div>
 
       <div class="panel-foot">
-        Showing <b id="shown">28</b> of <b>28</b> roles
+        Showing <b id="shown">16</b> of <b>16</b> roles
         <span class="sep">·</span>
         click a column to sort
         <span class="sep">·</span>
-        70 region-locked roles were filtered out
+        65 region-locked and 5 stack-mismatch roles were filtered out
       </div>
     </div>
   </section>
@@ -666,7 +672,7 @@
 (function () {
   'use strict';
 
-  const jobs = [{"source":"HN Who is hiring","title":"AI Engineer","company":"Mastra YC'25","location":"REMOTE (AMER or EMEA time zones) ","url":"https:\/\/news.ycombinator.com\/item?id=50717119","posted":"2026-12-01T16:35:07.000Z","family":"ai","level":"mid","region":"africa","regionReason":"open to Africa \/ Nigeria","score":85,"ageDays":2},{"source":"We Work Remotely","title":"Software Engineer Intern","company":"Ritual","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/ritual-software-engineer-intern","posted":"2026-11-24T18:32:09.000Z","family":"fullstack","level":"intern","region":"worldwide","regionReason":"location says \u201cAnywhere in the World\u201d","score":78,"ageDays":9},{"source":"We Work Remotely","title":"Software Engineer","company":"Carrot","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/carrot-software-engineer","posted":"2026-12-02T18:32:55.000Z","family":"fullstack","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere in the World\u201d","score":75,"ageDays":1},{"source":"Jobicy","title":"Engineering Productivity Engineer","company":"Supabase","location":"Anywhere","url":"https:\/\/jobicy.com\/jobs\/165136-engineering-productivity-engineer","posted":"2026-12-01T08:19:19.000Z","family":"backend","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere\u201d","score":75,"ageDays":2},{"source":"Jobicy","title":"Software Engineer - Functions (Compute)","company":"Supabase","location":"Anywhere","url":"https:\/\/jobicy.com\/jobs\/165134-software-engineer-functions-compute","posted":"2026-12-01T08:19:14.000Z","family":"backend","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere\u201d","score":75,"ageDays":2},{"source":"Jobicy","title":"Storage Platform Engineer","company":"Supabase","location":"Anywhere","url":"https:\/\/jobicy.com\/jobs\/165132-storage-platform-engineer","posted":"2026-12-01T08:19:09.000Z","family":"backend","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere\u201d","score":75,"ageDays":2},{"source":"Jobicy","title":"Software Engineer - Python and K8s","company":"Canonical","location":"Anywhere","url":"https:\/\/jobicy.com\/jobs\/165131-software-engineer-python-and-k8s","posted":"2026-12-01T08:19:06.000Z","family":"backend","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere\u201d","score":75,"ageDays":2},{"source":"Jobicy","title":"Multigres Deployment Engineer","company":"Supabase","location":"Anywhere","url":"https:\/\/jobicy.com\/jobs\/165129-multigres-deployment-engineer-2","posted":"2026-12-01T08:19:01.000Z","family":"backend","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere\u201d","score":75,"ageDays":2},{"source":"Jobicy","title":"Software Engineer, Cloud - Sustaining Engineering","company":"Canonical","location":"Anywhere","url":"https:\/\/jobicy.com\/jobs\/165128-software-engineer-cloud-sustaining-engineering","posted":"2026-12-01T08:18:59.000Z","family":"ai","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere\u201d","score":75,"ageDays":2},{"source":"Remotive","title":"Full-Stack Developer","company":"Fluence International, Inc.","location":"Worldwide","url":"https:\/\/remotive.com\/remote-jobs\/software-development\/full-stack-developer-2091165","posted":"2026-11-29T18:56:57.000Z","family":"fullstack","level":"mid","region":"worldwide","regionReason":"location says \u201cWorldwide\u201d","score":72,"ageDays":4},{"source":"We Work Remotely","title":"Validator Engineer","company":"Ritual","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/ritual-validator-engineer","posted":"2026-11-25T06:01:32.000Z","family":"fullstack","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere in the World\u201d","score":68,"ageDays":8},{"source":"We Work Remotely","title":"Smart Contract Engineer","company":"Ritual","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/ritual-smart-contract-engineer","posted":"2026-11-22T18:32:04.000Z","family":"fullstack","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere in the World\u201d","score":68,"ageDays":11},{"source":"We Work Remotely","title":"Machine Learning Engineer","company":"Ritual","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/ritual-machine-learning-engineer","posted":"2026-11-21T18:31:57.000Z","family":"ai","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere in the World\u201d","score":68,"ageDays":12},{"source":"We Work Remotely","title":"Growth Engineer","company":"Ritual","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/ritual-growth-engineer","posted":"2026-11-21T06:02:45.000Z","family":"fullstack","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere in the World\u201d","score":68,"ageDays":12},{"source":"We Work Remotely","title":"Frontend Engineer","company":"Ritual","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/ritual-frontend-engineer","posted":"2026-11-21T06:02:45.000Z","family":"frontend","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere in the World\u201d","score":68,"ageDays":12},{"source":"We Work Remotely","title":"Ecosystem Engineer","company":"Ritual","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/ritual-ecosystem-engineer","posted":"2026-11-20T18:31:41.000Z","family":"fullstack","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere in the World\u201d","score":68,"ageDays":13},{"source":"We Work Remotely","title":"AI Creative Engineer (Social Media)","company":"Elvoro","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/elvoro-ai-creative-engineer-social-media","posted":"2026-11-18T00:12:31.000Z","family":"ai","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere in the World\u201d","score":64,"ageDays":16},{"source":"Himalayas","title":"Pessoa Desenvolvedor FullStack ( .Net + Angular)","company":"MJV INNOVATION","location":"","url":"https:\/\/himalayas.app\/companies\/mjv-innovation\/jobs\/pessoa-desenvolvedor-fullstack-net-angular?utm_source=api","posted":"2026-12-03T12:39:18.000Z","family":"fullstack","level":"mid","region":"check","regionReason":"no region stated","score":45,"ageDays":0},{"source":"Himalayas","title":"Front End Developer","company":"Makpar","location":"","url":"https:\/\/himalayas.app\/companies\/makpar\/jobs\/front-end-developer?utm_source=api","posted":"2026-12-03T12:29:57.000Z","family":"frontend","level":"mid","region":"check","regionReason":"no region stated","score":45,"ageDays":0},{"source":"Himalayas","title":"Software Engineer Task Author","company":"Alignerr","location":"","url":"https:\/\/himalayas.app\/companies\/alignerr\/jobs\/software-engineer-task-author?utm_source=api","posted":"2026-12-03T12:24:31.000Z","family":"ai","level":"mid","region":"check","regionReason":"no region stated","score":45,"ageDays":0},{"source":"HN Who is hiring","title":"AI Engineer \/ Founding Engineer","company":"StaysUp","location":"REMOTE (2h CET overlap) ","url":"https:\/\/news.ycombinator.com\/item?id=50742258","posted":"2026-12-03T07:54:32.000Z","family":"ai","level":"mid","region":"check","regionReason":"location says \u201cREMOTE (2h CET overlap)\u201d","score":45,"ageDays":0},{"source":"HN Who is hiring","title":"AI\/ML Developer","company":"Springshare","location":"Remote","url":"https:\/\/news.ycombinator.com\/item?id=50737649","posted":"2026-12-02T22:48:22.000Z","family":"ai","level":"mid","region":"check","regionReason":"location says \u201cRemote\u201d","score":45,"ageDays":1},{"source":"HN Who is hiring","title":"Founding ML & computational leads","company":"Covenant Biosciences","location":"REMOTE or hybrid ","url":"https:\/\/news.ycombinator.com\/item?id=50724170","posted":"2026-12-02T02:19:07.000Z","family":"ai","level":"mid","region":"check","regionReason":"location says \u201cREMOTE or hybrid\u201d","score":45,"ageDays":1},{"source":"HN Who is hiring","title":"Software Engineer","company":"Grist Labs","location":"REMOTE ","url":"https:\/\/news.ycombinator.com\/item?id=50716993","posted":"2026-12-01T16:25:07.000Z","family":"backend","level":"mid","region":"check","regionReason":"location says \u201cREMOTE\u201d","score":45,"ageDays":2},{"source":"WordPress Jobs","title":"WordPress Theme & Plugin Developer","company":"","location":"remote","url":"https:\/\/jobs.wordpress.net\/job\/wordpress-theme-plugin-developer-4\/","posted":"2026-11-26T06:34:49.000Z","family":"wordpress","level":"mid","region":"check","regionReason":"location says \u201cremote\u201d","score":41,"ageDays":7},{"source":"WordPress Jobs","title":"WordPress Plugin Growth Marketer (Part-Time, 5-8 hrs\/week, Remote)","company":"","location":"","url":"https:\/\/jobs.wordpress.net\/job\/wordpress-plugin-growth-marketer-part-time-5-8-hrs-week-remote\/","posted":"2026-11-20T18:24:13.000Z","family":"wordpress","level":"mid","region":"check","regionReason":"no region stated","score":41,"ageDays":13},{"source":"WordPress Jobs","title":"[Astra] DevOps Engineer (WordPress & Hosting)","company":"","location":"Remote","url":"https:\/\/jobs.wordpress.net\/job\/astra-devops-engineer-wordpress-hosting\/","posted":"2026-11-18T18:57:08.000Z","family":"wordpress","level":"mid","region":"check","regionReason":"location says \u201cRemote\u201d","score":37,"ageDays":15},{"source":"WordPress Jobs","title":"Web Developer\/Partner","company":"","location":"","url":"https:\/\/jobs.wordpress.net\/job\/web-developer-partner\/","posted":"2026-11-17T19:13:29.000Z","family":"wordpress","level":"mid","region":"check","regionReason":"no region stated","score":37,"ageDays":16}];
+  const jobs = [{"source":"HN Who is hiring","title":"AI Engineer","company":"Mastra YC'25","location":"REMOTE (AMER or EMEA time zones) ","url":"https:\/\/news.ycombinator.com\/item?id=50717119","posted":"2026-12-01T16:35:07.000Z","family":"ai","level":"mid","region":"africa","regionReason":"open to Africa \/ Nigeria","score":85,"ageDays":3},{"source":"We Work Remotely","title":"Software Engineer Intern","company":"Ritual","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/ritual-software-engineer-intern","posted":"2026-11-24T18:32:09.000Z","family":"fullstack","level":"intern","region":"worldwide","regionReason":"location says \u201cAnywhere in the World\u201d","score":78,"ageDays":10},{"source":"We Work Remotely","title":"Software Engineer","company":"Carrot","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/carrot-software-engineer","posted":"2026-12-02T18:32:55.000Z","family":"fullstack","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere in the World\u201d","score":75,"ageDays":2},{"source":"Jobicy","title":"Engineering Productivity Engineer","company":"Supabase","location":"Anywhere","url":"https:\/\/jobicy.com\/jobs\/165136-engineering-productivity-engineer","posted":"2026-12-01T08:19:19.000Z","family":"backend","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere\u201d","score":72,"ageDays":3},{"source":"Jobicy","title":"Storage Platform Engineer","company":"Supabase","location":"Anywhere","url":"https:\/\/jobicy.com\/jobs\/165132-storage-platform-engineer","posted":"2026-12-01T08:19:09.000Z","family":"backend","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere\u201d","score":72,"ageDays":3},{"source":"Jobicy","title":"Software Engineer - Python and K8s","company":"Canonical","location":"Anywhere","url":"https:\/\/jobicy.com\/jobs\/165131-software-engineer-python-and-k8s","posted":"2026-12-01T08:19:06.000Z","family":"backend","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere\u201d","score":72,"ageDays":3},{"source":"Jobicy","title":"Software Engineer, Cloud - Sustaining Engineering","company":"Canonical","location":"Anywhere","url":"https:\/\/jobicy.com\/jobs\/165128-software-engineer-cloud-sustaining-engineering","posted":"2026-12-01T08:18:59.000Z","family":"ai","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere\u201d","score":72,"ageDays":3},{"source":"Remotive","title":"Full-Stack Developer","company":"Fluence International, Inc.","location":"Worldwide","url":"https:\/\/remotive.com\/remote-jobs\/software-development\/full-stack-developer-2091165","posted":"2026-11-29T18:56:57.000Z","family":"fullstack","level":"mid","region":"worldwide","regionReason":"location says \u201cWorldwide\u201d","score":72,"ageDays":5},{"source":"We Work Remotely","title":"Machine Learning Engineer","company":"Ritual","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/ritual-machine-learning-engineer","posted":"2026-11-21T18:31:57.000Z","family":"ai","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere in the World\u201d","score":68,"ageDays":13},{"source":"We Work Remotely","title":"Frontend Engineer","company":"Ritual","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/ritual-frontend-engineer","posted":"2026-11-21T06:02:45.000Z","family":"frontend","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere in the World\u201d","score":68,"ageDays":13},{"source":"HN Who is hiring","title":"AI Engineer \/ Founding Engineer","company":"StaysUp","location":"REMOTE (2h CET overlap) ","url":"https:\/\/news.ycombinator.com\/item?id=50742258","posted":"2026-12-03T07:54:32.000Z","family":"ai","level":"mid","region":"check","regionReason":"location says \u201cREMOTE (2h CET overlap)\u201d","score":45,"ageDays":1},{"source":"HN Who is hiring","title":"AI\/ML Developer","company":"Springshare","location":"Remote","url":"https:\/\/news.ycombinator.com\/item?id=50737649","posted":"2026-12-02T22:48:22.000Z","family":"ai","level":"mid","region":"check","regionReason":"location says \u201cRemote\u201d","score":45,"ageDays":1},{"source":"HN Who is hiring","title":"Founding ML & computational leads","company":"Covenant Biosciences","location":"REMOTE or hybrid ","url":"https:\/\/news.ycombinator.com\/item?id=50724170","posted":"2026-12-02T02:19:07.000Z","family":"ai","level":"mid","region":"check","regionReason":"location says \u201cREMOTE or hybrid\u201d","score":45,"ageDays":2},{"source":"HN Who is hiring","title":"Software Engineer","company":"Grist Labs","location":"REMOTE ","url":"https:\/\/news.ycombinator.com\/item?id=50716993","posted":"2026-12-01T16:25:07.000Z","family":"backend","level":"mid","region":"check","regionReason":"location says \u201cREMOTE\u201d","score":45,"ageDays":3},{"source":"WordPress Jobs","title":"[Astra] DevOps Engineer (WordPress & Hosting)","company":"","location":"Remote","url":"https:\/\/jobs.wordpress.net\/job\/astra-devops-engineer-wordpress-hosting\/","posted":"2026-11-18T18:57:08.000Z","family":"wordpress","level":"mid","region":"check","regionReason":"location says \u201cRemote\u201d","score":37,"ageDays":16},{"source":"WordPress Jobs","title":"Web Developer\/Partner","company":"","location":"","url":"https:\/\/jobs.wordpress.net\/job\/web-developer-partner\/","posted":"2026-11-17T19:13:29.000Z","family":"wordpress","level":"mid","region":"check","regionReason":"no region stated","score":37,"ageDays":17}];
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const FAMILY = { ai: 'AI / ML', fullstack: 'Full-stack', frontend: 'Frontend', backend: 'Backend', wordpress: 'WordPress' };

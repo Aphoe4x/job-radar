@@ -14,7 +14,7 @@
         "region": "africa",
         "regionReason": "open to Africa / Nigeria",
         "score": 85,
-        "ageDays": 2
+        "ageDays": 3
     },
     {
         "source": "We Work Remotely",
@@ -32,7 +32,7 @@
         "region": "worldwide",
         "regionReason": "location says “Anywhere in the World”",
         "score": 78,
-        "ageDays": 9
+        "ageDays": 10
     },
     {
         "source": "We Work Remotely",
@@ -50,7 +50,7 @@
         "region": "worldwide",
         "regionReason": "location says “Anywhere in the World”",
         "score": 75,
-        "ageDays": 1
+        "ageDays": 2
     },
     {
         "source": "Jobicy",
@@ -66,25 +66,8 @@
         "level": "mid",
         "region": "worldwide",
         "regionReason": "location says “Anywhere”",
-        "score": 75,
-        "ageDays": 2
-    },
-    {
-        "source": "Jobicy",
-        "title": "Software Engineer - Functions (Compute)",
-        "company": "Supabase",
-        "location": "Anywhere",
-        "url": "https://jobicy.com/jobs/165134-software-engineer-functions-compute",
-        "posted": "2026-12-01T08:19:14.000Z",
-        "tags": "Software Engineering Any",
-        "text": "About Supabase Supabase is the Postgres development platform, built by developers for developers. We provide a complete backend solution including Database, Auth, Storage, Edge Functions, Realtime, and Vector Search. All services are deeply integrated and designed for growth. Compute is our newly launched microVM architecture for running agentic workloads, operating alongside our existing Edge Functions service for server-side TypeScript functions distributed globally at the edge. We want developers to be able to build truly global applications by distributing both compute and data globally. Infrastructure concerns like regions, cold starts, CPU and memory provisioning should fade into the background so developers can focus on iterating on business logic, and fast, flexible runtimes a growing range of agent-driven code. We are looking for experienced and passionate engineers to help us go further in this vision. What You’ll Own Help build & architect the Supabase Compute platform, built on Firecracker microVMs. Implementing monitoring, alerting, and OpenTelemetry tracing across the runtime, then using that visibility to drive optimizations that improve latency and reliability of the service. Working closely with the Firecracker, Deno, and other open-source teams, contributing to upstream and relaying our users' requirements. Participating in an on-call rotation to keep Compute healthy in production. Help manage and improve features like scheduled functions, background tasks, WebSockets streaming, ephemeral file storage, and custom routing. Integrating Compute more tightly with the rest of the Supabase stack — Auth, Postgres, Storage, and Realtime. Expanding the Compute runtime to support more use cases (AI inference, MCP servers, hosting simple websites, URL shorteners). Improving the DX of developing and debugging Compute locally through the Supabase CLI, including DevTools integration, logging, and production parity. What You’ll Bring At least 5 years of backend or systems engineering experience, with strong fluency in Rust and TypeScript. Experience with Firecracker, V8 Isolates, Deno, and related runtime isolation technologies . Experience operating infrastructure at scale — Kubernetes, AWS (EC2/Lambda/MicroVM), Cloudflare Workers, Redis, or comparable systems. A strong vision for how compute and data can be pushed to the edge. Bonus: experience building developer-facing CLIs or front-end tooling that sits on top of an infrastructure product. What We Offer Fully Remote We hire globally. We believe you can do your best work from anywhere. There are no Supabase offices, but we provide a WeWork membership or co-working allowance you can use anywhere in the world. ESOP Every team member receives ESOP (equity ownership) in the company. We want everyone to share in the upside of what we’re building together. Tech Allowance Use this budget to set up your ideal work environment—laptop, monitor, headphones, or whatever helps you do your best work. Health Benefits Supabase covers 100% of health insurance for employees and 80% for dependents, wherever you are. Your wellbeing and your family’s health are important to us. Annual Off-Sites Once a year, the entire company gathers in a new city for a week of connection, collaboration, and fun. It’s a highlight of our year. Flexible Work We operate asynchronously and trust you to manage your own time. You know what needs to be done and when. Professional Development Every team member receives an annual education allowance to spend on learning—courses, books, conferences, or anything that supports your growth. About the Team Supabase was born-remote and open-source-first. We believe our globally distributed team is our secret weapon in building tools developers love. ~400 team members 60+ countries 20+ languages spoken Over $1B raised (including our $500M Series F) 540,000+ community members We move fast, build in public, and use what we ship. If it’s in your project, we probably use it in ours too. We believe deeply in the open-source ecosystem and strive to support—not replace—existing tools and communities.",
-        "salary": "",
-        "family": "backend",
-        "level": "mid",
-        "region": "worldwide",
-        "regionReason": "location says “Anywhere”",
-        "score": 75,
-        "ageDays": 2
+        "score": 72,
+        "ageDays": 3
     },
     {
         "source": "Jobicy",
@@ -100,8 +83,8 @@
         "level": "mid",
         "region": "worldwide",
         "regionReason": "location says “Anywhere”",
-        "score": 75,
-        "ageDays": 2
+        "score": 72,
+        "ageDays": 3
     },
     {
         "source": "Jobicy",
@@ -117,25 +100,8 @@
         "level": "mid",
         "region": "worldwide",
         "regionReason": "location says “Anywhere”",
-        "score": 75,
-        "ageDays": 2
-    },
-    {
-        "source": "Jobicy",
-        "title": "Multigres Deployment Engineer",
-        "company": "Supabase",
-        "location": "Anywhere",
-        "url": "https://jobicy.com/jobs/165129-multigres-deployment-engineer-2",
-        "posted": "2026-12-01T08:19:01.000Z",
-        "tags": "DevOps & Infrastructure Any",
-        "text": "Supabase is the Postgres development platform, built by developers for developers. We provide a complete backend solution including Database, Auth, Storage, Edge Functions, Realtime, and Vector Search. All services are deeply integrated and designed for growth. We're looking for an engineer to own the deployment and operational infrastructure of Multigres, our distributed Postgres platform. You'll be responsible for building and maintaining the Multigres Operator, ensuring reliable cloud deployments, and creating the tooling that powers our Kubernetes-based infrastructure. What You’ll Be Responsible for: Build and maintain the Multigres Operator - Maintain our Go-based Kubernetes operator that orchestrates distributed Postgres deployments Architect cloud deployment infrastructure - Design and implement robust deployment patterns for EKS and other Kubernetes platforms Manage storage and networking layers - Work with CSI drivers, persistent volumes, and cross-cloud networking to ensure data reliability and connectivity Develop deployment tooling - Create internal tools and automation for provisioning, scaling, and managing Multigres clusters Ensure operational excellence - Build monitoring, alerting, and diagnostic capabilities into the deployment layer Collaborate across teams - Work with database engineers, SRE, and product teams to deliver seamless deployment experiences You Might Be a Good Fit If You have: Strong systems programming skills - Proficiency in Go and experience building production-grade operators or controllers Deep Kubernetes expertise - Hands-on experience with Kubernetes internals, custom resources, and cloud-managed Kubernetes services (EKS, GKE, AKS) Database operations knowledge - Understanding of database deployment patterns, backup/restore, replication, and high availability Distributed systems experience - Familiarity with consensus protocols, failure scenarios, and designing for resilience Cloud infrastructure background - Experience with cloud-native deployment tooling, IaC (Terraform, Pulumi), and cloud provider APIs Production operations mindset - Track record of building reliable, observable, and maintainable systems Nice to Have: Experience with CSI storage drivers and storage orchestration in Kubernetes Knowledge of cross-cloud networking tools like Cilium, Istio, or similar service mesh technologies Prior work with sharded query serving systems like Vitess Contributions to open-source infrastructure projects What We Offer Fully Remote We hire globally. We believe you can do your best work from anywhere. There are no Supabase offices, but we provide a WeWork membership or co-working allowance you can use anywhere in the world. ESOP Every team member receives ESOP (equity ownership) in the company. We want everyone to share in the upside of what we’re building together. Tech Allowance Use this budget to set up your ideal work environment—laptop, monitor, headphones, or whatever helps you do your best work. Health Benefits Supabase covers 100% of health insurance for employees and 80% for dependents, wherever you are. Your wellbeing and your family’s health are important to us. Annual Off-Sites Once a year, the entire company gathers in a new city for a week of connection, collaboration, and fun. It’s a highlight of our year. Flexible Work We operate asynchronously and trust you to manage your own time. You know what needs to be done and when. Professional Development Every team member receives an annual education allowance to spend on learning—courses, books, conferences, or anything that supports your growth. About the Team Supabase was born-remote and open-source-first. We believe our globally distributed team is our secret weapon in building tools developers love. ~400 team members 60+ countries 20+ languages spoken Over $1B raised (including our $500M Series F) 540,000+ community members We move fast, build in public, and use what we ship. If it’s in your project, we probably use it in ours too. We believe deeply in the open-source ecosystem and strive to support—not replace—existing tools and communities.",
-        "salary": "",
-        "family": "backend",
-        "level": "mid",
-        "region": "worldwide",
-        "regionReason": "location says “Anywhere”",
-        "score": 75,
-        "ageDays": 2
+        "score": 72,
+        "ageDays": 3
     },
     {
         "source": "Jobicy",
@@ -151,8 +117,8 @@
         "level": "mid",
         "region": "worldwide",
         "regionReason": "location says “Anywhere”",
-        "score": 75,
-        "ageDays": 2
+        "score": 72,
+        "ageDays": 3
     },
     {
         "source": "Remotive",
@@ -169,43 +135,7 @@
         "region": "worldwide",
         "regionReason": "location says “Worldwide”",
         "score": 72,
-        "ageDays": 4
-    },
-    {
-        "source": "We Work Remotely",
-        "title": "Validator Engineer",
-        "company": "Ritual",
-        "location": "Anywhere in the World",
-        "hq": "Remote",
-        "url": "https://weworkremotely.com/remote-jobs/ritual-validator-engineer",
-        "posted": "2026-11-25T06:01:32.000Z",
-        "tags": "Full-Stack Programming",
-        "text": "Headquarters: Remote About Ritual&nbsp; Ritual is building a sovereign, execution layer for AI, with our private testnet already live and running. The Ritual chain is the first blockchain custom-built to support AI-native operations, designed from the ground up to enable a new class of applications at the intersection of crypto and AI. Our first product, Infernet, is pioneering new ground as the first solution to enable developers to access AI models both on-chain via smart contracts and off-chain, demonstrating our commitment to bridging these transformative technologies. About the role As a Validator Engineer, you will own the uptime, performance, and reliability of Ritual’s validators. You’ll be responsible for managing upgrades, snapshots, and sync performance, while also serving as the primary technical point of contact for validator operators — owning deployment tooling, documentation, and support to ensure seamless participation across testnet and mainnet. Build and automate bare-metal &amp; cloud deployments for our validators using our existing full-fledged simulation framework Orchestrate client upgrades, parameter changes, and hard-forks with zero downtime across staging and mainnet Profile and patch critical paths for optimal performance of the execution and consensus clients Produce run-books, maintain clear documentation, and actively support validator operators via Discord to keep staking participation healthy About you 4+ years operating high-availability distributed systems, including direct experience running PoS validators on EVM-based chains Proficient in Go and Rust, with the ability to read, debug, and extend both Execution Layer (EL) and Consensus Layer (CL) client code Strong grasp of protocol-level concepts such as fork-choice, evidence handling, slashing conditions, and state sync Expertise in Kubernetes/Helm, Terraform, and CI/CD workflows — automating everything from container builds to canary deployments Advanced Linux user with deep networking knowledge and a strong focus on system hardening and security Passionate about observability — logs, metrics, and traces are at the core of every operational decision Nice to have Direct experience supporting external validator operators — including writing documentation, maintaining snapshots, and answering integration questions during testnet or mainnet launches Upstream contributions to both execution and consensus clients Experience orchestrating GPU workloads or other compute-intensive pipelines Familiarity with deploying, maintaining, and tuning open-source AI models Experience interfacing with infrastructure partners, custodians, and auditors in high-uptime environment Why join us&nbsp; Join a passionate group of engineers, researchers, and operators on a mission to build the next generation of AI infrastructure&nbsp; Highly competitive compensation package, including annual discretionary bonus &amp; optimized tax structure compared to the vast majority of web3 startups Top 1% of benefits across the web3 startup space 100% of premiums covered on highest quality healthcare&nbsp; Aggressive company 401k match Fully remote and/or hybrid, up to you! Participate in virtual and in-person events Much much more! To apply: https://weworkremotely.com/remote-jobs/ritual-validator-engineer",
-        "salary": "",
-        "family": "fullstack",
-        "level": "mid",
-        "region": "worldwide",
-        "regionReason": "location says “Anywhere in the World”",
-        "score": 68,
-        "ageDays": 8
-    },
-    {
-        "source": "We Work Remotely",
-        "title": "Smart Contract Engineer",
-        "company": "Ritual",
-        "location": "Anywhere in the World",
-        "hq": "Remote",
-        "url": "https://weworkremotely.com/remote-jobs/ritual-smart-contract-engineer",
-        "posted": "2026-11-22T18:32:04.000Z",
-        "tags": "Full-Stack Programming",
-        "text": "Headquarters: Remote About Ritual&nbsp; Ritual is building a sovereign, execution layer for AI, with our private testnet already live and running. The Ritual chain is the first blockchain custom-built to support AI-native operations, designed from the ground up to enable a new class of applications at the intersection of crypto and AI. Our first product, Infernet, is pioneering new ground as the first solution to enable developers to access AI models both on-chain via smart contracts and off-chain, demonstrating our commitment to bridging these transformative technologies. About the role We are looking for an experienced smart contract engineer to join our team to help build and maintain our open-source smart contract libraries and frameworks. Working closely with product, engineering, and research, you will play a critical role in architecting and implementing the core protocol, useful libraries and tooling, and adjacent prototypes. We are a lean and agile organization. The ideal candidate thrives in autonomous environments, has a mastery of smart-contract engineering, and enjoys building new products from scratch. Building and maintaining core smart contract frameworks and libraries Managing smart-contract release lifecycles; from architecting to audit to post-release Spearheading research into novel smart contract functionality beyond the EVM Collaborating with a cross-functional team of engineers, designers, researchers, product managers, and operations teammates to create best-in-class products About you General mastery of software engineering principles Strong proficiency in Solidity and at least one other non-smart-contract language Deep understanding of the EVM and differences across L1/L2/L3 environments Familiarity with network node architectures (geth, reth, op-stack, orbit, etc.) Experience participating in past smart contract code audits (maintainer or auditor) Desire to dive in at the lowest level; experience to know when not to Strong communication and collaboration abilities; emphasis on written communication Extras Experience with alternative, non-EVM-based execution environments Past experience in contributing to or maintaining open-source projects Why join us&nbsp; Join a passionate group of engineers, researchers, and operators on a mission to build the next generation of AI infrastructure&nbsp; Highly competitive compensation package, including annual discretionary bonus &amp; optimized tax structure compared to the vast majority of web3 startups Top 1% of benefits across the web3 startup space 100% of premiums covered on highest quality healthcare&nbsp; Aggressive company 401k match Fully remote and/or hybrid, up to you! Participate in virtual and in-person events Much much more! To apply: https://weworkremotely.com/remote-jobs/ritual-smart-contract-engineer",
-        "salary": "",
-        "family": "fullstack",
-        "level": "mid",
-        "region": "worldwide",
-        "regionReason": "location says “Anywhere in the World”",
-        "score": 68,
-        "ageDays": 11
+        "ageDays": 5
     },
     {
         "source": "We Work Remotely",
@@ -223,25 +153,7 @@
         "region": "worldwide",
         "regionReason": "location says “Anywhere in the World”",
         "score": 68,
-        "ageDays": 12
-    },
-    {
-        "source": "We Work Remotely",
-        "title": "Growth Engineer",
-        "company": "Ritual",
-        "location": "Anywhere in the World",
-        "hq": "Remote",
-        "url": "https://weworkremotely.com/remote-jobs/ritual-growth-engineer",
-        "posted": "2026-11-21T06:02:45.000Z",
-        "tags": "Full-Stack Programming",
-        "text": "Headquarters: Remote About Ritual&nbsp; Ritual is building a sovereign, execution layer for AI, with our private testnet already live and running. The Ritual chain is the first blockchain custom-built to support AI-native operations, designed from the ground up to enable a new class of applications at the intersection of crypto and AI. Our first product, Infernet, is pioneering new ground as the first solution to enable developers to access AI models both on-chain via smart contracts and off-chain, demonstrating our commitment to bridging these transformative technologies. About the role As a Growth Engineer at Ritual, you will spearhead integration of Ritual’s cutting-edge AI infrastructure with partner applications and protocols, expanding the network's reach and impact. Your efforts will allow technology partners in the web3 space and beyond to take advantage of Ritual’s AI infrastructure stack, in creating novel, first-of-their-kind applications. Support the full-scale partner integration lifecycle: including initial scoping, product integration and development, deployment, and maintenance Provide technical support to partners, develop reusable best practices and standards, and work with partners to identify and build new products and usage patterns tailored to their use cases Extend and maintain comprehensive documentation for our integration APIs and SDKs Interface with various technologies, including AI/ML, distributed systems, and blockchain, to deliver robust integration solutions Evaluate and adopt new tooling and technologies to improve any of the functionalities detailed above About you This role is for you if you have: Expertise in blockchain engineering, particularly in forward-deployed environments; familiarity with common web3 development libraries and tooling (think, Ethers, Viem, Foundry, etc.) is a strong signal Well-rounded understanding of the web3 landscape; experience interacting with protocols across the stack including in DeFi, different L1/L2 environments, bridges, and more is preferred Strong engineering foundation; fluency in at least one of Python or TypeScript and hands-on experience working with Solidity and EVM smart contract environments as well as Unix familiarity Desire to dive in at the lowest level; experience to know when not to Strong communication and collaboration abilities; emphasis on written communication Extras&nbsp; Experience deploying scalable, secure, high-performance infrastructure and applications on AWS/GCP, especially using infrastructure-as-code tools like Terraform Past experience in contributing to or maintaining open-source projects Why join us&nbsp; Join a passionate group of engineers, researchers, and operators on a mission to build the next generation of AI infrastructure&nbsp; Highly competitive compensation package, including annual discretionary bonus &amp; optimized tax structure compared to the vast majority of web3 startups Top 1% of benefits across the web3 startup space 100% of premiums covered on highest quality healthcare&nbsp; Aggressive company 401k match Fully remote and/or hybrid, up to you! Participate in virtual and in-person events Much much more! To apply: https://weworkremotely.com/remote-jobs/ritual-growth-engineer",
-        "salary": "",
-        "family": "fullstack",
-        "level": "mid",
-        "region": "worldwide",
-        "regionReason": "location says “Anywhere in the World”",
-        "score": 68,
-        "ageDays": 12
+        "ageDays": 13
     },
     {
         "source": "We Work Remotely",
@@ -259,94 +171,7 @@
         "region": "worldwide",
         "regionReason": "location says “Anywhere in the World”",
         "score": 68,
-        "ageDays": 12
-    },
-    {
-        "source": "We Work Remotely",
-        "title": "Ecosystem Engineer",
-        "company": "Ritual",
-        "location": "Anywhere in the World",
-        "hq": "Remote",
-        "url": "https://weworkremotely.com/remote-jobs/ritual-ecosystem-engineer",
-        "posted": "2026-11-20T18:31:41.000Z",
-        "tags": "Full-Stack Programming",
-        "text": "Headquarters: Remote About Ritual&nbsp; Ritual is building a sovereign, execution layer for AI, with our private testnet already live and running. The Ritual chain is the first blockchain custom-built to support AI-native operations, designed from the ground up to enable a new class of applications at the intersection of crypto and AI. Our first product, Infernet, is pioneering new ground as the first solution to enable developers to access AI models both on-chain via smart contracts and off-chain, demonstrating our commitment to bridging these transformative technologies. About the role As an Ecosystem Engineer at Ritual, you will be at the forefront of emerging AI and blockchain technologies, building compelling proof-of-concepts that showcase Ritual's capabilities. You'll identify and leverage cutting-edge frameworks and tools—particularly in autonomous agents, AI infrastructure, and cross-chain interactions—to demonstrate what's possible with Ritual's platform. Your work will directly inspire and enable developers to build the next generation of AI-native blockchain applications. Drive and own ecosystem growth experiments to optimize developer onboarding and product adoption Track and deeply understand emerging technologies at the intersection of AI and blockchain, particularly in areas like autonomous agents, AI orchestration, and decentralized compute Build exciting proof-of-concepts that demonstrate Ritual's capabilities using the latest frameworks and tools Rapidly prototype and validate new integration patterns as novel AI + blockchain technologies emerge Create reference implementations that showcase how developers can leverage Ritual's infrastructure Drive technical partnerships by building demos that highlight unique integration possibilities Develop sample applications and tutorials that make it easy for partners to get started Maintain a deep understanding of the developer ecosystem's needs and emerging use cases Create technical content and resources to educate developers about Ritual's capabilities About you Strong engineering foundation with expertise in TypeScript and/or Python Demonstrated ability to rapidly prototype and validate new technologies Deep understanding of the AI + blockchain ecosystem and emerging frameworks Experience building with autonomous agent frameworks and AI orchestration tools Hands-on experience with Solidity and EVM smart contract development Proficiency with web3 development tools and libraries (Ethers, Viem, Foundry, etc.) Strong product intuition and ability to identify compelling use cases Experience building and shipping user-facing products with demonstrable impact Excellent written and verbal communication skills Ability to work autonomously while collaborating effectively across teams Passion for staying current with bleeding-edge technology trends Ability to act quickly under high pressure scenarios and context switch at a high frequency A high level of end-to-end ownership and self-direction, with excellent communication skills Hungry, high-energy and ability to work within and meet deadlines in a fast-paced environment Nice to have Background in developer relations or developer advocacy Track record of contributing to or maintaining open-source projects Experience with infrastructure-as-code (Terraform, CloudFormation) Understanding of distributed systems and blockchain architecture Previous experience at a web3 company Experience with data analysis and experimentation frameworks History of successful technical content creation Why join us&nbsp; Join a passionate group of engineers, researchers, and operators on a mission to build the next generation of AI infrastructure&nbsp; Highly competitive compensation package, including annual discretionary bonus &amp; optimized tax structure compared to the vast majority of web3 startups Top 1% of benefits across the web3 startup space 100% of premiums covered on highest quality healthcare&nbsp; Aggressive company 401k match Fully remote and/or hybrid, up to you! Participate in virtual and in-person events Much much more! To apply: https://weworkremotely.com/remote-jobs/ritual-ecosystem-engineer",
-        "salary": "",
-        "family": "fullstack",
-        "level": "mid",
-        "region": "worldwide",
-        "regionReason": "location says “Anywhere in the World”",
-        "score": 68,
         "ageDays": 13
-    },
-    {
-        "source": "We Work Remotely",
-        "title": "AI Creative Engineer (Social Media)",
-        "company": "Elvoro",
-        "location": "Anywhere in the World",
-        "hq": "Elvoro",
-        "url": "https://weworkremotely.com/remote-jobs/elvoro-ai-creative-engineer-social-media",
-        "posted": "2026-11-18T00:12:31.000Z",
-        "tags": "Back-End Programming",
-        "text": "Headquarters: Elvoro URL: https://elvoro.com/ Python AI Creative Engineer (Social Media) – Elvoro Ltd &nbsp; Engagement: Project-based contract with planned expansion to Full-time Location: Remote, Worldwide Compensation: To be agreed &nbsp; About &amp; Mission Elvoro is a founder-led AI social media marketing and advertising company. We are on an important mission to deliver the world’s best AI-native marketing solutions to our clients for remarkable business growth (without AI slop). The AI revolution has changed what’s possible and our proprietary system, built around 100+ API’s, makes it work. We are now looking for an expert engineer with exceptional creative taste to lead this system. &nbsp; Responsibilities Lead the codebase and creative output of Elvoro’s proprietary social media engine Turn client briefs into large-scale short-form videos, carousels, static posts and ads Use your exceptional creative taste, knowledge on what type of content goes viral and converts well on social media, and large amounts of performance data to continuously, independently refine and improve the codebase to produce better content output. Schedule-post our high-quality content across numerous accounts using social media APIs Capture performance data via official APIs and use your creative taste and content conversion knowledge to refine content quality and test new creatives Maintain and extend the production codebase. Integrate numerous media and publishing APIs, test changes and monitor failures and cost per approved post Fix weak creative hooks, ai slop and pacing and product inaccuracies. Turn successful results into reusable yet unique systems Refine, manage and improve our code pipelines that produce thousands of different social media posts using unique processes &nbsp; Tech Stack Qualifications Professional software engineering experience building and maintaining large production codebases. Advanced Python REST API integrations OAuth 2.0 (eg: Anthropic, Runway, SpaceXSI, Instagram, ...) Video, audio and image processing (FFmpeg, MoviePy, Pillow, ...) Google Cloud Storage (GCS) Git, GitHub, GitHub Actions Preferred: SQL, HTML/CSS, JavaScript (React) &nbsp; AI-Native Workflow Qualifications Strong prompt engineering skills. Proactively using AI for efficiency, speed, and quality. Agents such as: Claude Code, Cursor/xAI, Codex, etc. Judgment to manually review AI output and full accountability for all AI-generated code. &nbsp; Benefits You get to lead Elvoro’s proprietary AI marketing engine and shape its technical and creative direction alongside the founder. An engineer previously working with Elvoro's founder has now gained a high-level job at Meta. Build a track record leading both engineering and creative production. You’ll lead campaigns for many established consumer brands and learn firsthand which creative decisions build brand awareness with hundreds of millions of views across social media and what turns attention into conversions such as sales and signups. The advantages of an ambitious, early stage startup: Work remotely from anywhere, at any time, on your own terms. Join a straightforward, no-nonsense environment focused on efficiency and results. Impact the world of marketing, get things done with the founder as your only approval point and see your ideas positively impact client campaigns. The codebase you are leading in this job has been built by engineers from TikTok and Stanford. To apply: https://weworkremotely.com/remote-jobs/elvoro-ai-creative-engineer-social-media",
-        "salary": "",
-        "family": "ai",
-        "level": "mid",
-        "region": "worldwide",
-        "regionReason": "location says “Anywhere in the World”",
-        "score": 64,
-        "ageDays": 16
-    },
-    {
-        "source": "Himalayas",
-        "title": "Pessoa Desenvolvedor FullStack ( .Net + Angular)",
-        "company": "MJV INNOVATION",
-        "location": "",
-        "url": "https://himalayas.app/companies/mjv-innovation/jobs/pessoa-desenvolvedor-fullstack-net-angular?utm_source=api",
-        "posted": "2026-12-03T12:39:18.000Z",
-        "tags": "Senior",
-        "text": "Responsabilidades e Atribuições Desenvolvimento e Arquitetura Full Stack: Projetar, desenvolver e manter aplicações corporativas escaláveis utilizando o ecossistema Microsoft (.NET Core, C#) no back-end e frameworks modernos (Angular, React) no front-end. Construção e Integração de APIs: Criar e otimizar APIs RESTful e microsserviços de alta performance, garantindo a integração segura com sistemas legados e plataformas como SAP. Infraestrutura e DevOps (Proativo): Automatizar pipelines de CI/CD, além de gerenciar a conteinerização e orquestração de aplicações em ambientes de nuvem utilizando Docker e Kubernetes. Mensageria e Arquitetura Distribuída: Implementar soluções assíncronas e arquiteturas orientadas a eventos para garantir alta disponibilidade e desacoplamento de sistemas. Inovação e Automação Inteligente: Modelar e implementar agentes de Inteligência Artificial (AI Agents), rotinas de RPA e automações utilizando LLMs, LangChain e n8n para otimização de processos do negócio. Liderança Técnica e Qualidade: Atuar como referência técnica ( hands-on ), apoiando decisões arquiteturais, garantindo boas práticas de código, promovendo Code Reviews e alinhando entregas às necessidades do negócio. Requisitos e Qualificações Experiência Consolidada: Mais de 10 anos de atuação como Desenvolvedor Full Stack com forte domínio em desenvolvimento back-end corporativo. Domínio do Ecossistema Microsoft: Sólidos conhecimentos em C# e .NET Core para a criação de sistemas robustos e microsserviços. Desenvolvimento Front-End e Mobile: Domínio prático em Angular, React e noções/experiência com Flutter para aplicações multiplataforma. Arquitetura e Contêineres: Domínio em Docker e Kubernetes para implantação e escalabilidade de aplicações. Integrações Complexas: Vivência comprovada na integração de sistemas corporativos e plataformas de grande porte (ex: SAP) via APIs. Diferenciais Inteligência Artificial e Automação: Experiência com IA aplicada, modelagem de AI Agents, uso de LLMs, LangChain, n8n e ferramentas de RPA. DevOps e Mensageria: Vivência com práticas de DevOps, plataformas Cloud e ferramentas de mensageria para ambientes distribuídos. Liderança e Visão de Negócio: Atuação prévia com liderança técnica, suporte a decisões estratégicas e facilidade de adaptação em ambientes dinâmicos e multidisciplinares. Benefícios MJV:💪🏽 TotalPass\\Wellhub; 👨🏾‍🤝‍👩🏽‍🤝‍👩🏼 Seguro de vida em grupo; 🍕🛒 Vale Refeição/ Alimentação; 🏨 Plano de saúde e odontológico - Bradesco; 💻 Ações de treinamento: palestras, fóruns, trocas e conversas de conhecimentos relativos ao nosso negócio. Estamos em constante conexão para aprender mais e juntos; 👉 Programa +MJVer: programa interno de indicação onde você indica um colega para trabalhar conosco e se esse relacionamento der match, você ganha um prêmio. 💲 Parcerias: quer desconto? Temos um grupo no Workplace onde divulgamos parcerias com instituições de ensino, escolas de idiomas, academias, restaurantes, produtos e outros serviços; Originally posted on Himalayas",
-        "salary": "",
-        "family": "fullstack",
-        "level": "mid",
-        "region": "check",
-        "regionReason": "no region stated",
-        "score": 45,
-        "ageDays": 0
-    },
-    {
-        "source": "Himalayas",
-        "title": "Front End Developer",
-        "company": "Makpar",
-        "location": "",
-        "url": "https://himalayas.app/companies/makpar/jobs/front-end-developer?utm_source=api",
-        "posted": "2026-12-03T12:29:57.000Z",
-        "tags": "Senior",
-        "text": "Who we are: Makpar is a comprehensive professional and technical solutions provider for the Federal government. We combine functional and technical expertise in cloud engineering, data management, cybersecurity and emerging technologies to deliver mission success. We build the right IT solution for government clients by partnering with them to understand their WHAT, WHY, and HOW. Using our signature consulting methodology that we call “The Makpar Way,” we help agencies navigate the ongoing changes in the Federal technology landscape. We succeed where others fail because of our connected and engaged workforce are dedicated to delivering success for our clients and the American people. Our Mission: We solve complex problems for the Federal government to accelerate access to citizen services. When it comes to excellence, we deliver. Learn more about our employer brand at . About the position: Makpar has an exciting opportunity for a Front-End Develope r to join our growing team on a remote federal program. In this role, you will design, develop, test, and maintain responsive, accessible, and user-friendly web applications that comply with Federal standards and modern web development practices. You will collaborate with Product Owners, Federal Project Managers (FPMs), Business Analysts, UX/UI Designers, Solution Architects, Back-End Developers, and QA Engineers to deliver secure, scalable, and intuitive user interfaces that meet business, technical, and accessibility requirements. This position offers a remote or hybrid work environment based on program requirements. Role Responsibilities: Design, develop, and maintain responsive, mobile-first web applications using modern front-end frameworks and technologies. Build user interfaces using the U.S. Web Design System (USWDS) to ensure consistency with Federal design and usability standards. Translate UI/UX designs, wireframes, and business requirements into intuitive, accessible, and high-quality user interfaces. Develop reusable UI components, templates, and front-end libraries that promote scalability and maintainability. Integrate front-end applications with RESTful APIs and back-end services. Ensure applications are fully responsive and compatible across desktop, tablet, and mobile devices. Ensure compliance with Section 508, WCAG 2.1 AA, and Federal accessibility standards. Optimize application performance, browser compatibility, and user experience. Collaborate with UX/UI designers to implement design systems, branding, and responsive layouts. Participate in Agile development activities including backlog refinement, sprint planning, code reviews, sprint demonstrations, and continuous integration. Troubleshoot and resolve UI defects, accessibility issues, and performance bottlenecks. Develop and maintain unit, integration, and end-to-end tests to ensure application quality. Document technical designs, reusable components, and development standards. Required Qualifications: Bachelor's degree in Computer Science, Information Systems, Software Engineering, or a related field. Minimum of 5 years of experience developing enterprise web applications. Strong proficiency with HTML5, CSS3, JavaScript, and TypeScript. Experience with React, Angular, or Vue.js. Experience implementing responsive, mobile-first web applications using modern CSS techniques such as Flexbox and CSS Grid. Experience implementing the U.S. Web Design System (USWDS) or similar enterprise design systems. Experience integrating RESTful APIs and JSON-based services. Experience developing accessible applications compliant with Section 508 and WCAG 2.1 AA. Familiarity with Git, Agile/Scrum methodologies, and modern software development practices. Ability to obtain and maintain a Public Trust clearance. Preferred Qualifications: Experience supporting Federal Government web applications. Experience with Bootstrap, Tailwind CSS, Material Design, or other component libraries. Experience with front-end testing frameworks such as Jest, Cypress, Playwright, or Selenium. Experience with Azure DevOps, GitHub, GitHub Actions, Jenkins, Docker, and cloud-hosted applications. Knowledge of OWASP secure coding practices and DevSecOps principles Desired Skills: React, Angular, or Vue.js HTML5, CSS3, JavaScript, TypeScript U.S. Web Design System (USWDS) Responsive and mobile-first web design RESTful APIs and JSON Section 508 and WCAG 2.1 AA accessibility Cross-browser compatibility UI component libraries and design systems Performance optimization Unit and end-to-end testing Git, CI/CD, and Agile development Strong analytical, communication, and collaboration skills Benefits: At Makpar Corporation we understand that we all need to balance work and life – that is why we have a great benefits package, excellent training and career development opportunities, flexible work schedules along with a generous compensation package. At Makpar , we believe in keeping our employees happy, healthy and engaged. We pride ourselves in providing outstanding benefits, creating environments where employees are encouraged to be themselves, collaborate, and be inquisitive in order to achieve goals. Start your career today and be a part of something meaningful! Makpar is an Equal Opportunity Employer. Originally posted on Himalayas",
-        "salary": "",
-        "family": "frontend",
-        "level": "mid",
-        "region": "check",
-        "regionReason": "no region stated",
-        "score": 45,
-        "ageDays": 0
-    },
-    {
-        "source": "Himalayas",
-        "title": "Software Engineer Task Author",
-        "company": "Alignerr",
-        "location": "",
-        "url": "https://himalayas.app/companies/alignerr/jobs/software-engineer-task-author?utm_source=api",
-        "posted": "2026-12-03T12:24:31.000Z",
-        "tags": "Mid-level",
-        "text": "## About the Role Alignerr is building a dataset of expert tasks that train and evaluate advanced AI agents on real enterprise work. As a Task Author for the Software Engineer role, you will design and calibrate real engineering tasks — diagnosing failing integrations from logs, tracing bugs through a codebase, and writing and verifying fixes — that genuinely challenge a capable AI agent. This role requires hands-on engineering skill; generalist profiles cannot do this work. ## Key Responsibilities - Author realistic engineering task prompts: integration failures, log-based debugging, bug traces through source code, and configuration or integration fixes.- Write scoring rubrics that define exactly what a correct fix or diagnosis looks like and how it is verified — including live environment validation where applicable.- Set up task environments with realistic codebases, logs, alerts, and system states that drop an AI agent into a plausible engineering situation.- Solve each task yourself — write the actual fix and confirm it works — to validate the task is sound and the rubric is accurate.- Calibrate task difficulty — adjust code complexity, log volume, failure modes, or ambiguity until the task reliably challenges the model to the intended degree.- Review and correct AI-drafted task prompts or rubrics when provided.## Qualifications - Working software engineer with hands-on experience in industry — this is not a theoretical or instructional role.- Fluency in Git, version control workflows, and code review practices.- Strong debugging skills: comfortable reading logs, using observability tools, and tracing failures through a codebase.- Experience with infrastructure, integrations, and configuration code (APIs, services, config files, CI/CD).- Ability to write and verify a code fix in a live or simulated environment.- Ability to define precise, checkable correctness criteria for engineering outcomes.## Nice to Have - Experience in manufacturing, industrial IoT, or enterprise SaaS engineering contexts.- Background with monitoring/observability platforms (e.g., Datadog, PagerDuty, Grafana). Originally posted on Himalayas",
-        "salary": "",
-        "family": "ai",
-        "level": "mid",
-        "region": "check",
-        "regionReason": "no region stated",
-        "score": 45,
-        "ageDays": 0
     },
     {
         "source": "HN Who is hiring",
@@ -363,7 +188,7 @@
         "region": "check",
         "regionReason": "location says “REMOTE (2h CET overlap)”",
         "score": 45,
-        "ageDays": 0
+        "ageDays": 1
     },
     {
         "source": "HN Who is hiring",
@@ -397,7 +222,7 @@
         "region": "check",
         "regionReason": "location says “REMOTE or hybrid”",
         "score": 45,
-        "ageDays": 1
+        "ageDays": 2
     },
     {
         "source": "HN Who is hiring",
@@ -414,41 +239,7 @@
         "region": "check",
         "regionReason": "location says “REMOTE”",
         "score": 45,
-        "ageDays": 2
-    },
-    {
-        "source": "WordPress Jobs",
-        "title": "WordPress Theme & Plugin Developer",
-        "company": "",
-        "location": "remote",
-        "url": "https://jobs.wordpress.net/job/wordpress-theme-plugin-developer-4/",
-        "posted": "2026-11-26T06:34:49.000Z",
-        "tags": "wordpress php",
-        "text": "The role We’re hiring a WordPress Theme & Plugin Developer for a full-time, 5-month contract. The position is remote. What you’ll do Build custom WordPress themes that closely match designs Develop clean custom plugins Own projects from start to finish Refactor existing themes Handle occasional non-WordPress full-stack work, such as newsletter development Provide limited client […] The role We’re hiring a WordPress Theme & Plugin Developer for a full-time, 5-month contract. The position is remote. What you’ll do Build custom WordPress themes that closely match designs Develop clean custom plugins Own projects from start to finish Refactor existing themes Handle occasional non-WordPress full-stack work, such as newsletter development Provide limited client support Some Joomla work may also come up What we’re looking for At least 4 years building custom WordPress themes and plugins Strong front-end skills and near pixel-perfect output Clean, well-structured code Strong English communication Ability to work independently Hours You must be available for meetings from 8:00 AM to 12:00 PM Los Angeles time (UTC-8). Other hours are negotiable, and candidates who align with US time zones are preferred. Compensation 4,800-5,600 USD per month. About Steward Steward is a small senior technical agency that builds websites for non-profits, associations, and societies, focusing on CMS and web application development.",
-        "salary": "",
-        "family": "wordpress",
-        "level": "mid",
-        "region": "check",
-        "regionReason": "location says “remote”",
-        "score": 41,
-        "ageDays": 7
-    },
-    {
-        "source": "WordPress Jobs",
-        "title": "WordPress Plugin Growth Marketer (Part-Time, 5-8 hrs/week, Remote)",
-        "company": "",
-        "location": "",
-        "url": "https://jobs.wordpress.net/job/wordpress-plugin-growth-marketer-part-time-5-8-hrs-week-remote/",
-        "posted": "2026-11-20T18:24:13.000Z",
-        "tags": "wordpress php",
-        "text": "RedirHub’s WordPress plugin lets a site manage redirects, short links and 404 monitoring from RedirHub without changing DNS. We’re looking for someone who knows how WordPress plugins grow. This is a side project: 5-8 hours a week, async, no fixed meetings. Full-time employees doing it on the side are welcome. What you’ll do Make our […] RedirHub’s WordPress plugin lets a site manage redirects, short links and 404 monitoring from RedirHub without changing DNS. We’re looking for someone who knows how WordPress plugins grow. This is a side project: 5-8 hours a week, async, no fixed meetings. Full-time employees doing it on the side are welcome. What you’ll do Make our plugin-directory listing work: copy, screenshots, reviews, support-forum replies Get the plugin in front of WordPress users and agencies: communities, newsletters, WordCamps, agency partners Turn free users into paying ones: in-plugin upgrade prompts, onboarding emails, agency licenses Pay $40-60/hour depending on experience, up to 8 hours a week (roughly $1,200-2,000 a month), plus bonuses for active-install growth and paid upgrades you drive. Bonus amounts agreed on a first call. You Have grown a WordPress plugin before, with numbers we can check on WordPress.org Know the WordPress community: WordCamps, groups, newsletters, agencies Have run free-to-paid for a plugin or WordPress product To apply (via the link), please answer: Link the plugin(s) you grew, with active installs when you started and when you left. Roughly how many hours a week you can give. Does your current employer sell a redirect, SEO or 404 product? (So we can avoid a conflict.)",
-        "salary": "",
-        "family": "wordpress",
-        "level": "mid",
-        "region": "check",
-        "regionReason": "no region stated",
-        "score": 41,
-        "ageDays": 13
+        "ageDays": 3
     },
     {
         "source": "WordPress Jobs",
@@ -465,7 +256,7 @@
         "region": "check",
         "regionReason": "location says “Remote”",
         "score": 37,
-        "ageDays": 15
+        "ageDays": 16
     },
     {
         "source": "WordPress Jobs",
@@ -482,6 +273,6 @@
         "region": "check",
         "regionReason": "no region stated",
         "score": 37,
-        "ageDays": 16
+        "ageDays": 17
     }
 ]
