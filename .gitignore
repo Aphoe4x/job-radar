@@ -30,3 +30,9 @@ Thumbs.db
 /apply/assist.js
 /apply/packs/
 /apply/index.md
+
+# apply-page location lookups (a cache, not data)
+/out/ats-cache.json
+
+# personal morning checklist
+/apply/morning.md

@@ -6,7 +6,7 @@ only roles a Nigeria-based applicant can realistically take. It writes:
 - `out/shortlist.md` — human-readable, ranked, grouped by role family
 - `out/shortlist.csv` — one row per job, for spreadsheets
 - `out/all.json` — every kept job, with a `region` and `regionReason`
-- `out/meta.json` — how many roles were fetched, kept, and hidden as region-locked
+- `out/meta.json` — how many roles were fetched and kept, and why others were hidden (region or stack)
 
 No API keys, no paid services, no LLM calls.
 
@@ -79,6 +79,39 @@ roles, and a country in the title such as "Python Developer (Ecuador)".
 The UI shows the `check` roles separately and reports how many region-locked
 roles were hidden, so the filter is visible rather than silent. The classifier
 has unit tests in `tests/Unit/RegionClassifierTest.php`.
+
+## Stack fit
+
+This shortlist is for one stack: PHP/Laravel, Node.js, TypeScript/React,
+WordPress, MySQL/Postgres. `App\Support\RoleFit` drops postings that ask for a
+language outside it — Rust, Go, Scala, Kotlin, Java, C++, C#, .NET, Ruby,
+Elixir and similar — when the requirement is real:
+
+- a language in the title ("Rust Engineer", "Backend (Go)") is decisive;
+- in the body it must be phrased as a requirement ("strong experience with
+  Rust", "must know Go", "5+ years of Scala");
+- "Rust is a plus", "nice to have" and "Java or PHP" are not blockers.
+
+Compiler, runtime and kernel roles are out of scope too ("Software Engineer,
+Compiler", "Deno runtime internals"): they are adjacent work, not this
+applicant's work.
+
+## Apply-page location
+
+Feed location fields lie. WordPress Jobs shows a bare "Remote" even when the
+employer's ATS says "Portland, Oregon, United States". So after a role passes
+the region and stack filters, `App\Support\AtsLocation` reads the page where
+the application actually lives — following the WordPress Jobs listing to the
+employer's ATS when needed — and reads the location from JSON-LD `JobPosting`,
+an embedded `location`/`locationName` field, or the page header. The region
+check then runs again, and a country-locked apply page drops the role.
+
+Only structured location data counts, never a country named in a paragraph of
+boilerplate. Lookups are cached for 7 days in `out/ats-cache.json`, and ATS
+pages that block bots simply stay unknown.
+
+Both hidden counts are shown in the UI, and `out/meta.json` keeps the reasons
+under `regionLockedReasons` and `skillLockedReasons`.
 
 ## Refresh
 

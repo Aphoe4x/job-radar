@@ -28,6 +28,16 @@ $regLabel = fn ($r) => match ($r) {
 };
 $meta = json_decode(@file_get_contents(base_path('out/meta.json')) ?: '[]', true) ?: [];
 $regionLocked = (int)($meta['regionLocked'] ?? 0);
+$skillLocked = (int)($meta['skillLocked'] ?? 0);
+$reasonLine = function (array $reasons, int $limit = 5): string {
+    $bits = [];
+    foreach (array_slice($reasons, 0, $limit, true) as $reason => $count) {
+        $bits[] = $count . ' × ' . $reason;
+    }
+    return implode(' · ', $bits);
+};
+$regionWhy = $reasonLine($meta['regionLockedReasons'] ?? []);
+$skillWhy = $reasonLine($meta['skillLockedReasons'] ?? []);
 $openCount = ($regCount['africa'] ?? 0) + ($regCount['worldwide'] ?? 0);
 $verifyCount = $regCount['check'] ?? 0;
 $updatedAt = @filemtime(base_path('out/all.json')) ?: time();
@@ -48,10 +58,10 @@ $sources = [
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Job radar — remote jobs for Nigeria-based applicants</title>
-  <meta name="description" content="A free job radar for Nigeria-based applicants: worldwide-remote roles from public APIs, filtered and ranked. Built with PHP/Laravel.">
+  <meta name="description" content="A free job radar for Nigeria-based applicants: worldwide-remote roles from public APIs, filtered by location and stack. Built with PHP/Laravel.">
   <meta name="theme-color" content="#f5f5f5">
   <meta property="og:title" content="Job radar">
-  <meta property="og:description" content="Worldwide-remote roles filtered for Nigeria-based applicants. {{ count($jobs) }} active roles, updated from public APIs.">
+  <meta property="og:description" content="Worldwide-remote roles filtered for Nigeria-based applicants — location and stack. {{ count($jobs) }} active roles, updated from public APIs.">
   <meta property="og:type" content="website">
   <style>
     :root {
@@ -217,7 +227,7 @@ $sources = [
 
     .metrics {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 12px;
       margin-top: 30px;
     }
@@ -559,10 +569,11 @@ $sources = [
     <span class="eyebrow">PHP / Laravel · free · no keys</span>
     <h1>Remote jobs,<br>filtered for Nigeria.</h1>
     <p class="lede">
-      It pulls from public job APIs, reads each posting, and drops the roles that need US, Canadian
-      or EU work authorization — the ones a Nigeria-based applicant can't take.
+      It pulls from public job APIs, reads each posting, and drops the ones a Nigeria-based applicant
+      can't take: roles that need US, Canadian or EU work authorization, and roles that need a stack
+      outside PHP, Laravel, Node.js and TypeScript.
       <b>{{ count($jobs) }} roles left</b>, last refreshed {{ date('j M Y', $updatedAt) }}.
-      <b>{{ $regionLocked }} region-locked roles</b> were removed today.
+      <b>{{ $regionLocked }} region-locked</b> and <b>{{ $skillLocked }} stack-mismatch</b> roles were removed.
     </p>
     <div class="hero-actions">
       <a class="btn primary" href="#roles">Browse {{ count($jobs) }} roles</a>
@@ -586,10 +597,15 @@ $sources = [
       <div class="v">{{ $verifyCount }}</div>
       <div class="s">region unclear — read before applying</div>
     </div>
-    <div class="metric">
-      <div class="k">Hidden</div>
+    <div class="metric" title="{{ $regionWhy }}">
+      <div class="k">Region-locked</div>
       <div class="v">{{ $regionLocked }}</div>
       <div class="s">needed work authorization elsewhere</div>
+    </div>
+    <div class="metric" title="{{ $skillWhy }}">
+      <div class="k">Stack mismatch</div>
+      <div class="v">{{ $skillLocked }}</div>
+      <div class="s">needed Rust, Go, Java, C++…</div>
     </div>
   </div>
 
@@ -649,7 +665,7 @@ $sources = [
         <span class="sep">·</span>
         click a column to sort
         <span class="sep">·</span>
-        {{ $regionLocked }} region-locked roles were filtered out
+        {{ $regionLocked }} region-locked and {{ $skillLocked }} stack-mismatch roles were filtered out
       </div>
     </div>
   </section>

@@ -2,7 +2,9 @@
 
 namespace App\Console\Commands;
 
+use App\Support\AtsLocation;
 use App\Support\RegionClassifier;
+use App\Support\RoleFit;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Http;
 
@@ -43,7 +45,7 @@ class RadarCommand extends Command
     private const TECH_TITLE = '/\b(engineer|developer|programmer|software|full[\s-]?stack|front[\s-]?end|back[\s-]?end|wordpress|react|node|python|django|laravel|php|rails|golang|rust|ml|machine learning|ai|llm|data engineer|platform|devops|sre|site reliability|cloud|mobile|android|ios)\b/i';
 
     /** Titles that mention tech but are not hands-on development work (sales, analysts, designers, …). */
-    private const EXCLUDE_TITLE = '/\b(support|analyst|instructor|accountant|coordinator|rater|raters|reviewer|reviewers|tester|testers|estimator|controller|recruiter|sales|marketing|operations|manager|animator|designer|writer|transcri\w*|attorney|nurse|teacher|administrator|audit|trainer|interviewer|interviewers|specialist|analytics engineer|marketo|hubspot|solutions engineer|implementation engineer|forward deployed sales|editor|video|virtual assistant|assistant|customer|success|advocate|evangelist|sourcer|scout|researcher|distribution)\b/i';
+    private const EXCLUDE_TITLE = '/\b(support|analyst|instructor|accountant|coordinator|rater|raters|reviewer|reviewers|tester|testers|estimator|controller|recruiter|sales|marketing|marketer|growth|operations|manager|animator|designer|writer|transcri\w*|attorney|nurse|teacher|administrator|audit|trainers?|interviewer|interviewers|specialist|analytics engineer|marketo|hubspot|solutions engineer|services engineer|implementation engineer|forward deployed sales|editor|video|virtual assistant|assistant|customer|success|advocate|evangelist|sourcer|scout|researcher|social media|annotation|annotator|distribution)\b/i';
 
     /** A country named in the title beats a vague "Anywhere in the World" region field. */
     private const TITLE_REGION_LOCK = '/\b(u\.s\.|usa|us based|us-based|based in the us|united states|canada|colombia|brazil|mexico|argentina|india|pakistan|philippines|nigeria-based|uk|united kingdom|europe|emea only|latam|asia|poland|germany|france|spain|portugal|ukraine|israel|australia)\b/i';
@@ -108,8 +110,15 @@ class RadarCommand extends Command
         $seen = [];
         $kept = [];
         $classifier = new RegionClassifier();
+        $fit = new RoleFit();
+        $ats = new AtsLocation();
+        $atsCache = $this->loadAtsCache();
         $regionLocked = 0;
         $regionReasons = [];
+        $skillLocked = 0;
+        $skillReasons = [];
+        $atsChecked = 0;
+        $atsRead = 0;
         foreach ($all as $job) {
             $key = $this->normalizeKey($job);
             if (isset($seen[$key])) continue;
@@ -142,6 +151,36 @@ class RadarCommand extends Command
                 continue;
             }
 
+            // A stack the applicant does not have is not a "verify" — it is a no.
+            [$fitState, $fitReason] = $fit->classify($title, (string)($job['text'] ?? ''));
+            if ($fitState === RoleFit::MISMATCH) {
+                $skillLocked++;
+                $skillReasons[$fitReason] = ($skillReasons[$fitReason] ?? 0) + 1;
+                continue;
+            }
+
+            // The feed's region is often vague ("Remote"). The apply page is the
+            // employer's own statement, so read it once and let it win.
+            if ($atsChecked < 40) {
+                $atsChecked++;
+                $atsLocation = $this->atsLocation($ats, $atsCache, (string)$job['url']);
+                if ($atsLocation !== null) {
+                    $atsRead++;
+                    [$atsRegion, $atsReason] = $classifier->classify($atsLocation, '', $title, '');
+                    if ($atsRegion === RegionClassifier::NO) {
+                        $regionLocked++;
+                        $reason = 'apply page: ' . $atsReason;
+                        $regionReasons[$reason] = ($regionReasons[$reason] ?? 0) + 1;
+                        continue;
+                    }
+                    if ($region === RegionClassifier::CHECK && $atsRegion !== RegionClassifier::CHECK) {
+                        $region = $atsRegion;
+                        $reason = 'apply page: ' . $atsReason;
+                    }
+                    $job['atsLocation'] = $atsLocation;
+                }
+            }
+
             $score = $this->scoreJob($job, $family, $level, $region);
             if ($score < $minScore) continue;
 
@@ -161,11 +200,23 @@ class RadarCommand extends Command
             $counts[$f] = count(array_filter($kept, fn ($j) => $j['family'] === $f));
         }
 
-        $this->writeOutputs($kept, array_column($sourceFns, 0), $maxAge, $counts, count($all), $regionLocked, $regionReasons);
+        $this->saveAtsCache($atsCache);
+
+        $this->writeOutputs($kept, array_column($sourceFns, 0), $maxAge, $counts, [
+            'fetched' => count($all),
+            'regionLocked' => $regionLocked,
+            'regionReasons' => $regionReasons,
+            'skillLocked' => $skillLocked,
+            'skillReasons' => $skillReasons,
+            'atsChecked' => $atsChecked,
+            'atsRead' => $atsRead,
+        ]);
 
         $this->line('');
         $this->line('Kept ' . count($kept) . ' roles.');
         $this->line('Dropped ' . $regionLocked . ' roles as region-locked.');
+        $this->line('Dropped ' . $skillLocked . ' roles as a stack mismatch.');
+        $this->line('Read the apply page for ' . $atsChecked . ' roles; ' . $atsRead . ' stated a location.');
         foreach (self::FAMILY_ORDER as $f) $this->line('  ' . self::FAMILY_LABEL[$f] . ': ' . $counts[$f]);
         $this->line('');
         $this->line('Wrote ' . base_path('out/shortlist.md'));
@@ -548,22 +599,76 @@ class RadarCommand extends Command
     }
 
     /* ------------------------------------------------------------------ */
+    /* Apply-page location                                                 */
+    /* ------------------------------------------------------------------ */
+
+    /** Cache apply-page lookups so re-runs do not hammer the same ATS. */
+    private const ATS_TTL = 604800;
+
+    private function loadAtsCache(): array
+    {
+        $file = base_path('out/ats-cache.json');
+        if (!is_file($file)) return [];
+
+        $data = json_decode((string)@file_get_contents($file), true);
+
+        return is_array($data) ? $data : [];
+    }
+
+    private function saveAtsCache(array $cache): void
+    {
+        $out = base_path('out');
+        if (!is_dir($out)) @mkdir($out, 0777, true);
+
+        // Keep the file small: the newest 500 lookups only.
+        uasort($cache, fn ($a, $b) => ($b['at'] ?? 0) <=> ($a['at'] ?? 0));
+        $cache = array_slice($cache, 0, 500, true);
+
+        file_put_contents("$out/ats-cache.json", (string)(json_encode($cache, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)));
+    }
+
+    private function atsLocation(AtsLocation $ats, array &$cache, string $url): ?string
+    {
+        if ($url === '') return null;
+
+        $hit = $cache[$url] ?? null;
+        if (is_array($hit) && (int)($hit['at'] ?? 0) > time() - self::ATS_TTL) {
+            return ($hit['location'] ?? null) ?: null;
+        }
+
+        try {
+            $location = $ats->sniff($url);
+        } catch (\Throwable $err) {
+            $location = null;
+        }
+
+        $cache[$url] = ['at' => time(), 'location' => $location];
+
+        return $location;
+    }
+
+    /* ------------------------------------------------------------------ */
     /* Output writers                                                      */
     /* ------------------------------------------------------------------ */
 
-    private function writeOutputs(array $kept, array $sourceNames, int $maxAge, array $counts, int $fetched, int $regionLocked, array $regionReasons): void
+    private function writeOutputs(array $kept, array $sourceNames, int $maxAge, array $counts, array $stats): void
     {
         $out = base_path('out');
         if (!is_dir($out)) @mkdir($out, 0777, true);
 
         // out/meta.json — how many roles were seen and why they were dropped.
-        arsort($regionReasons);
+        arsort($stats['regionReasons']);
+        arsort($stats['skillReasons']);
         file_put_contents("$out/meta.json", (string)(json_encode([
             'generatedAt' => gmdate('c'),
-            'fetched' => $fetched,
+            'fetched' => $stats['fetched'],
             'kept' => count($kept),
-            'regionLocked' => $regionLocked,
-            'regionLockedReasons' => array_slice($regionReasons, 0, 8, true),
+            'regionLocked' => $stats['regionLocked'],
+            'regionLockedReasons' => array_slice($stats['regionReasons'], 0, 8, true),
+            'skillLocked' => $stats['skillLocked'],
+            'skillLockedReasons' => array_slice($stats['skillReasons'], 0, 8, true),
+            'atsChecked' => $stats['atsChecked'],
+            'atsLocationRead' => $stats['atsRead'],
         ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)));
 
         // out/all.json — every normalized job.
@@ -585,7 +690,8 @@ class RadarCommand extends Command
         $lines[] = '';
         $lines[] = 'Generated ' . gmdate('Y-m-d') . ' from ' . implode(', ', $sourceNames) . '.';
         $lines[] = count($kept) . ' roles kept: intern/junior/mid, worldwide/Africa/check-region, posted in the last ' . $maxAge . ' days.';
-        $lines[] = $regionLocked . ' roles were dropped because they require work authorization outside Africa.';
+        $lines[] = $stats['regionLocked'] . ' roles were dropped because they require work authorization outside Africa.';
+        $lines[] = $stats['skillLocked'] . ' roles were dropped because they need a stack outside PHP/Laravel, Node.js and TypeScript (Rust, Go, Java, C++, …).';
         $lines[] = '';
         $lines[] = 'Region key: **Africa** = explicitly open to Africa/Nigeria, **Worldwide** = anywhere, **Check** = region unclear — read before applying.';
         $lines[] = '';
