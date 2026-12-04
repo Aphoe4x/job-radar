@@ -97,6 +97,8 @@
   const setValue = (el, value) => {
     if (value === undefined || value === null || value === '') return false;
 
+    let next = value;
+
     if (el.tagName === 'SELECT') {
       const want = norm(value);
       const options = Array.from(el.options);
@@ -105,10 +107,23 @@
         options.find((o) => norm(o.text).startsWith(want)) ||
         options.find((o) => want.startsWith(norm(o.text)) && norm(o.text).length > 1);
       if (!match) return false;
-      el.value = match.value;
-    } else {
-      if (el.value && el.value.trim()) return false;
-      el.value = value;
+      next = match.value;
+    } else if (el.value && el.value.trim()) {
+      return false;
+    }
+
+    // React (Ashby, Greenhouse, Lever) tracks the value on the DOM node, so a
+    // plain `el.value = x` is ignored. Call the native setter, then fire the
+    // events React listens for.
+    const proto = el.tagName === 'TEXTAREA' ? window.HTMLTextAreaElement.prototype
+      : el.tagName === 'SELECT' ? window.HTMLSelectElement.prototype
+        : window.HTMLInputElement.prototype;
+    const desc = Object.getOwnPropertyDescriptor(proto, 'value');
+    try {
+      if (desc && desc.set) desc.set.call(el, next);
+      else el.value = next;
+    } catch (err) {
+      el.value = next;
     }
 
     el.dispatchEvent(new Event('input', { bubbles: true }));
