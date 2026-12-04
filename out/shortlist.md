@@ -3,7 +3,7 @@
 Generated 2026-12-04 from Remotive, RemoteOK, Jobicy, Working Nomads, Himalayas, We Work Remotely, HN Who is hiring, WordPress Jobs, LaraJobs.
 8 roles kept: intern/junior/mid, worldwide/Africa/check-region, posted in the last 30 days.
 113 roles were dropped because they require work authorization outside Africa.
-17 roles were dropped because they need a stack outside PHP/Laravel, Node.js and TypeScript (Rust, Go, Java, C++, …).
+17 roles were dropped because they need a stack outside PHP/Laravel, Node.js and TypeScript (Rust, Go, Java, C++, …) or more experience than the CV has.
 
 Region key: **Africa** = explicitly open to Africa/Nigeria, **Worldwide** = anywhere, **Check** = region unclear — read before applying.
 

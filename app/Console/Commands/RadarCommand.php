@@ -218,7 +218,7 @@ class RadarCommand extends Command
         $this->line('');
         $this->line('Kept ' . count($kept) . ' roles.');
         $this->line('Dropped ' . $regionLocked . ' roles as region-locked.');
-        $this->line('Dropped ' . $skillLocked . ' roles as a stack mismatch.');
+        $this->line('Dropped ' . $skillLocked . ' roles as a stack or level mismatch.');
         $this->line('Read the apply page for ' . $atsChecked . ' roles; ' . $atsRead . ' stated a location.');
         foreach (self::FAMILY_ORDER as $f) $this->line('  ' . self::FAMILY_LABEL[$f] . ': ' . $counts[$f]);
         $this->line('');
@@ -726,7 +726,7 @@ class RadarCommand extends Command
         $lines[] = 'Generated ' . gmdate('Y-m-d') . ' from ' . implode(', ', $sourceNames) . '.';
         $lines[] = count($kept) . ' roles kept: intern/junior/mid, worldwide/Africa/check-region, posted in the last ' . $maxAge . ' days.';
         $lines[] = $stats['regionLocked'] . ' roles were dropped because they require work authorization outside Africa.';
-        $lines[] = $stats['skillLocked'] . ' roles were dropped because they need a stack outside PHP/Laravel, Node.js and TypeScript (Rust, Go, Java, C++, …).';
+        $lines[] = $stats['skillLocked'] . ' roles were dropped because they need a stack outside PHP/Laravel, Node.js and TypeScript (Rust, Go, Java, C++, …) or more experience than the CV has.';
         $lines[] = '';
         $lines[] = 'Region key: **Africa** = explicitly open to Africa/Nigeria, **Worldwide** = anywhere, **Check** = region unclear — read before applying.';
         $lines[] = '';
