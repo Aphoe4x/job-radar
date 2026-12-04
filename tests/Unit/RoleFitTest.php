@@ -139,6 +139,91 @@ class RoleFitTest extends TestCase
                 'Custom themes and plugins in PHP, MySQL and JavaScript.',
                 RoleFit::OK,
             ],
+            'python required in the body' => [
+                'Backend Engineer',
+                'Strong experience with Python and Django.',
+                RoleFit::MISMATCH,
+            ],
+            'python is a plus' => [
+                'Backend Engineer',
+                'Strong experience with Python is a plus.',
+                RoleFit::OK,
+            ],
+            'django in the title' => [
+                'Django Developer',
+                '',
+                RoleFit::MISMATCH,
+            ],
+            'python or php is fine' => [
+                'Backend Engineer',
+                'Strong experience in Python or PHP is welcome.',
+                RoleFit::OK,
+            ],
+            'machine learning title' => [
+                'Machine Learning Engineer',
+                '',
+                RoleFit::MISMATCH,
+            ],
+            'ai engineer is still in scope' => [
+                'AI Engineer',
+                'Build LLM agents in TypeScript and Node.js.',
+                RoleFit::OK,
+            ],
+            'devops title' => [
+                'DevOps Engineer (WordPress & Hosting)',
+                '',
+                RoleFit::MISMATCH,
+            ],
+            'blockchain requirement in the body' => [
+                'Full-Stack Developer',
+                'Understanding of blockchain technology and decentralised applications is required.',
+                RoleFit::MISMATCH,
+            ],
+            'blockchain is a plus' => [
+                'Full-Stack Developer',
+                'Experience with blockchain is a plus.',
+                RoleFit::OK,
+            ],
+            'six years required' => [
+                'Software Engineer (PHP)',
+                "Minimum of 6 plus years' proven work experience as a PHP software engineer.",
+                RoleFit::MISMATCH,
+            ],
+            'five plus years required' => [
+                'Backend Engineer',
+                'You have 5+ years of professional experience building APIs.',
+                RoleFit::MISMATCH,
+            ],
+            'range floor of four' => [
+                'Backend Engineer',
+                '4-6 years of experience with Laravel and MySQL.',
+                RoleFit::MISMATCH,
+            ],
+            'three plus years is within reach' => [
+                'Backend Engineer',
+                '3+ years of experience with Laravel and MySQL.',
+                RoleFit::OK,
+            ],
+            'range floor of two is within reach' => [
+                'Backend Engineer',
+                '2-4 years of experience with Laravel and MySQL.',
+                RoleFit::OK,
+            ],
+            'four years is a plus' => [
+                'Backend Engineer',
+                '4+ years of experience with Go is a plus.',
+                RoleFit::OK,
+            ],
+            'parenthetical stack list' => [
+                'Backend Software Engineer',
+                'Enveritas | Backend Software Engineer | Remote (Global) | Backend Software Engineer (Python, PostgreSQL/PostGIS, Docker, AWS, Terraform) - $135-$155k (worldwide remote)',
+                RoleFit::MISMATCH,
+            ],
+            'parenthetical list with php option' => [
+                'Backend Software Engineer',
+                'Our stack (Python, PHP, MySQL) is a guideline, not a gate.',
+                RoleFit::OK,
+            ],
         ];
     }
 
