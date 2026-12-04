@@ -1,24 +1,29 @@
 {
-    "generatedAt": "2026-12-04T08:45:52+00:00",
-    "fetched": 863,
-    "kept": 16,
-    "regionLocked": 65,
+    "generatedAt": "2026-12-04T21:37:46+00:00",
+    "fetched": 986,
+    "kept": 8,
+    "regionLocked": 113,
     "regionLockedReasons": {
-        "requires work authorization in the United States": 13,
-        "headquarters line says “United States”": 4,
+        "requires work authorization in the United States": 15,
+        "headquarters line says “United States”": 5,
+        "location says “Frankfurt am Main, Hessen, Germany”": 5,
+        "location says “United States”": 3,
         "requires work authorization in Canada": 3,
         "requires work authorization in another country": 3,
         "on-site or hybrid role": 3,
-        "headquarters line says “Remote - Singapore”": 2,
-        "headquarters line says “Remote, United Kingdom”": 2,
-        "location says “Americas, LATAM, Canada, USA timezones”": 1
+        "location says “Brazil”": 2
     },
-    "skillLocked": 5,
+    "skillLocked": 17,
     "skillLockedReasons": {
-        "needs Go": 2,
-        "needs Solidity": 2,
-        "needs Rust": 1
+        "asks for 7+ years": 2,
+        "specialism outside the stack (ml)": 2,
+        "needs Rust": 1,
+        "title asks for Python": 1,
+        "needs Go": 1,
+        "specialism outside the stack (sustaining engineering)": 1,
+        "specialism outside the stack (validator)": 1,
+        "specialism outside the stack (smart contract)": 1
     },
-    "atsChecked": 17,
+    "atsChecked": 9,
     "atsLocationRead": 1
 }

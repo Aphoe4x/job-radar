@@ -1,28 +1,24 @@
 # Worldwide remote roles — frontend, backend, full-stack, WordPress, AI
 
-Generated 2026-12-04 from Remotive, RemoteOK, Jobicy, Working Nomads, Himalayas, We Work Remotely, HN Who is hiring, WordPress Jobs.
-16 roles kept: intern/junior/mid, worldwide/Africa/check-region, posted in the last 30 days.
-65 roles were dropped because they require work authorization outside Africa.
-5 roles were dropped because they need a stack outside PHP/Laravel, Node.js and TypeScript (Rust, Go, Java, C++, …).
+Generated 2026-12-04 from Remotive, RemoteOK, Jobicy, Working Nomads, Himalayas, We Work Remotely, HN Who is hiring, WordPress Jobs, LaraJobs.
+8 roles kept: intern/junior/mid, worldwide/Africa/check-region, posted in the last 30 days.
+113 roles were dropped because they require work authorization outside Africa.
+17 roles were dropped because they need a stack outside PHP/Laravel, Node.js and TypeScript (Rust, Go, Java, C++, …) or more experience than the CV has.
 
 Region key: **Africa** = explicitly open to Africa/Nigeria, **Worldwide** = anywhere, **Check** = region unclear — read before applying.
 
 | Family | Roles |
 |---|---|
-| AI / ML engineering | 6 |
+| AI / ML engineering | 2 |
 | Full-stack | 3 |
 | Frontend | 1 |
-| Backend | 4 |
-| WordPress | 2 |
+| Backend | 1 |
+| WordPress | 1 |
 
-## AI / ML engineering (6)
+## AI / ML engineering (2)
 
-- **[AI Engineer](https://news.ycombinator.com/item?id=50717119)** — Mastra YC'25 · REMOTE (AMER or EMEA time zones)  · Africa / Nigeria eligible · mid · 2026-12-01 · score 85
-- **[Software Engineer, Cloud - Sustaining Engineering](https://jobicy.com/jobs/165128-software-engineer-cloud-sustaining-engineering)** — Canonical · Anywhere · Worldwide · mid · 2026-12-01 · score 72
-- **[Machine Learning Engineer](https://weworkremotely.com/remote-jobs/ritual-machine-learning-engineer)** — Ritual · Anywhere in the World · Worldwide · mid · 2026-11-21 · score 68
+- **[AI Engineer](https://news.ycombinator.com/item?id=50717119)** — Mastra YC'25 · REMOTE (AMER or EMEA time zones)  · Africa / Nigeria eligible · mid · 2026-12-01 · score 82
 - **[AI Engineer / Founding Engineer](https://news.ycombinator.com/item?id=50742258)** — StaysUp · REMOTE (2h CET overlap)  · Check region · mid · 2026-12-03 · score 45
-- **[AI/ML Developer](https://news.ycombinator.com/item?id=50737649)** — Springshare · Remote · Check region · mid · 2026-12-02 · score 45
-- **[Founding ML & computational leads](https://news.ycombinator.com/item?id=50724170)** — Covenant Biosciences · REMOTE or hybrid  · Check region · mid · 2026-12-02 · score 45
 
 ## Full-stack (3)
 
@@ -34,16 +30,12 @@ Region key: **Africa** = explicitly open to Africa/Nigeria, **Worldwide** = anyw
 
 - **[Frontend Engineer](https://weworkremotely.com/remote-jobs/ritual-frontend-engineer)** — Ritual · Anywhere in the World · Worldwide · mid · 2026-11-21 · score 68
 
-## Backend (4)
+## Backend (1)
 
-- **[Engineering Productivity Engineer](https://jobicy.com/jobs/165136-engineering-productivity-engineer)** — Supabase · Anywhere · Worldwide · mid · 2026-12-01 · score 72
-- **[Storage Platform Engineer](https://jobicy.com/jobs/165132-storage-platform-engineer)** — Supabase · Anywhere · Worldwide · mid · 2026-12-01 · score 72
-- **[Software Engineer - Python and K8s](https://jobicy.com/jobs/165131-software-engineer-python-and-k8s)** — Canonical · Anywhere · Worldwide · mid · 2026-12-01 · score 72
-- **[Software Engineer](https://news.ycombinator.com/item?id=50716993)** — Grist Labs · REMOTE  · Check region · mid · 2026-12-01 · score 45
+- **[Software Engineer](https://news.ycombinator.com/item?id=50716993)** — Grist Labs · REMOTE  · Check region · mid · 2026-12-01 · score 42
 
-## WordPress (2)
+## WordPress (1)
 
-- **[[Astra] DevOps Engineer (WordPress & Hosting)](https://jobs.wordpress.net/job/astra-devops-engineer-wordpress-hosting/)** — unknown company · Remote · Check region · mid · 2026-11-18 · score 37
 - **[Web Developer/Partner](https://jobs.wordpress.net/job/web-developer-partner/)** — unknown company · location unknown · Check region · mid · 2026-11-17 · score 37
 
 ---
