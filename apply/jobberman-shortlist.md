@@ -45,9 +45,9 @@ ANSWERS TO THE 3 EMPLOYER QUESTIONS:
 2. I follow football closely and understand how match events unfold. I can stay focused through a full 90 minutes and report each event as it happens.
 3. Yes. I use mobile apps and online forms daily, and I can record events accurately from a venue as they happen.
 
-STATUS: form filled and submit pressed 11 December 2026, but the
-connection dropped (ERR_TUNNEL_CONNECTION_FAILED) on the way to the
-store-enquiry URL. Not confirmed. Check My Job Applications and retry.
+STATUS: submitted 11 December 2026. The first attempt dropped mid-request
+(ERR_TUNNEL_CONNECTION_FAILED) during a DNS outage; the retry went through
+and the applications page shows "Submitted".
 
 ---
 
