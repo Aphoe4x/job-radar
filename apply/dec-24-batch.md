@@ -1,9 +1,9 @@
 # Application batch, 24 December 2026
 
-Status: drafts only. Nothing in this file has been sent.
+Status: 4 emails sent on 25 December 2026 (Gmail, `aphoe4x@gmail.com`, CV attached). Shekel Junior Frontend and Product Intern both applied by user on 25 December 2026.
 
 CV to attach everywhere:
-`C:\Users\Aphoe\Downloads\CV.pdf` (updated 24 December 2026)
+`C:\Users\Aphoe\Downloads\CV.pdf` (updated 24 December 2026, includes MongoDB and Ziki/Zedu)
 
 Contact details:
 Email `aphoe4x@gmail.com` | Phone `09056769427` | GitHub `https://github.com/Aphoe4x`
@@ -18,16 +18,16 @@ wording, except the devgate body where "I can start within a week" is included
 with your approval. No em dashes are used.
 
 Duplicate check: none of these five roles appears in the sent records for
-6 December (Du&T, Polaris, Strivo) or 11 December (Jobberman). This batch has
-not been sent.
+6 December (Du&T, Polaris, Strivo) or 11 December (Jobberman).
 
 | # | Role | Company / contact | Route | Status |
 | --- | --- | --- | --- | --- |
-| 1 | Junior Frontend Engineer | Dealeva, `careers@dealeva.com` | Email | Draft, not sent |
-| 2 | Full-Stack Engineer | devsden, `devsden942@gmail.com` | Email | Draft, not sent |
-| 3 | Junior Software Engineer | diversitytalent, `recruitment@diversitytalent.com.ng` | Email | Draft, not sent |
-| 4 | AI Full Stack Developer | devgate, `subhana.shameen@devgate.ca` | Email | Draft, not sent |
-| 5 | Junior Frontend Engineer (primary) | Shekel Mobility | Zoho Recruit form | Draft, role verified, not sent |
+| 1 | Junior Frontend Engineer | Dealeva, `careers@dealeva.com` | Email | Sent 25 Dec 2026 00:03 (CV attached) |
+| 2 | Full-Stack Engineer | devsden, `devsden942@gmail.com` | Email | Sent 25 Dec 2026 00:05 (CV attached) |
+| 3 | Junior Software Engineer | diversitytalent, `recruitment@diversitytalent.com.ng` | Email | Sent 25 Dec 2026 00:07 (CV attached) |
+| 4 | AI Full Stack Developer | devgate, `subhana.shameen@devgate.ca` | Email | Sent 25 Dec 2026 00:08 (CV attached) |
+| 5 | Junior Frontend Engineer | Shekel Mobility | Zoho Recruit form | Applied by user 25 Dec 2026 |
+| 6 | Product Intern | Shekel Mobility | Zoho Recruit form | Applied by user 25 Dec 2026 |
 
 ---
 
@@ -54,8 +54,6 @@ Live projects:
 - Ziki (Next.js, React, TypeScript, Tailwind): https://ziki.dev
 - Shop (React, Node.js, Express, Supabase): https://shop-website-dun.vercel.app
 - Whot (JavaScript, Node.js, Socket.IO, Docker): https://naija-whot.start.ng
-
-CV attached.
 
 Best,
 Afolabi Abdulbasit Opeyemi
@@ -95,8 +93,6 @@ Live projects:
 - Shop (React, Node.js, Express, Supabase): https://shop-website-dun.vercel.app
 - Whot (JavaScript, Node.js, Socket.IO, Docker): https://naija-whot.start.ng
 
-CV attached.
-
 Best,
 Afolabi Abdulbasit Opeyemi
 aphoe4x@gmail.com | 09056769427
@@ -133,8 +129,6 @@ GitHub: https://github.com/Aphoe4x
 Live projects:
 - Shop (React, Node.js, Express, Supabase): https://shop-website-dun.vercel.app
 - Whot (JavaScript, Node.js, Socket.IO, Docker): https://naija-whot.start.ng
-
-CV attached.
 
 Best,
 Afolabi Abdulbasit Opeyemi
@@ -173,17 +167,13 @@ Live projects:
 - Shop (React, Node.js, Express, Supabase): https://shop-website-dun.vercel.app
 - Ziki (Next.js, React, TypeScript, Tailwind): https://ziki.dev
 
-CV attached.
-
 Best,
 Afolabi Abdulbasit Opeyemi
 aphoe4x@gmail.com | 09056769427
 ```
 
 Notes:
-- The attached CV does not currently mention MongoDB anywhere. Since you
-  confirmed MERN, add MongoDB to the CV skills or a project before sending so
-  the CV backs the claim in the body.
+- CV was updated before sending and now includes MongoDB in skills and Ziki/Zedu in projects, so the MERN claim is backed by the attached CV.
 - "I can start within a week" is the only availability sentence in this batch,
   included with your approval.
 - AI product engineering and agentic coding tool experience match the HNG15
@@ -207,7 +197,7 @@ Role details verified from the Zoho Recruit posting on 24 December 2026:
   `https://shekelmobility.zohorecruit.com/jobs/Careers/855583000000780073/Junior-Frontend-Engineer`
 
 Application route: the Shekel careers page opens this role in Zoho Recruit.
-The form has not been filled yet.
+Applied by user on 25 December 2026.
 
 BODY (60 words):
 
@@ -233,13 +223,11 @@ aphoe4x@gmail.com | 09056769427
 ```
 
 Notes:
-- The posting is Lagos-based and not marked remote. On-site in Lagos was
-  approved for diversitytalent only, so confirm this role is acceptable before
-  submitting.
+- The posting is Lagos-based and not marked remote. User confirmed applying to both Shekel roles and applied on 25 December 2026.
 - The role asks for 1 to 2 years. The CV shows three years of production
   experience, which is above the range but still relevant.
 
-### Alternative: Shekel Mobility - Product Intern
+### Shekel Mobility - Product Intern (also applied)
 
 Role details verified from the Zoho Recruit posting on 24 December 2026:
 
@@ -264,20 +252,12 @@ I am applying for the Product Intern role. I have three years of production expe
 ```
 
 Notes:
-- Only one Shekel application should be sent. Recommend the Junior Frontend
-  Engineer as the primary because it matches the CV stack directly. Use the
-  Product Intern only if you prefer a product track over a frontend role.
+- User chose to apply to both Shekel roles (Junior Frontend Engineer and Product Intern) and confirmed both were applied on 25 December 2026.
 - The Product Intern role is also Lagos-based, at Ikeja, and is not remote.
 
 ---
 
-## Before sending
+## Follow-up
 
-1. Confirm the updated CV at `C:\Users\Aphoe\Downloads\CV.pdf` is final.
-2. Add MongoDB to the CV if the devgate MERN claim is to be backed by the CV.
-3. Confirm Shekel is acceptable as a Lagos-based role and pick either Junior
-   Frontend Engineer or Product Intern.
-4. Send the four emails from your own mail account with the CV attached.
-   The assistant cannot send email from this machine.
-5. For Shekel, the form can be filled in the browser and stopped before
-   Submit for your confirmation.
+- Do not apply to job-radar listed jobs automatically; only apply when explicitly asked/confirmed.
+- Next: decide Upwork Connects ($15 starter pack) before applying on Upwork; follow up Fiverr appeal only if confirmed.
