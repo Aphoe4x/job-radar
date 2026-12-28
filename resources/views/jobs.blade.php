@@ -18,6 +18,16 @@ $regCount = [];
 foreach ($jobs as $j) {
     $regCount[$j['region'] ?? 'check'] = ($regCount[$j['region'] ?? 'check'] ?? 0) + 1;
 }
+$levelCount = [];
+foreach ($jobs as $j) {
+    $levelCount[$j['level'] ?? 'mid'] = ($levelCount[$j['level'] ?? 'mid'] ?? 0) + 1;
+}
+$levelLabel = fn ($l) => match ($l) {
+    'intern' => 'Intern',
+    'junior' => 'Junior',
+    'mid' => 'Mid',
+    default => $l,
+};
 $famOrder = ['ai', 'fullstack', 'frontend', 'backend', 'wordpress'];
 $regLabel = fn ($r) => match ($r) {
     'africa' => 'Africa / Nigeria eligible',
@@ -637,8 +647,16 @@ $sources = [
             @endif
           @endforeach
         </select>
+        <select id="level" aria-label="Filter by level">
+          <option value="">All levels ({{ count($jobs) }})</option>
+          @foreach (['intern', 'junior', 'mid'] as $l)
+            @if (($levelCount[$l] ?? 0) > 0)
+              <option value="{{ $l }}">{{ $levelLabel($l) }} ({{ $levelCount[$l] }})</option>
+            @endif
+          @endforeach
+        </select>
         <button class="btn small" id="reset" type="button">Reset</button>
-        <button class="btn small" id="refresh" type="button">Refresh</button>
+        <button class="btn small primary" id="refresh" type="button">Refresh</button>
       </div>
 
       <div class="chip-row" id="family-chips">
@@ -672,7 +690,7 @@ $sources = [
         <span class="sep">·</span>
         click a column to sort
         <span class="sep">·</span>
-        {{ $regionLocked }} region-locked and {{ $skillLocked }} stack-mismatch roles were filtered out
+        <span id="foot-region-locked">{{ $regionLocked }}</span> region-locked and <span id="foot-skill-locked">{{ $skillLocked }}</span> stack-mismatch roles were filtered out
       </div>
     </div>
   </section>
@@ -705,6 +723,7 @@ $sources = [
 
   const search = document.getElementById('search');
   const region = document.getElementById('region');
+  const level = document.getElementById('level');
   const tbody = document.getElementById('jobs-tbody');
   const shown = document.getElementById('shown');
 
@@ -715,10 +734,12 @@ $sources = [
   const filtered = () => {
     const q = search.value.trim().toLowerCase();
     const r = region.value;
+    const lv = level ? level.value : '';
     return jobs.filter((j) =>
       (!q || (j.title + ' ' + j.company + ' ' + (j.location || '')).toLowerCase().includes(q)) &&
       (!familyFilter || j.family === familyFilter) &&
-      (!r || j.region === r)
+      (!r || j.region === r) &&
+      (!lv || j.level === lv)
     );
   };
 
@@ -745,6 +766,7 @@ $sources = [
   const resetFilters = () => {
     search.value = '';
     region.value = '';
+    if (level) level.value = '';
     familyFilter = '';
     sortCol = 'score';
     sortAsc = false;
@@ -781,11 +803,13 @@ $sources = [
         const fam = FAMILY_KEYS.includes(j.family) ? j.family : 'backend';
         const reg = REGION_KEYS.includes(j.region) ? j.region : 'check';
         const posted = j.posted ? String(j.posted).slice(0, 10) : '';
+        const ageNum = Number(j.ageDays);
+        const isNew = j.ageDays !== null && j.ageDays !== undefined && j.ageDays !== '' && Number.isFinite(ageNum) && ageNum <= 1;
         return `
           <tr class="appearing">
             <td><span class="chip chip-${fam}">${esc(FAMILY[fam])}</span></td>
             <td>
-              <a class="role" href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>
+              <a class="role" href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>${isNew ? ' <span class="chip chip-new">New</span>' : ''}
               <div class="role-sub">${esc(j.company)}${j.location ? ' · ' + esc(j.location) : ''}</div>
             </td>
             <td><span class="chip chip-${reg}" title="${esc(j.regionReason || '')}">${esc(REGION[reg])}</span></td>
@@ -830,6 +854,7 @@ $sources = [
 
   search.addEventListener('input', render);
   region.addEventListener('change', render);
+  if (level) level.addEventListener('change', render);
   document.getElementById('reset').addEventListener('click', resetFilters);
 
   const refreshBtn = document.getElementById('refresh');
@@ -870,13 +895,21 @@ $sources = [
       if (meta) {
         setText('metric-region-locked', meta.regionLocked);
         setText('metric-skill-locked', meta.skillLocked);
+        setText('lede-region-locked', meta.regionLocked);
+        setText('lede-skill-locked', meta.skillLocked);
+        setText('foot-region-locked', meta.regionLocked);
+        setText('foot-skill-locked', meta.skillLocked);
+        setText('proof-scanned', meta.fetched);
         if (meta.generatedAt) {
           const d = new Date(meta.generatedAt);
           if (!Number.isNaN(d.getTime())) {
-            setText('updated-at', d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }));
+            const label = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+            setText('updated-at', label);
+            setText('metric-updated', label);
           }
         }
       }
+      setText('proof-kept', fresh.length);
 
       const counts = {};
       fresh.forEach((j) => { counts[j.region] = (counts[j.region] || 0) + 1; });
@@ -888,6 +921,21 @@ $sources = [
           .map((r) => '<option value="' + r + '">' + regionLabels[r] + ' (' + counts[r] + ')</option>')
           .join('');
       region.value = currentRegion;
+
+      if (level) {
+        const levelLabels = { intern: 'Intern', junior: 'Junior', mid: 'Mid' };
+        const levelCounts = {};
+        fresh.forEach((j) => {
+          if (j.level) levelCounts[j.level] = (levelCounts[j.level] || 0) + 1;
+        });
+        const currentLevel = level.value;
+        level.innerHTML = '<option value="">All levels (' + fresh.length + ')</option>' +
+          ['intern', 'junior', 'mid']
+            .filter((l) => levelCounts[l] > 0)
+            .map((l) => '<option value="' + l + '">' + levelLabels[l] + ' (' + levelCounts[l] + ')</option>')
+            .join('');
+        level.value = currentLevel;
+      }
 
       document.querySelectorAll('#family-chips .filter-chip').forEach((b) => {
         const span = b.querySelector('span');
