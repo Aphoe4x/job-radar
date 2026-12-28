@@ -7,7 +7,7 @@
   <meta name="description" content="A free job radar for Nigeria-based applicants: worldwide-remote roles from public APIs, filtered by location and stack. Built with PHP/Laravel.">
   <meta name="theme-color" content="#f5f5f5">
   <meta property="og:title" content="Job radar">
-  <meta property="og:description" content="Worldwide-remote roles filtered for Nigeria-based applicants — location and stack. 17 active roles, updated from public APIs.">
+  <meta property="og:description" content="Worldwide-remote roles filtered for Nigeria-based applicants — location and stack. 27 active roles, updated from public APIs.">
   <meta property="og:type" content="website">
   <style>
     :root {
@@ -283,6 +283,7 @@
     .hero-proof { margin-top: 14px; color: var(--muted); font-size: 0.82rem; }
     .sources-line { color: var(--muted); font-size: 0.9rem; line-height: 1.7; max-width: 860px; margin: 0; }
     .chip-new { background: var(--tint); color: var(--accent-2); border-color: #b3dcfc; }
+    .chip-outside { background: var(--chip); color: var(--ink-2); border-color: var(--border); }
     .metric-time { font-size: 0.72rem; color: var(--muted); font-weight: 500; margin-left: 6px; white-space: nowrap; }
 
     .search input:focus,
@@ -528,29 +529,29 @@
       It pulls from public job APIs, reads each posting, and drops the ones a Nigeria-based applicant
       can't take: roles that need US, Canadian or EU work authorization, and roles that need a stack
       outside PHP, Laravel, Node.js and TypeScript.
-      <b>17 roles left</b>, last refreshed <span id="updated-at" data-ts="1798447942">28 Dec 2026, 08:52 UTC</span>.
-      <b><span id="lede-region-locked">173</span> region-locked</b> and <b><span id="lede-skill-locked">9</span> stack-mismatch</b> roles were removed.
+      <b>27 roles left</b>, last refreshed <span id="updated-at" data-ts="1798450922">28 Dec 2026, 09:42 UTC</span>.
+      <b><span id="lede-region-locked">405</span> region-locked roles were removed.</b>
     </p>
     <div class="hero-actions">
-      <a class="btn primary" href="#roles">Browse 17 roles</a>
+      <a class="btn primary" href="#roles">Browse 27 roles</a>
     </div>
-    <p class="hero-proof"><span id="proof-scanned">3667</span> roles scanned · <span id="proof-kept">17</span> kept · updated daily from public job boards</p>
+    <p class="hero-proof"><span id="proof-scanned">4544</span> roles scanned · <span id="proof-kept">27</span> kept · updated daily from public job boards</p>
   </section>
 
   <div class="metrics">
     <div class="metric">
       <div class="k">Active roles</div>
-      <div class="v" id="total">17</div>
+      <div class="v" id="total">27</div>
       <div class="s">ranked by fit and recency</div>
     </div>
     <div class="metric">
       <div class="k">Open to Nigeria</div>
-      <div class="v" id="metric-open">9</div>
+      <div class="v" id="metric-open">18</div>
       <div class="s">worldwide or Africa-eligible</div>
     </div>
     <div class="metric">
       <div class="k">Last updated</div>
-      <div class="v"><span id="metric-updated">28 Dec 2026</span><span class="metric-time" id="metric-updated-time">08:52 UTC</span></div>
+      <div class="v"><span id="metric-updated">28 Dec 2026</span><span class="metric-time" id="metric-updated-time">09:42 UTC</span></div>
       <div class="s">fresh data every day</div>
     </div>
   </div>
@@ -572,27 +573,28 @@
           <input id="search" type="search" placeholder="Search roles, companies, locations…" aria-label="Search jobs">
         </div>
         <select id="region" aria-label="Filter by region">
-          <option value="">All regions (17)</option>
-                                    <option value="worldwide">Worldwide (6)</option>
-                                                <option value="africa">Africa / Nigeria eligible (3)</option>
-                                                <option value="check">Verify region (8)</option>
+          <option value="">All regions (27)</option>
+                                    <option value="worldwide">Worldwide (13)</option>
+                                                <option value="africa">Africa / Nigeria eligible (5)</option>
+                                                <option value="check">Verify region (9)</option>
                                                     </select>
         <select id="level" aria-label="Filter by level">
-          <option value="">All levels (17)</option>
+          <option value="">All levels (27)</option>
                                     <option value="intern">Intern (1)</option>
                                                 <option value="junior">Junior (1)</option>
-                                                <option value="mid">Mid (15)</option>
+                                                <option value="mid">Mid (18)</option>
+                                                <option value="senior">Senior (7)</option>
                               </select>
         <button class="btn small" id="reset" type="button">Reset</button>
         <button class="btn small primary" id="refresh" type="button">Refresh</button>
       </div>
 
       <div class="chip-row" id="family-chips">
-        <button class="filter-chip active" type="button" data-family="">All <span>17</span></button>
-                  <button class="filter-chip" type="button" data-family="ai">AI / ML <span>5</span></button>
+        <button class="filter-chip active" type="button" data-family="">All <span>27</span></button>
+                  <button class="filter-chip" type="button" data-family="ai">AI / ML <span>7</span></button>
                   <button class="filter-chip" type="button" data-family="fullstack">Full-stack <span>2</span></button>
-                  <button class="filter-chip" type="button" data-family="frontend">Frontend <span>0</span></button>
-                  <button class="filter-chip" type="button" data-family="backend">Backend <span>4</span></button>
+                  <button class="filter-chip" type="button" data-family="frontend">Frontend <span>2</span></button>
+                  <button class="filter-chip" type="button" data-family="backend">Backend <span>10</span></button>
                   <button class="filter-chip" type="button" data-family="wordpress">WordPress <span>4</span></button>
               </div>
 
@@ -614,13 +616,13 @@
       </div>
 
       <div class="panel-foot">
-        Showing <b id="shown">17</b> of <b>17</b> roles
+        Showing <b id="shown">27</b> of <b>27</b> roles
         <span class="sep">·</span>
         <span id="refresh-status">data as loaded</span>
         <span class="sep">·</span>
         click a column to sort
         <span class="sep">·</span>
-        <span id="foot-region-locked">173</span> region-locked and <span id="foot-skill-locked">9</span> stack-mismatch roles were filtered out
+        <span id="foot-region-locked">405</span> region-locked and <span id="foot-outside-stack">66</span> outside-core-stack roles are ranked below core matches
       </div>
     </div>
   </section>
@@ -643,7 +645,7 @@
 (function () {
   'use strict';
 
-  let jobs = [{"title":"PHP Developer","company":"Network Finance","location":"Nigeria","url":"https:\/\/larajobs.com\/jobs\/network-finance-php-developer-11034","posted":"2026-12-24T00:00:00.000Z","source":"LaraJobs","family":"backend","level":"mid","region":"africa","regionReason":"open to Africa \/ Nigeria","score":92,"ageDays":4},{"source":"Canonical","title":"Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu","company":"Canonical","location":"Home based - Worldwide","url":"https:\/\/job-boards.greenhouse.io\/canonical\/jobs\/8456286","posted":"2026-12-18T08:07:35-05:00","family":"backend","level":"intern","region":"worldwide","regionReason":"location says \u201cHome based - Worldwide\u201d","score":78,"ageDays":10},{"source":"Jobicy","title":"Alliances Field Engineer","company":"Canonical","location":"Anywhere","url":"https:\/\/jobicy.com\/jobs\/171838-alliances-field-engineer-2","posted":"2026-12-26T13:30:34.000Z","family":"backend","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere\u201d","score":75,"ageDays":2},{"source":"Canonical","title":"Software Engineer - Digital Workplace","company":"Canonical","location":"Home based - EMEA","url":"https:\/\/job-boards.greenhouse.io\/canonical\/jobs\/5169621","posted":"2026-12-09T02:59:56-05:00","family":"ai","level":"mid","region":"africa","regionReason":"open to Africa \/ Nigeria","score":74,"ageDays":19},{"source":"HN Who is hiring","title":"AI Engineer","company":"Mastra YC'25","location":"REMOTE (AMER or EMEA time zones) ","url":"https:\/\/news.ycombinator.com\/item?id=50717119","posted":"2026-12-01T16:35:07.000Z","family":"ai","level":"mid","region":"africa","regionReason":"open to Africa \/ Nigeria","score":74,"ageDays":27},{"source":"Canonical","title":"Web Developer","company":"Canonical","location":"Home based - Worldwide","url":"https:\/\/job-boards.greenhouse.io\/canonical\/jobs\/2804965","posted":"2026-12-15T10:10:23-05:00","family":"web","level":"mid","region":"worldwide","regionReason":"location says \u201cHome based - Worldwide\u201d","score":73,"ageDays":13},{"source":"We Work Remotely","title":"Software Engineer","company":"Carrot","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/carrot-software-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-full-stack-programming-jobs","posted":"2026-12-02T18:32:55.000Z","family":"fullstack","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere in the World\u201d","score":64,"ageDays":26},{"source":"Supabase","title":"Software Engineer - Pipelines","company":"Supabase","location":"Remote, Global","url":"https:\/\/jobs.ashbyhq.com\/supabase\/d0d03493-8266-4cbc-ae78-cef4195e171d","posted":"2026-12-01T21:47:41.357+00:00","family":"backend","level":"mid","region":"worldwide","regionReason":"location says \u201cRemote, Global\u201d","score":64,"ageDays":26},{"source":"Remotive","title":"Full-Stack Developer","company":"Fluence International, Inc.","location":"Worldwide","url":"https:\/\/remotive.com\/remote-jobs\/software-development\/full-stack-developer-2091165","posted":"2026-11-29T18:56:57.000Z","family":"fullstack","level":"mid","region":"worldwide","regionReason":"location says \u201cWorldwide\u201d","score":64,"ageDays":29},{"source":"Databricks","title":"AI FDE (Forward Deployed Engineer), Master\u2019s\/PhD New Grad (2027)","company":"Databricks","location":"New York City, New York; San Francisco, California","url":"https:\/\/databricks.com\/company\/careers\/open-positions\/job?gh_jid=8975456002","posted":"2026-12-23T13:42:43-05:00","family":"ai","level":"junior","region":"check","regionReason":"location says \u201cNew York City, New York; San Francisc\u2026\u201d","score":47,"ageDays":5},{"source":"WordPress Jobs","title":"Website developer freelancer","company":"","location":"remote","url":"https:\/\/jobs.wordpress.net\/job\/website-developer-freelancer\/","posted":"2026-12-18T06:22:35.000Z","family":"web","level":"mid","region":"check","regionReason":"location says \u201cremote\u201d","score":43,"ageDays":10},{"title":"AI Engineer, Retrieval (RAG)","company":"Cortextual","location":"Kosovo Polje, Pristina District, Kosovo","url":"https:\/\/larajobs.com\/jobs\/cortextual-ai-engineer-retrieval-rag-9162","posted":"2026-12-25T00:00:00.000Z","source":"LaraJobs","family":"ai","level":"mid","region":"check","regionReason":"location says \u201cKosovo Polje, Pristina District, Kosovo\u201d","score":42,"ageDays":3},{"source":"Databricks","title":"AI Engineer \u2013 Forward Deployed Engineering (AI FDE), U.S. Public Sector (Federal Focus)","company":"Databricks","location":"Maryland; Virginia; Washington, D.C.","url":"https:\/\/databricks.com\/company\/careers\/open-positions\/job?gh_jid=8931449002","posted":"2026-12-22T19:48:41-05:00","family":"ai","level":"mid","region":"check","regionReason":"location says \u201cMaryland; Virginia; Washington, D.C.\u201d","score":42,"ageDays":5},{"source":"WordPress Jobs","title":"Brazilian Portuguese (pt_BR) translator: post-edit a plugin readme on translate.WordPress.org","company":"","location":"","url":"https:\/\/jobs.wordpress.net\/job\/brazilian-portuguese-pt_br-translator-post-edit-a-plugin-readme-on-translate-wordpress-org\/","posted":"2026-12-14T06:30:13.000Z","family":"wordpress","level":"mid","region":"check","regionReason":"no region stated","score":37,"ageDays":14},{"source":"WordPress Jobs","title":"Gravity form specific and WordPress specific","company":"","location":"","url":"https:\/\/jobs.wordpress.net\/job\/gravity-form-specific-and-word-press-specific\/","posted":"2026-12-12T16:14:36.000Z","family":"wordpress","level":"mid","region":"check","regionReason":"no region stated","score":37,"ageDays":16},{"source":"WordPress Jobs","title":"WordPress & Elementor Developer for VPS Hosting Website","company":"","location":"remote","url":"https:\/\/jobs.wordpress.net\/job\/wordpress-elementor-developer-for-vps-hosting-website\/","posted":"2026-12-08T20:19:10.000Z","family":"wordpress","level":"mid","region":"check","regionReason":"location says \u201cremote\u201d","score":37,"ageDays":20},{"source":"WordPress Jobs","title":"German (de_DE) translator: post-edit a plugin readme on translate.WordPress.org (110 strings)","company":"","location":"","url":"https:\/\/jobs.wordpress.net\/job\/german-de_de-translator-post-edit-a-plugin-readme-on-translate-wordpress-org-110-strings\/","posted":"2026-12-08T19:59:44.000Z","family":"wordpress","level":"mid","region":"check","regionReason":"no region stated","score":37,"ageDays":20}];
+  let jobs = [{"title":"PHP Developer","company":"Network Finance","location":"Nigeria","url":"https:\/\/larajobs.com\/jobs\/network-finance-php-developer-11034","posted":"2026-12-24T00:00:00.000Z","source":"LaraJobs","family":"backend","level":"mid","region":"africa","regionReason":"open to Africa \/ Nigeria","score":92,"ageDays":4,"stackFit":"core","stackReason":""},{"source":"Canonical","title":"Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu","company":"Canonical","location":"Home based - Worldwide","url":"https:\/\/job-boards.greenhouse.io\/canonical\/jobs\/8456286","posted":"2026-12-18T08:07:35-05:00","family":"backend","level":"intern","region":"worldwide","regionReason":"location says \u201cHome based - Worldwide\u201d","score":78,"ageDays":10,"stackFit":"core","stackReason":""},{"source":"Jobicy","title":"Alliances Field Engineer","company":"Canonical","location":"Anywhere","url":"https:\/\/jobicy.com\/jobs\/171838-alliances-field-engineer-2","posted":"2026-12-26T13:30:34.000Z","family":"backend","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere\u201d","score":75,"ageDays":2,"stackFit":"core","stackReason":""},{"source":"Canonical","title":"Software Engineer - Digital Workplace","company":"Canonical","location":"Home based - EMEA","url":"https:\/\/job-boards.greenhouse.io\/canonical\/jobs\/5169621","posted":"2026-12-09T02:59:56-05:00","family":"ai","level":"mid","region":"africa","regionReason":"open to Africa \/ Nigeria","score":74,"ageDays":19,"stackFit":"core","stackReason":""},{"source":"HN Who is hiring","title":"AI Engineer","company":"Mastra YC'25","location":"REMOTE (AMER or EMEA time zones) ","url":"https:\/\/news.ycombinator.com\/item?id=50717119","posted":"2026-12-01T16:35:07.000Z","family":"ai","level":"mid","region":"africa","regionReason":"open to Africa \/ Nigeria","score":74,"ageDays":27,"stackFit":"core","stackReason":""},{"source":"Canonical","title":"Web Developer","company":"Canonical","location":"Home based - Worldwide","url":"https:\/\/job-boards.greenhouse.io\/canonical\/jobs\/2804965","posted":"2026-12-15T10:10:23-05:00","family":"web","level":"mid","region":"worldwide","regionReason":"location says \u201cHome based - Worldwide\u201d","score":73,"ageDays":13,"stackFit":"core","stackReason":""},{"source":"We Work Remotely","title":"Software Engineer","company":"Carrot","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/carrot-software-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-full-stack-programming-jobs","posted":"2026-12-02T18:32:55.000Z","family":"fullstack","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere in the World\u201d","score":64,"ageDays":26,"stackFit":"core","stackReason":""},{"source":"Supabase","title":"Software Engineer - Pipelines","company":"Supabase","location":"Remote, Global","url":"https:\/\/jobs.ashbyhq.com\/supabase\/d0d03493-8266-4cbc-ae78-cef4195e171d","posted":"2026-12-01T21:47:41.357+00:00","family":"backend","level":"mid","region":"worldwide","regionReason":"location says \u201cRemote, Global\u201d","score":64,"ageDays":26,"stackFit":"core","stackReason":""},{"source":"Remotive","title":"Full-Stack Developer","company":"Fluence International, Inc.","location":"Worldwide","url":"https:\/\/remotive.com\/remote-jobs\/software-development\/full-stack-developer-2091165","posted":"2026-11-29T18:56:57.000Z","family":"fullstack","level":"mid","region":"worldwide","regionReason":"location says \u201cWorldwide\u201d","score":64,"ageDays":29,"stackFit":"core","stackReason":""},{"source":"Jobicy","title":"Distributed Systems Testing Software Engineer, Python \/ Go","company":"Canonical","location":"Anywhere","url":"https:\/\/jobicy.com\/jobs\/151013-distributed-systems-testing-software-engineer-python-go","posted":"2026-12-22T02:36:07.000Z","family":"backend","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere\u201d","score":57,"ageDays":6,"stackFit":"outside","stackReason":"title asks for Python"},{"source":"We Work Remotely","title":"Staff Software Engineer (TS\/SCI)","company":"Okta","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/okta-staff-software-engineer-ts-sci?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-front-end-programming-jobs","posted":"2026-12-12T18:33:18.000Z","family":"frontend","level":"senior","region":"worldwide","regionReason":"location says \u201cAnywhere in the World\u201d","score":49,"ageDays":16,"stackFit":"core","stackReason":""},{"source":"HN Who is hiring","title":"Backend Software Engineer","company":"Enveritas (YC S18, non-profit)","location":"Remote (Global) ","url":"https:\/\/news.ycombinator.com\/item?id=50759755","posted":"2026-12-04T12:14:57.000Z","family":"backend","level":"mid","region":"worldwide","regionReason":"location says \u201cRemote (Global)\u201d","score":49,"ageDays":24,"stackFit":"outside","stackReason":"stack list needs Python"},{"source":"We Work Remotely","title":"Principal Security Operation Engineer","company":"Bybit","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/bybit-principal-security-operation-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-front-end-programming-jobs","posted":"2026-11-30T06:02:17.000Z","family":"frontend","level":"senior","region":"worldwide","regionReason":"location says \u201cAnywhere in the World\u201d","score":49,"ageDays":28,"stackFit":"core","stackReason":""},{"source":"We Work Remotely","title":"Senior AI Creative Innovator (Paid Ads)","company":"OKX","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/okx-senior-ai-creative-innovator-paid-ads?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-front-end-programming-jobs","posted":"2026-11-29T06:01:44.000Z","family":"ai","level":"senior","region":"worldwide","regionReason":"location says \u201cAnywhere in the World\u201d","score":49,"ageDays":29,"stackFit":"core","stackReason":""},{"source":"Databricks","title":"AI FDE (Forward Deployed Engineer), Master\u2019s\/PhD New Grad (2027)","company":"Databricks","location":"New York City, New York; San Francisco, California","url":"https:\/\/databricks.com\/company\/careers\/open-positions\/job?gh_jid=8975456002","posted":"2026-12-23T13:42:43-05:00","family":"ai","level":"junior","region":"check","regionReason":"location says \u201cNew York City, New York; San Francisc\u2026\u201d","score":47,"ageDays":5,"stackFit":"core","stackReason":""},{"source":"RemoteOK","title":"Staff Machine Learning Scientist (R14406)","company":"Oportun","location":"Worldwide","url":"https:\/\/remoteOK.com\/remote-jobs\/remote-staff-machine-learning-scientist-r14406-oportun-1139531","posted":"2026-12-26T00:00:21.000Z","family":"ai","level":"senior","region":"worldwide","regionReason":"location says \u201cWorldwide\u201d","score":45,"ageDays":2,"stackFit":"outside","stackReason":"specialism outside the stack (machine learning)"},{"source":"Canonical","title":"Senior Site Reliability Engineer - Public Cloud","company":"Canonical","location":"Home Based - Americas; Home based - EMEA","url":"https:\/\/job-boards.greenhouse.io\/canonical\/jobs\/8476430","posted":"2026-12-11T09:39:36-05:00","family":"backend","level":"senior","region":"africa","regionReason":"open to Africa \/ Nigeria","score":44,"ageDays":17,"stackFit":"outside","stackReason":"specialism outside the stack (site reliability)"},{"source":"Canonical","title":"Staff Software Engineer for Identity Management (Go\/Golang)","company":"Canonical","location":"Home based - EMEA","url":"https:\/\/job-boards.greenhouse.io\/canonical\/jobs\/3880952","posted":"2026-12-10T17:46:34-05:00","family":"backend","level":"senior","region":"africa","regionReason":"open to Africa \/ Nigeria","score":44,"ageDays":17,"stackFit":"outside","stackReason":"title asks for Go"},{"source":"WordPress Jobs","title":"Website developer freelancer","company":"","location":"remote","url":"https:\/\/jobs.wordpress.net\/job\/website-developer-freelancer\/","posted":"2026-12-18T06:22:35.000Z","family":"web","level":"mid","region":"check","regionReason":"location says \u201cremote\u201d","score":43,"ageDays":10,"stackFit":"core","stackReason":""},{"title":"AI Engineer, Retrieval (RAG)","company":"Cortextual","location":"Kosovo Polje, Pristina District, Kosovo","url":"https:\/\/larajobs.com\/jobs\/cortextual-ai-engineer-retrieval-rag-9162","posted":"2026-12-25T00:00:00.000Z","source":"LaraJobs","family":"ai","level":"mid","region":"check","regionReason":"location says \u201cKosovo Polje, Pristina District, Kosovo\u201d","score":42,"ageDays":3,"stackFit":"core","stackReason":""},{"source":"Databricks","title":"AI Engineer \u2013 Forward Deployed Engineering (AI FDE), U.S. Public Sector (Federal Focus)","company":"Databricks","location":"Maryland; Virginia; Washington, D.C.","url":"https:\/\/databricks.com\/company\/careers\/open-positions\/job?gh_jid=8931449002","posted":"2026-12-22T19:48:41-05:00","family":"ai","level":"mid","region":"check","regionReason":"location says \u201cMaryland; Virginia; Washington, D.C.\u201d","score":42,"ageDays":5,"stackFit":"core","stackReason":""},{"source":"Cohere","title":"Software Engineer, Product Infrastructure \u2014 Reliability & Observability","company":"Cohere","location":"Toronto","url":"https:\/\/jobs.ashbyhq.com\/cohere\/c0643e5b-41e0-468d-bec9-62f93eae841c","posted":"2026-12-18T02:19:10.407+00:00","family":"backend","level":"mid","region":"check","regionReason":"location says \u201cToronto\u201d","score":38,"ageDays":10,"stackFit":"core","stackReason":""},{"source":"We Work Remotely","title":"Senior Software Engineer","company":"Collaboration.Ai","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/collaboration-ai-senior-software-engineer-1?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-back-end-programming-jobs","posted":"2026-12-16T18:35:56.000Z","family":"backend","level":"senior","region":"worldwide","regionReason":"location says \u201cAnywhere in the World\u201d","score":38,"ageDays":12,"stackFit":"outside","stackReason":"needs Java"},{"source":"WordPress Jobs","title":"Brazilian Portuguese (pt_BR) translator: post-edit a plugin readme on translate.WordPress.org","company":"","location":"","url":"https:\/\/jobs.wordpress.net\/job\/brazilian-portuguese-pt_br-translator-post-edit-a-plugin-readme-on-translate-wordpress-org\/","posted":"2026-12-14T06:30:13.000Z","family":"wordpress","level":"mid","region":"check","regionReason":"no region stated","score":37,"ageDays":14,"stackFit":"core","stackReason":""},{"source":"WordPress Jobs","title":"Gravity form specific and WordPress specific","company":"","location":"","url":"https:\/\/jobs.wordpress.net\/job\/gravity-form-specific-and-word-press-specific\/","posted":"2026-12-12T16:14:36.000Z","family":"wordpress","level":"mid","region":"check","regionReason":"no region stated","score":37,"ageDays":16,"stackFit":"core","stackReason":""},{"source":"WordPress Jobs","title":"WordPress & Elementor Developer for VPS Hosting Website","company":"","location":"remote","url":"https:\/\/jobs.wordpress.net\/job\/wordpress-elementor-developer-for-vps-hosting-website\/","posted":"2026-12-08T20:19:10.000Z","family":"wordpress","level":"mid","region":"check","regionReason":"location says \u201cremote\u201d","score":37,"ageDays":20,"stackFit":"core","stackReason":""},{"source":"WordPress Jobs","title":"German (de_DE) translator: post-edit a plugin readme on translate.WordPress.org (110 strings)","company":"","location":"","url":"https:\/\/jobs.wordpress.net\/job\/german-de_de-translator-post-edit-a-plugin-readme-on-translate-wordpress-org-110-strings\/","posted":"2026-12-08T19:59:44.000Z","family":"wordpress","level":"mid","region":"check","regionReason":"no region stated","score":37,"ageDays":20,"stackFit":"core","stackReason":""}];
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const FAMILY = { ai: 'AI / ML', fullstack: 'Full-stack', frontend: 'Frontend', backend: 'Backend', wordpress: 'WordPress' };
@@ -740,7 +742,7 @@
             <td><span class="chip chip-${fam}">${esc(FAMILY[fam])}</span></td>
             <td>
               <a class="role" href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>${isNew ? ' <span class="chip chip-new">New</span>' : ''}
-              <div class="role-sub">${esc(j.company)}${j.location ? ' · ' + esc(j.location) : ''}</div>
+              <div class="role-sub">${esc(j.company)}${j.location ? ' · ' + esc(j.location) : ''}${j.stackFit === 'outside' ? ' · <span class="chip chip-outside" title="' + esc(j.stackReason || '') + '">Other stack</span>' : ''}</div>
             </td>
             <td><span class="chip chip-${reg}" title="${esc(j.regionReason || '')}">${esc(REGION[reg])}</span></td>
             <td class="col-level">${esc(j.level || '—')}</td>
@@ -843,11 +845,9 @@
       }
       if (meta) {
         setText('metric-region-locked', meta.regionLocked);
-        setText('metric-skill-locked', meta.skillLocked);
         setText('lede-region-locked', meta.regionLocked);
-        setText('lede-skill-locked', meta.skillLocked);
         setText('foot-region-locked', meta.regionLocked);
-        setText('foot-skill-locked', meta.skillLocked);
+        setText('foot-outside-stack', meta.outsideStack);
         setText('proof-scanned', meta.fetched);
         if (meta.generatedAt) {
           localizeGeneratedAt(new Date(meta.generatedAt).getTime());
@@ -867,14 +867,14 @@
       region.value = currentRegion;
 
       if (level) {
-        const levelLabels = { intern: 'Intern', junior: 'Junior', mid: 'Mid' };
+        const levelLabels = { intern: 'Intern', junior: 'Junior', mid: 'Mid', senior: 'Senior' };
         const levelCounts = {};
         fresh.forEach((j) => {
           if (j.level) levelCounts[j.level] = (levelCounts[j.level] || 0) + 1;
         });
         const currentLevel = level.value;
         level.innerHTML = '<option value="">All levels (' + fresh.length + ')</option>' +
-          ['intern', 'junior', 'mid']
+          ['intern', 'junior', 'mid', 'senior']
             .filter((l) => levelCounts[l] > 0)
             .map((l) => '<option value="' + l + '">' + levelLabels[l] + ' (' + levelCounts[l] + ')</option>')
             .join('');

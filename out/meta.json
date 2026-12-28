@@ -1,27 +1,30 @@
 {
-    "generatedAt": "2026-12-28T08:52:22+00:00",
-    "fetched": 3667,
-    "kept": 17,
-    "regionLocked": 173,
+    "generatedAt": "2026-12-28T09:42:02+00:00",
+    "fetched": 4544,
+    "kept": 27,
+    "regionLocked": 405,
     "regionLockedReasons": {
-        "on-site or hybrid role": 20,
-        "requires work authorization in the United States": 14,
-        "US state in the location": 6,
-        "headquarters line says “United States”": 5,
-        "location says “Bangkok, Bangkok, Thailand”": 5,
-        "location says “Gurugram, Haryana, India”": 4,
-        "location says “United States”": 3,
-        "location says “USA Only”": 3
+        "requires work authorization in the United States": 77,
+        "on-site or hybrid role": 21,
+        "headquarters line says “United States”": 15,
+        "location says “USA Only”": 15,
+        "US state in the location": 12,
+        "headquarters line says “San Francisco, CA, New York, NY, Port…”": 10,
+        "location says “US Only”": 8,
+        "location says “Amsterdam, Netherlands”": 8
     },
-    "skillLocked": 9,
-    "skillLockedReasons": {
-        "needs Python": 3,
-        "specialism outside the stack (ml)": 2,
-        "stack list needs Java": 1,
-        "title asks for Python": 1,
-        "compiler or runtime work": 1,
-        "stack list needs Python": 1
+    "outsideStack": 66,
+    "outsideStackReasons": {
+        "asks for 5+ years": 8,
+        "asks for 8+ years": 8,
+        "asks for 10+ years": 8,
+        "needs Python": 7,
+        "title asks for Python": 3,
+        "compiler or runtime work": 3,
+        "specialism outside the stack (ml)": 3,
+        "asks for 15+ years": 3
     },
-    "atsChecked": 21,
-    "atsLocationRead": 4
+    "seniorListed": 7,
+    "atsChecked": 40,
+    "atsLocationRead": 0
 }
