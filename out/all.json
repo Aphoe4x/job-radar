@@ -14,7 +14,9 @@
         "region": "africa",
         "regionReason": "open to Africa / Nigeria",
         "score": 92,
-        "ageDays": 4
+        "ageDays": 4,
+        "stackFit": "core",
+        "stackReason": ""
     },
     {
         "source": "Canonical",
@@ -32,7 +34,9 @@
         "region": "worldwide",
         "regionReason": "location says “Home based - Worldwide”",
         "score": 78,
-        "ageDays": 10
+        "ageDays": 10,
+        "stackFit": "core",
+        "stackReason": ""
     },
     {
         "source": "Jobicy",
@@ -49,7 +53,9 @@
         "region": "worldwide",
         "regionReason": "location says “Anywhere”",
         "score": 75,
-        "ageDays": 2
+        "ageDays": 2,
+        "stackFit": "core",
+        "stackReason": ""
     },
     {
         "source": "Canonical",
@@ -67,7 +73,9 @@
         "region": "africa",
         "regionReason": "open to Africa / Nigeria",
         "score": 74,
-        "ageDays": 19
+        "ageDays": 19,
+        "stackFit": "core",
+        "stackReason": ""
     },
     {
         "source": "HN Who is hiring",
@@ -84,7 +92,9 @@
         "region": "africa",
         "regionReason": "open to Africa / Nigeria",
         "score": 74,
-        "ageDays": 27
+        "ageDays": 27,
+        "stackFit": "core",
+        "stackReason": ""
     },
     {
         "source": "Canonical",
@@ -102,7 +112,9 @@
         "region": "worldwide",
         "regionReason": "location says “Home based - Worldwide”",
         "score": 73,
-        "ageDays": 13
+        "ageDays": 13,
+        "stackFit": "core",
+        "stackReason": ""
     },
     {
         "source": "We Work Remotely",
@@ -120,7 +132,9 @@
         "region": "worldwide",
         "regionReason": "location says “Anywhere in the World”",
         "score": 64,
-        "ageDays": 26
+        "ageDays": 26,
+        "stackFit": "core",
+        "stackReason": ""
     },
     {
         "source": "Supabase",
@@ -139,7 +153,9 @@
         "region": "worldwide",
         "regionReason": "location says “Remote, Global”",
         "score": 64,
-        "ageDays": 26
+        "ageDays": 26,
+        "stackFit": "core",
+        "stackReason": ""
     },
     {
         "source": "Remotive",
@@ -156,7 +172,47 @@
         "region": "worldwide",
         "regionReason": "location says “Worldwide”",
         "score": 64,
-        "ageDays": 29
+        "ageDays": 29,
+        "stackFit": "core",
+        "stackReason": ""
+    },
+    {
+        "source": "Jobicy",
+        "title": "Distributed Systems Testing Software Engineer, Python / Go",
+        "company": "Canonical",
+        "location": "Anywhere",
+        "url": "https://jobicy.com/jobs/151013-distributed-systems-testing-software-engineer-python-go",
+        "posted": "2026-12-22T02:36:07.000Z",
+        "tags": "QA & Testing Any",
+        "text": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation, and IoT. Our customers include the world's leading public cloud and silicon providers, and industry leaders in many sectors. The company is a pioneer of global distributed collaboration, with 1200+ colleagues in 75+ countries and very few office-based roles. Teams meet two to four times yearly in person, in interesting locations around the world, to align on strategy and execution. The company is founder-led, profitable, and growing. We are hiring a Software Engineer for Distributed Systems Testing with a passion for building and validating resilient distributed systems. You drive the success of those leveraging Canonical’s Ubuntu and Juju to build multi-cloud deployable applications. We see quality engineering as a first class engineering practice and are looking for people who can bring deep engineering insights and a data driven approach to testing, test automation, reporting and data analytics. The Distributed Systems testing team at Canonical is responsible for the high quality of Canonical’s Cloud solutions based on for example Juju, Terraform, OpenStack, or Kubernetes. Systems are tested and deployed under highly diverse conditions, from bare metal in customer data centers to public clouds such as AWS, GCE, Azure. As a software engineer you will have the opportunity to develop CI pipelines which power Canonical’s cloud integration testing and reporting. You will help test our products on new clouds and advance our AI/ML pipelines for automatic analysis of test results. A successful candidate is interested in tackling these problems, as well as imagining and leading new initiatives within the team and across Canonical. The role entails Creating automated testing approaches and infrastructure for validating reliability, performance, and resilience of cloud orchestration tools and applications Enabling engineering teams across Canonical to develop software with confidence by making distributed system testing tooling available across the company Enhancing continuous integration pipelines for deploying and testing Canonical’s cloud native products such as Kubeflow Deploying, managing, and debugging highly distributed systems on clouds and bare metal Monitoring and reporting on automated testing efforts Collaborating daily with a globally distributed team What we are looking for in you Solid background in modern test processes and strategies Experience with Python or Go development Strong object oriented development skills Working knowledge of continuous integration tools such as Jenkins, CircleCI, GitHub Actions Knowledge of networking technologies and fundamentals Solid understanding of the Linux system architecture Complex abstract thinking 2-4 weeks of international travel travel per year Nice-to-have skills Ability to develop and ship modern production grade web applications Ability to operate data platforms: key-value stores, relational or document databases, event buses Data collection and analytics skills for large multidimensional datasets Experience with AI/ML pipelines Experience with cloud technologies such as OpenStack, Kubernetes, Terraform and AWS What we offer colleagues We consider geographical location, experience, and performance in shaping compensation worldwide. We revisit compensation annually (and more often for graduates and associates) to ensure we recognize outstanding performance. In addition to base pay, we offer a performance-driven annual bonus or commission. We provide all team members with additional benefits which reflect our values and ideals. We balance our programs to meet local needs and ensure fairness globally. Distributed work environment with twice-yearly team sprints in person Personal learning and development budget of USD 2,000 per year Annual compensation review Recognition rewards Annual holiday leave Maternity and paternity leave Team Member Assistance Program & Wellness Platform Opportunity to travel to new locations to meet colleagues Priority Pass and travel upgrades for long-haul company events About Canonical Canonical is a pioneering tech firm at the forefront of the global move to open source. As the company that publishes Ubuntu, one of the most important open-source projects and the platform for AI, IoT, and the cloud, we are changing the world of software. We recruit on a global basis and set a very high standard for people joining the company. We expect excellence; in order to succeed, we need to be the best at what we do. Most colleagues at Canonical have worked from home since our inception in 2004.​ Working here is a step into the future and will challenge you to think differently, work smarter, learn new skills, and raise your game. Canonical is an equal opportunity employer We are proud to foster a workplace free from discrimination. Diversity of experience, perspectives, and background create a better work environment and better products. Whatever your identity, we will give your application fair consideration.",
+        "salary": "",
+        "family": "backend",
+        "level": "mid",
+        "region": "worldwide",
+        "regionReason": "location says “Anywhere”",
+        "score": 57,
+        "ageDays": 6,
+        "stackFit": "outside",
+        "stackReason": "title asks for Python"
+    },
+    {
+        "source": "HN Who is hiring",
+        "title": "Backend Software Engineer",
+        "company": "Enveritas (YC S18, non-profit)",
+        "location": "Remote (Global) ",
+        "url": "https://news.ycombinator.com/item?id=50759755",
+        "posted": "2026-12-04T12:14:57.000Z",
+        "tags": "",
+        "text": "Enveritas (YC S18, non-profit) | Backend Software Engineer | Remote (Global) | https://enveritas.org/jobs/ Enveritas is a 501(c)(3) nonprofit working on sustainability issues facing smallholder coffee farmers. We collect field data in 30+ countries and build systems for analyzing risks in coffee, cocoa, and tea supply chains (including EUDR-related deforestation checks). * Backend Software Engineer (Python, PostgreSQL/PostGIS, Docker, AWS, Terraform) - $135-$155k - https://enveritas.org/jobs/backend-software-eng/#10d7adef8us (worldwide remote)",
+        "salary": "",
+        "family": "backend",
+        "level": "mid",
+        "region": "worldwide",
+        "regionReason": "location says “Remote (Global)”",
+        "score": 49,
+        "ageDays": 24,
+        "stackFit": "outside",
+        "stackReason": "stack list needs Python"
     },
     {
         "source": "Databricks",
@@ -174,7 +230,9 @@
         "region": "check",
         "regionReason": "location says “New York City, New York; San Francisc…”",
         "score": 47,
-        "ageDays": 5
+        "ageDays": 5,
+        "stackFit": "core",
+        "stackReason": ""
     },
     {
         "source": "WordPress Jobs",
@@ -191,7 +249,9 @@
         "region": "check",
         "regionReason": "location says “remote”",
         "score": 43,
-        "ageDays": 10
+        "ageDays": 10,
+        "stackFit": "core",
+        "stackReason": ""
     },
     {
         "title": "AI Engineer, Retrieval (RAG)",
@@ -208,7 +268,9 @@
         "region": "check",
         "regionReason": "location says “Kosovo Polje, Pristina District, Kosovo”",
         "score": 42,
-        "ageDays": 3
+        "ageDays": 3,
+        "stackFit": "core",
+        "stackReason": ""
     },
     {
         "source": "Databricks",
@@ -226,7 +288,9 @@
         "region": "check",
         "regionReason": "location says “Maryland; Virginia; Washington, D.C.”",
         "score": 42,
-        "ageDays": 5
+        "ageDays": 5,
+        "stackFit": "core",
+        "stackReason": ""
     },
     {
         "source": "WordPress Jobs",
@@ -243,7 +307,9 @@
         "region": "check",
         "regionReason": "no region stated",
         "score": 37,
-        "ageDays": 14
+        "ageDays": 14,
+        "stackFit": "core",
+        "stackReason": ""
     },
     {
         "source": "WordPress Jobs",
@@ -260,7 +326,9 @@
         "region": "check",
         "regionReason": "no region stated",
         "score": 37,
-        "ageDays": 16
+        "ageDays": 16,
+        "stackFit": "core",
+        "stackReason": ""
     },
     {
         "source": "WordPress Jobs",
@@ -277,7 +345,9 @@
         "region": "check",
         "regionReason": "location says “remote”",
         "score": 37,
-        "ageDays": 20
+        "ageDays": 20,
+        "stackFit": "core",
+        "stackReason": ""
     },
     {
         "source": "WordPress Jobs",
@@ -294,6 +364,8 @@
         "region": "check",
         "regionReason": "no region stated",
         "score": 37,
-        "ageDays": 20
+        "ageDays": 20,
+        "stackFit": "core",
+        "stackReason": ""
     }
 ]
