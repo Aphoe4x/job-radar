@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Support\AtsLocation;
+use App\Support\Boards;
 use App\Support\LaraJobsFeed;
 use App\Support\RegionClassifier;
 use App\Support\RoleFit;
@@ -92,6 +93,7 @@ class RadarCommand extends Command
             ['HN Who is hiring', fn () => $this->hackerNewsHiring()],
             ['WordPress Jobs', fn () => $this->wordpressJobs()],
             ['LaraJobs', fn () => $this->laraJobs()],
+            ['Greenhouse boards', fn () => $this->greenhouseBoards()],
         ];
 
         $all = [];
@@ -310,6 +312,22 @@ class RadarCommand extends Command
         unset($job);
 
         return $jobs;
+    }
+
+    /** Company career boards hosted on Greenhouse (public board API, no key). */
+    private function greenhouseBoards(): array
+    {
+        $out = [];
+        foreach (Boards::GREENHOUSE as $token => $company) {
+            try {
+                $payload = $this->getJson("https://boards-api.greenhouse.io/v1/boards/{$token}/jobs?content=true");
+                $out = array_merge($out, Boards::greenhouse($payload, $company));
+            } catch (\Throwable $err) {
+                $this->warn("  ! Greenhouse {$token}: " . $err->getMessage());
+            }
+        }
+
+        return $out;
     }
 
     /** RSS item field extractor (shared by WordPress Jobs and We Work Remotely). */
