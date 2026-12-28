@@ -572,7 +572,7 @@ $sources = [
       It pulls from public job APIs, reads each posting, and drops the ones a Nigeria-based applicant
       can't take: roles that need US, Canadian or EU work authorization, and roles that need a stack
       outside PHP, Laravel, Node.js and TypeScript.
-      <b>{{ count($jobs) }} roles left</b>, last refreshed {{ date('j M Y', $updatedAt) }}.
+      <b>{{ count($jobs) }} roles left</b>, last refreshed <span id="updated-at">{{ date('j M Y', $updatedAt) }}</span>.
       <b>{{ $regionLocked }} region-locked</b> and <b>{{ $skillLocked }} stack-mismatch</b> roles were removed.
     </p>
     <div class="hero-actions">
@@ -589,22 +589,22 @@ $sources = [
     </div>
     <div class="metric">
       <div class="k">Open to Nigeria</div>
-      <div class="v">{{ $openCount }}</div>
+      <div class="v" id="metric-open">{{ $openCount }}</div>
       <div class="s">worldwide or Africa-eligible</div>
     </div>
     <div class="metric">
       <div class="k">Verify first</div>
-      <div class="v">{{ $verifyCount }}</div>
+      <div class="v" id="metric-verify">{{ $verifyCount }}</div>
       <div class="s">region unclear — read before applying</div>
     </div>
     <div class="metric" title="{{ $regionWhy }}">
       <div class="k">Region-locked</div>
-      <div class="v">{{ $regionLocked }}</div>
+      <div class="v" id="metric-region-locked">{{ $regionLocked }}</div>
       <div class="s">needed work authorization elsewhere</div>
     </div>
     <div class="metric" title="{{ $skillWhy }}">
       <div class="k">Stack mismatch</div>
-      <div class="v">{{ $skillLocked }}</div>
+      <div class="v" id="metric-skill-locked">{{ $skillLocked }}</div>
       <div class="s">needed Rust, Go, Java, C++…</div>
     </div>
   </div>
@@ -634,6 +634,7 @@ $sources = [
           @endforeach
         </select>
         <button class="btn small" id="reset" type="button">Reset</button>
+        <button class="btn small" id="refresh" type="button">Refresh</button>
       </div>
 
       <div class="chip-row" id="family-chips">
@@ -662,6 +663,8 @@ $sources = [
 
       <div class="panel-foot">
         Showing <b id="shown">{{ count($jobs) }}</b> of <b>{{ count($jobs) }}</b> roles
+        <span class="sep">·</span>
+        <span id="refresh-status">data as loaded</span>
         <span class="sep">·</span>
         click a column to sort
         <span class="sep">·</span>
@@ -700,7 +703,7 @@ $sources = [
 (function () {
   'use strict';
 
-  const jobs = {!! json_encode($page, JSON_HEX_TAG) !!};
+  let jobs = {!! json_encode($page, JSON_HEX_TAG) !!};
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const FAMILY = { ai: 'AI / ML', fullstack: 'Full-stack', frontend: 'Frontend', backend: 'Backend', wordpress: 'WordPress' };
@@ -836,6 +839,82 @@ $sources = [
   search.addEventListener('input', render);
   region.addEventListener('change', render);
   document.getElementById('reset').addEventListener('click', resetFilters);
+
+  const refreshBtn = document.getElementById('refresh');
+  const refreshStatus = document.getElementById('refresh-status');
+  const isPages = location.hostname.endsWith('github.io');
+  const DATA_BASE = isPages ? 'out/' : 'https://raw.githubusercontent.com/Aphoe4x/job-radar/main/out/';
+
+  const refreshData = async () => {
+    if (!refreshBtn) return;
+    const oldLabel = refreshBtn.textContent;
+    refreshBtn.disabled = true;
+    refreshBtn.textContent = 'Refreshing…';
+    try {
+      const ts = Date.now();
+      const [jobsRes, metaRes] = await Promise.all([
+        fetch(DATA_BASE + 'all.json?' + ts, { cache: 'no-store' }),
+        fetch(DATA_BASE + 'meta.json?' + ts, { cache: 'no-store' }).catch(() => null),
+      ]);
+      if (!jobsRes.ok) throw new Error('HTTP ' + jobsRes.status);
+      const fresh = await jobsRes.json();
+      if (!Array.isArray(fresh)) throw new Error('Unexpected data shape');
+      jobs = fresh;
+
+      const setText = (id, v) => {
+        const el = document.getElementById(id);
+        if (el && v !== undefined && v !== null && v !== '') el.textContent = v;
+      };
+      const open = fresh.filter((j) => j.region === 'africa' || j.region === 'worldwide').length;
+      const verify = fresh.filter((j) => j.region === 'check').length;
+      setText('total', fresh.length);
+      setText('metric-open', open);
+      setText('metric-verify', verify);
+
+      let meta = null;
+      if (metaRes && metaRes.ok) {
+        try { meta = await metaRes.json(); } catch (e) { meta = null; }
+      }
+      if (meta) {
+        setText('metric-region-locked', meta.regionLocked);
+        setText('metric-skill-locked', meta.skillLocked);
+        if (meta.generatedAt) {
+          const d = new Date(meta.generatedAt);
+          if (!Number.isNaN(d.getTime())) {
+            setText('updated-at', d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }));
+          }
+        }
+      }
+
+      const counts = {};
+      fresh.forEach((j) => { counts[j.region] = (counts[j.region] || 0) + 1; });
+      const regionLabels = { worldwide: 'Worldwide', africa: 'Africa / Nigeria eligible', check: 'Verify region', no: 'Region locked' };
+      const currentRegion = region.value;
+      region.innerHTML = '<option value="">All regions (' + fresh.length + ')</option>' +
+        ['worldwide', 'africa', 'check', 'no']
+          .filter((r) => counts[r] > 0)
+          .map((r) => '<option value="' + r + '">' + regionLabels[r] + ' (' + counts[r] + ')</option>')
+          .join('');
+      region.value = currentRegion;
+
+      document.querySelectorAll('#family-chips .filter-chip').forEach((b) => {
+        const span = b.querySelector('span');
+        if (!span) return;
+        const f = b.dataset.family;
+        span.textContent = f ? fresh.filter((j) => j.family === f).length : fresh.length;
+      });
+
+      render();
+      if (refreshStatus) refreshStatus.textContent = 'refreshed ' + new Date().toLocaleTimeString();
+    } catch (e) {
+      if (refreshStatus) refreshStatus.textContent = 'refresh failed, showing loaded data';
+    } finally {
+      refreshBtn.disabled = false;
+      refreshBtn.textContent = oldLabel;
+    }
+  };
+
+  if (refreshBtn) refreshBtn.addEventListener('click', refreshData);
 
   const scoreTh = document.querySelector('th[data-col="score"]');
   if (scoreTh) {
