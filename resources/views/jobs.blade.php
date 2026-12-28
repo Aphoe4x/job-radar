@@ -34,18 +34,6 @@ $levelLabel = fn ($l) => match ($l) {
     'senior' => 'Senior',
     default => $l,
 };
-$stackCount = ['core' => 0, 'outside' => 0];
-$postedCounts = [1 => 0, 3 => 0, 7 => 0, 30 => 0];
-foreach ($jobs as $j) {
-    $fit = $j['stackFit'] ?? 'core';
-    $stackCount[$fit === 'outside' ? 'outside' : 'core']++;
-    $age = $j['ageDays'] ?? null;
-    if ($age !== null && $age !== '') {
-        foreach ([1, 3, 7, 30] as $d) {
-            if ((int)$age <= $d) $postedCounts[$d]++;
-        }
-    }
-}
 $famOrder = ['ai', 'fullstack', 'frontend', 'backend', 'wordpress'];
 $regLabel = fn ($r) => match ($r) {
     'africa' => 'Africa / Nigeria eligible',
@@ -100,7 +88,7 @@ $sources = [
   <meta property="og:type" content="website">
   <style>
     :root {
-      color-scheme: light dark;
+      color-scheme: light;
       --bg: #f5f5f5;
       --surface: #ffffff;
       --ink: #161616;
@@ -198,21 +186,7 @@ $sources = [
 
     /* ---------- hero ---------- */
 
-    .hero {
-      text-align: left;
-      background: var(--ink);
-      color: #fff;
-      border-radius: 16px;
-      padding: 30px 30px 26px;
-      margin-top: 26px;
-    }
-    .hero .eyebrow { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.18); color: #cbd5e1; }
-    .hero h1 { color: #fff; }
-    .hero .lede { color: #cbd5e1; margin-left: 0; }
-    .hero .lede b { color: #fff; }
-    .hero .btn.primary { background: #fff; border-color: #fff; color: var(--ink); }
-    .hero .btn.primary:hover { background: #e2e8f0; }
-    .hero .hero-proof { color: #94a3b8; }
+    .hero { text-align: center; padding: 64px 0 34px; }
     .eyebrow {
       display: inline-block;
       font-size: 0.68rem;
@@ -331,20 +305,16 @@ $sources = [
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      overflow: visible;
+      overflow: hidden;
       box-shadow: 0 1px 2px rgba(21, 18, 31, 0.04), 0 12px 40px rgba(21, 18, 31, 0.05);
     }
     .panel-head {
-      position: sticky;
-      top: 60px;
-      z-index: 40;
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
       padding: 12px 14px;
       border-bottom: 1px solid var(--divider);
-      border-radius: 14px 14px 0 0;
       background: #fcfcfc;
     }
     .search { position: relative; flex: 1 1 260px; }
@@ -391,20 +361,6 @@ $sources = [
     .sources-line { color: var(--muted); font-size: 0.9rem; line-height: 1.7; max-width: 860px; margin: 0; }
     .chip-new { background: var(--tint); color: var(--accent-2); border-color: #b3dcfc; }
     .chip-outside { background: var(--chip); color: var(--ink-2); border-color: var(--border); }
-    .active-row { display: flex; flex-wrap: wrap; gap: 7px; padding: 0 14px 11px; background: #fcfcfc; }
-    .active-row[hidden] { display: none; }
-    .active-pill { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 0.79rem; font-weight: 600; color: var(--accent-2); background: var(--tint); border: 1px solid #b3dcfc; border-radius: 999px; padding: 5px 11px; cursor: pointer; }
-    .active-pill:hover { background: #dceeff; }
-    .score-pill { display: inline-block; min-width: 36px; text-align: center; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; border: 1px solid; font-variant-numeric: tabular-nums; }
-    .score-hi { color: #187a42; background: #edf8f1; border-color: #cfe9d9; }
-    .score-mid { color: #086ccc; background: #eef8ff; border-color: #cfe6fa; }
-    .score-lo { color: #7a5a00; background: #fff8db; border-color: #f1dc8c; }
-    .role-wrap { display: flex; gap: 10px; align-items: flex-start; }
-    .co-tile { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; color: #fff; background: hsl(var(--h, 210) 45% 52%); margin-top: 1px; }
-    .star-btn { font: inherit; font-size: 0.95rem; line-height: 1; color: var(--muted); background: none; border: 0; padding: 2px 4px; cursor: pointer; vertical-align: middle; }
-    .star-btn:hover { color: #d97706; }
-    .star-btn.on { color: #d97706; }
-    .star-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
     .metric-time { font-size: 0.72rem; color: var(--muted); font-weight: 500; margin-left: 6px; white-space: nowrap; }
 
     .search input:focus,
@@ -533,7 +489,6 @@ $sources = [
       flex-wrap: wrap;
       padding: 11px 14px;
       border-top: 1px solid var(--divider);
-      border-radius: 0 0 14px 14px;
       color: var(--muted);
       font-size: 0.78rem;
       background: #fcfcfc;
@@ -595,41 +550,6 @@ $sources = [
       font-size: 0.82rem;
     }
 
-    /* ---------- dark mode (follows system) ---------- */
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0e1116;
-        --surface: #161b23;
-        --ink: #e8eef7;
-        --ink-2: #c3cedd;
-        --muted: #8b98ab;
-        --border: #26303f;
-        --divider: #1e2632;
-        --chip: #1b222e;
-        --accent: #5ea2e6;
-        --accent-2: #8fc0f5;
-        --tint: #12283f;
-        --ok: #4cc483;
-        --ok-bg: #0f2b1b;
-        --warn: #e3b341;
-        --warn-bg: #2b2110;
-        --warn-bd: #57431c;
-        --bad: #ff8a75;
-        --bad-bg: #33150f;
-      }
-      .panel-head, .panel-foot, .chip-row, .active-row { background: #12161e; }
-      th { background: #12161e; }
-      tbody tr:hover td { background: #131922; }
-      .hero { background: #0b1220; border: 1px solid var(--border); }
-      .hero .btn.primary { background: #e8eef7; border-color: #e8eef7; color: #0b1220; }
-      .hero .btn.primary:hover { background: #cbd5e1; }
-      .active-pill:hover { background: #1c3a5c; }
-      .score-hi { color: #4cc483; background: #0f2b1b; border-color: #1d4a32; }
-      .score-mid { color: #8fc0f5; background: #12283f; border-color: #1d4568; }
-      .score-lo { color: #e3b341; background: #2b2110; border-color: #57431c; }
-    }
-
     /* ---------- responsive ---------- */
 
     @media (max-width: 980px) {
@@ -639,7 +559,7 @@ $sources = [
     }
     @media (max-width: 760px) {
       .col-level, .col-posted, .col-source { display: none; }
-      .hero { padding: 22px 18px 20px; }
+      .hero { padding-top: 44px; }
       .hero h1 { font-size: clamp(1.9rem, 8vw, 2.4rem); }
       .lede { font-size: 0.98rem; }
       .panel-head { align-items: stretch; }
@@ -659,15 +579,6 @@ $sources = [
     @media (max-width: 420px) {
       .metrics, .source-grid { grid-template-columns: 1fr; }
     }
-    @media (max-width: 640px) {
-      table, tbody, tr, td { display: block; width: 100%; }
-      thead { display: none; }
-      tbody tr { padding: 10px 14px; border-bottom: 1px solid var(--divider); }
-      tbody tr:last-child { border-bottom: 0; }
-      tbody td { padding: 3px 0; border-bottom: 0; }
-      .num { text-align: left; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     }
@@ -690,11 +601,11 @@ $sources = [
 <main class="wrap">
   <section class="hero">
     <span class="eyebrow">PHP / Laravel · free · no keys</span>
-    <h1>PHP &amp; Laravel remote jobs,<br>filtered for Nigeria.</h1>
+    <h1>Remote jobs,<br>filtered for Nigeria.</h1>
     <p class="lede">
-      PHP and Laravel roles rank first, then Node.js and TypeScript. It pulls from public job APIs,
-      reads each posting, and drops only the ones a Nigeria-based applicant cannot take: roles needing
-      US, Canadian or EU work authorization. Outside-stack roles are listed below, badged "Other stack".
+      It pulls from public job APIs, reads each posting, and drops the ones a Nigeria-based applicant
+      can't take: roles that need US, Canadian or EU work authorization, and roles that need a stack
+      outside PHP, Laravel, Node.js and TypeScript.
       <b>{{ count($jobs) }} roles left</b>, last refreshed <span id="updated-at" data-ts="{{ $updatedAt }}">{{ gmdate('j M Y, H:i', $updatedAt) }} UTC</span>.
       <b><span id="lede-region-locked">{{ $regionLocked }}</span> region-locked roles were removed.</b>
     </p>
@@ -736,7 +647,7 @@ $sources = [
             <circle cx="11" cy="11" r="7"></circle>
             <path d="m20 20-3.5-3.5"></path>
           </svg>
-          <input id="search" type="search" placeholder="Search roles, companies, locations…  ( / )" aria-label="Search jobs">
+          <input id="search" type="search" placeholder="Search roles, companies, locations…" aria-label="Search jobs">
         </div>
         <select id="region" aria-label="Filter by region">
           <option value="">All regions ({{ count($jobs) }})</option>
@@ -754,22 +665,8 @@ $sources = [
             @endif
           @endforeach
         </select>
-        <select id="stack" aria-label="Filter by stack fit">
-          <option value="">All stacks ({{ count($jobs) }})</option>
-          @if (($stackCount['core'] ?? 0) > 0)
-            <option value="core">Core stack ({{ $stackCount['core'] }})</option>
-          @endif
-          @if (($stackCount['outside'] ?? 0) > 0)
-            <option value="outside">Other stack ({{ $stackCount['outside'] }})</option>
-          @endif
-        </select>
-        <select id="posted" aria-label="Filter by posted date">
-          <option value="">Any time ({{ count($jobs) }})</option>
-          @foreach ([1, 3, 7, 30] as $d)
-            <option value="{{ $d }}">{{ $d === 1 ? 'Today' : 'Last ' . $d . ' days' }} ({{ $postedCounts[$d] }})</option>
-          @endforeach
-        </select>
         <button class="btn small" id="reset" type="button">Reset</button>
+        <button class="btn small primary" id="refresh" type="button">Refresh</button>
       </div>
 
       <div class="chip-row" id="family-chips">
@@ -777,10 +674,7 @@ $sources = [
         @foreach ($famOrder as $f)
           <button class="filter-chip" type="button" data-family="{{ $f }}">{{ $famLabel($f) }} <span>{{ $famCount[$f] ?? 0 }}</span></button>
         @endforeach
-        <button class="filter-chip" type="button" id="saved-chip">Saved <span id="saved-count">0</span></button>
       </div>
-
-      <div class="active-row" id="active-filters" hidden></div>
 
       <div class="table-wrap">
         <table>
@@ -802,7 +696,7 @@ $sources = [
       <div class="panel-foot">
         Showing <b id="shown">{{ count($jobs) }}</b> of <b>{{ count($jobs) }}</b> roles
         <span class="sep">·</span>
-        <span id="refresh-status">auto-updating…</span>
+        <span id="refresh-status">data as loaded</span>
         <span class="sep">·</span>
         click a column to sort
         <span class="sep">·</span>
@@ -841,21 +735,10 @@ $sources = [
   const search = document.getElementById('search');
   const region = document.getElementById('region');
   const level = document.getElementById('level');
-  const stack = document.getElementById('stack');
-  const posted = document.getElementById('posted');
   const tbody = document.getElementById('jobs-tbody');
   const shown = document.getElementById('shown');
 
   let familyFilter = '';
-  let savedOnly = false;
-  let savedSet = new Set();
-  try {
-    const rawSaved = localStorage.getItem('jr-saved');
-    if (rawSaved) savedSet = new Set(JSON.parse(rawSaved));
-  } catch (e) { savedSet = new Set(); }
-  const persistSaved = () => {
-    try { localStorage.setItem('jr-saved', JSON.stringify([...savedSet])); } catch (e) {}
-  };
   let sortCol = 'score';
   let sortAsc = false;
 
@@ -863,20 +746,12 @@ $sources = [
     const q = search.value.trim().toLowerCase();
     const r = region.value;
     const lv = level ? level.value : '';
-    const st = stack ? stack.value : '';
-    const pd = posted ? posted.value : '';
-    return jobs.filter((j) => {
-      const ageOk = !pd || (j.ageDays !== null && j.ageDays !== undefined && j.ageDays !== '' && Number.isFinite(Number(j.ageDays)) && Number(j.ageDays) <= Number(pd));
-      return (
-        (!q || (j.title + ' ' + j.company + ' ' + (j.location || '')).toLowerCase().includes(q)) &&
-        (!familyFilter || j.family === familyFilter) &&
-        (!r || j.region === r) &&
-        (!lv || j.level === lv) &&
-        (!st || (j.stackFit === 'outside' ? 'outside' : 'core') === st) &&
-        (!savedOnly || savedSet.has(safeUrl(j.url))) &&
-        ageOk
-      );
-    });
+    return jobs.filter((j) =>
+      (!q || (j.title + ' ' + j.company + ' ' + (j.location || '')).toLowerCase().includes(q)) &&
+      (!familyFilter || j.family === familyFilter) &&
+      (!r || j.region === r) &&
+      (!lv || j.level === lv)
+    );
   };
 
   const sortValue = (j, col) => {
@@ -903,17 +778,12 @@ $sources = [
     search.value = '';
     region.value = '';
     if (level) level.value = '';
-    if (stack) stack.value = '';
-    if (posted) posted.value = '';
     familyFilter = '';
     sortCol = 'score';
     sortAsc = false;
     document.querySelectorAll('#family-chips .filter-chip').forEach((b) => {
       b.classList.toggle('active', b.dataset.family === '');
     });
-    savedOnly = false;
-    const savedChipEl = document.getElementById('saved-chip');
-    if (savedChipEl) savedChipEl.classList.remove('active');
     document.querySelectorAll('thead th.sortable').forEach((t) => {
       delete t.dataset.dir;
       t.removeAttribute('aria-sort');
@@ -924,31 +794,6 @@ $sources = [
       scoreTh.setAttribute('aria-sort', 'descending');
     }
     render();
-  };
-
-  const renderActivePills = () => {
-    const wrap = document.getElementById('active-filters');
-    if (!wrap) return;
-    wrap.textContent = '';
-    const pills = [];
-    const q = search.value.trim();
-    if (q) pills.push({ label: 'Search: "' + q + '"', clear: () => { search.value = ''; render(); } });
-    if (region.value) pills.push({ label: region.options[region.selectedIndex].textContent.trim(), clear: () => { region.value = ''; render(); } });
-    if (level && level.value) pills.push({ label: level.options[level.selectedIndex].textContent.trim(), clear: () => { level.value = ''; render(); } });
-    if (stack && stack.value) pills.push({ label: stack.options[stack.selectedIndex].textContent.trim(), clear: () => { stack.value = ''; render(); } });
-    if (posted && posted.value) pills.push({ label: posted.options[posted.selectedIndex].textContent.trim().replace(/\s*\(\d+\)$/, ''), clear: () => { posted.value = ''; render(); } });
-    if (familyFilter) pills.push({ label: FAMILY[familyFilter] || familyFilter, clear: () => { familyFilter = ''; document.querySelectorAll('#family-chips .filter-chip').forEach((b) => b.classList.toggle('active', b.dataset.family === '')); render(); } });
-    if (savedOnly) pills.push({ label: 'Saved only', clear: () => { savedOnly = false; const c = document.getElementById('saved-chip'); if (c) c.classList.remove('active'); render(); } });
-    pills.forEach((p) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'active-pill';
-      btn.textContent = p.label + ' ×';
-      btn.title = 'Clear filter';
-      btn.addEventListener('click', p.clear);
-      wrap.appendChild(btn);
-    });
-    wrap.hidden = pills.length === 0;
   };
 
   const render = () => {
@@ -971,63 +816,33 @@ $sources = [
         const posted = j.posted ? String(j.posted).slice(0, 10) : '';
         const ageNum = Number(j.ageDays);
         const isNew = j.ageDays !== null && j.ageDays !== undefined && j.ageDays !== '' && Number.isFinite(ageNum) && ageNum <= 1;
-        const coName = (j.company || j.title || '?').trim();
-        const initial = coName.charAt(0).toUpperCase() || '?';
-        const hue = [...coName].reduce((acc, ch) => acc + ch.charCodeAt(0), 0) % 360;
-        const isSaved = savedSet.has(safeUrl(j.url));
         return `
           <tr class="appearing">
             <td><span class="chip chip-${fam}">${esc(FAMILY[fam])}</span></td>
             <td>
-              <div class="role-wrap">
-                <span class="co-tile" style="--h:${hue}" aria-hidden="true">${esc(initial)}</span>
-                <div>
-                  <a class="role" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener">${esc(j.title)}</a>${isNew ? ' <span class="chip chip-new">New</span>' : ''} <button type="button" class="star-btn${isSaved ? ' on' : ''}" data-save="${esc(safeUrl(j.url))}" aria-label="Save role" title="Save role">${isSaved ? '★' : '☆'}</button>
-                  <div class="role-sub">${esc(j.company)}${j.location ? ' · ' + esc(j.location) : ''}${j.stackFit === 'outside' ? ' · <span class="chip chip-outside" title="' + esc(j.stackReason || '') + '">Other stack</span>' : ''}</div>
-                </div>
-              </div>
+              <a class="role" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener">${esc(j.title)}</a>${isNew ? ' <span class="chip chip-new">New</span>' : ''}
+              <div class="role-sub">${esc(j.company)}${j.location ? ' · ' + esc(j.location) : ''}${j.stackFit === 'outside' ? ' · <span class="chip chip-outside" title="' + esc(j.stackReason || '') + '">Other stack</span>' : ''}</div>
             </td>
             <td><span class="chip chip-${reg}" title="${esc(j.regionReason || '')}">${esc(REGION[reg])}</span></td>
             <td class="col-level">${esc(j.level || '—')}</td>
-            <td class="num"><span class="score-pill ${Number(j.score) >= 75 ? 'score-hi' : Number(j.score) >= 55 ? 'score-mid' : 'score-lo'}">${esc(j.score)}</span></td>
+            <td class="num score">${esc(j.score)}</td>
             <td class="col-posted posted" title="${esc(posted)}">${esc(ageLabel(j))}</td>
             <td class="col-source source">${esc(j.source || '—')}</td>
           </tr>`;
       }).join('');
     }
 
-    renderActivePills();
-    setTextById('saved-count', savedSet.size);
     shown.textContent = list.length;
   };
 
   document.querySelectorAll('#family-chips .filter-chip').forEach((btn) => {
     btn.addEventListener('click', () => {
-      if (btn.id === 'saved-chip') return;
       familyFilter = btn.dataset.family;
       document.querySelectorAll('#family-chips .filter-chip').forEach((b) => {
         b.classList.toggle('active', b === btn);
       });
       render();
     });
-  });
-
-  const savedChip = document.getElementById('saved-chip');
-  if (savedChip) {
-    savedChip.addEventListener('click', () => {
-      savedOnly = !savedOnly;
-      savedChip.classList.toggle('active', savedOnly);
-      render();
-    });
-  }
-
-  tbody.addEventListener('click', (e) => {
-    const btn = e.target.closest ? e.target.closest('[data-save]') : null;
-    if (!btn) return;
-    const url = btn.dataset.save;
-    if (savedSet.has(url)) savedSet.delete(url); else savedSet.add(url);
-    persistSaved();
-    render();
   });
 
   document.querySelectorAll('thead th.sortable').forEach((th) => {
@@ -1051,18 +866,9 @@ $sources = [
   search.addEventListener('input', render);
   region.addEventListener('change', render);
   if (level) level.addEventListener('change', render);
-  if (stack) stack.addEventListener('change', render);
-  if (posted) posted.addEventListener('change', render);
-  document.addEventListener('keydown', (e) => {
-    const el = document.activeElement;
-    const tag = el && el.tagName ? el.tagName : '';
-    const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag) || (el && el.isContentEditable);
-    if (e.key === '/' && !typing) { e.preventDefault(); search.focus(); }
-    if (e.key === 'Escape' && el === search) { search.value = ''; render(); search.blur(); }
-  });
   document.getElementById('reset').addEventListener('click', resetFilters);
 
-  const refreshBtn = null; // No Refresh button: latest data auto-loads on page open.
+  const refreshBtn = document.getElementById('refresh');
   const refreshStatus = document.getElementById('refresh-status');
   const isPages = location.hostname.endsWith('github.io');
   const DATA_BASE = isPages ? 'out/' : 'https://raw.githubusercontent.com/Aphoe4x/job-radar/main/out/';
@@ -1087,7 +893,10 @@ $sources = [
   };
 
   const refreshData = async () => {
-    // Auto-load on page open (no button).
+    if (!refreshBtn) return;
+    const oldLabel = refreshBtn.textContent;
+    refreshBtn.disabled = true;
+    refreshBtn.textContent = 'Refreshing…';
     try {
       const ts = Date.now();
       const [jobsRes, metaRes] = await Promise.all([
@@ -1151,29 +960,6 @@ $sources = [
         level.value = currentLevel;
       }
 
-      if (stack) {
-        const sc = { core: 0, outside: 0 };
-        fresh.forEach((j) => { sc[j.stackFit === 'outside' ? 'outside' : 'core']++; });
-        const curStack = stack.value;
-        stack.innerHTML = '<option value="">All stacks (' + fresh.length + ')</option>' +
-          (sc.core ? '<option value="core">Core stack (' + sc.core + ')</option>' : '') +
-          (sc.outside ? '<option value="outside">Other stack (' + sc.outside + ')</option>' : '');
-        stack.value = curStack;
-      }
-
-      if (posted) {
-        const pc = { 1: 0, 3: 0, 7: 0, 30: 0 };
-        fresh.forEach((j) => {
-          const a = Number(j.ageDays);
-          if (j.ageDays === null || j.ageDays === undefined || j.ageDays === '' || !Number.isFinite(a)) return;
-          [1, 3, 7, 30].forEach((d) => { if (a <= d) pc[d]++; });
-        });
-        const curPosted = posted.value;
-        posted.innerHTML = '<option value="">Any time (' + fresh.length + ')</option>' +
-          [1, 3, 7, 30].map((d) => '<option value="' + d + '">' + (d === 1 ? 'Today' : 'Last ' + d + ' days') + ' (' + pc[d] + ')</option>').join('');
-        posted.value = curPosted;
-      }
-
       document.querySelectorAll('#family-chips .filter-chip').forEach((b) => {
         const span = b.querySelector('span');
         if (!span) return;
@@ -1185,10 +971,13 @@ $sources = [
       if (refreshStatus) refreshStatus.textContent = 'refreshed ' + new Date().toLocaleTimeString();
     } catch (e) {
       if (refreshStatus) refreshStatus.textContent = 'refresh failed, showing loaded data';
+    } finally {
+      refreshBtn.disabled = false;
+      refreshBtn.textContent = oldLabel;
     }
   };
 
-  refreshData();
+  if (refreshBtn) refreshBtn.addEventListener('click', refreshData);
 
   const scoreTh = document.querySelector('th[data-col="score"]');
   if (scoreTh) {
