@@ -51,7 +51,9 @@ $regionWhy = $reasonLine($meta['regionLockedReasons'] ?? []);
 $skillWhy = $reasonLine($meta['skillLockedReasons'] ?? []);
 $openCount = ($regCount['africa'] ?? 0) + ($regCount['worldwide'] ?? 0);
 $verifyCount = $regCount['check'] ?? 0;
-$updatedAt = @filemtime(base_path('out/all.json')) ?: time();
+$updatedAt = !empty($meta['generatedAt'])
+    ? (strtotime((string)$meta['generatedAt']) ?: time())
+    : (@filemtime(base_path('out/all.json')) ?: time());
 $sources = [
     ['Remotive', 'API'],
     ['RemoteOK', 'API'],
