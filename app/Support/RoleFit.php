@@ -3,11 +3,11 @@
 namespace App\Support;
 
 /**
- * Drops postings that need a stack the applicant does not have.
+ * Flags postings that need a stack outside the core one.
  *
- * The shortlist is for one person: PHP/Laravel, Node.js, TypeScript/React,
- * WordPress, MySQL/Postgres. A "Rust engineer" or "Go backend" posting is not
- * a maybe — it is a role that cannot be taken without inventing experience.
+ * The core stack is PHP/Laravel, Node.js, TypeScript/React, WordPress,
+ * MySQL/Postgres. Outside-stack roles are no longer dropped: the caller
+ * keeps them, ranks them below core matches, and badges them in the UI.
  *
  * Only hard requirements count. A language named in the title is decisive; in
  * the body it must be phrased as a requirement ("strong experience with Rust",

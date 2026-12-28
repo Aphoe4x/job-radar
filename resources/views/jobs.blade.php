@@ -1,6 +1,6 @@
 @php
 $jobs = json_decode(file_get_contents(base_path('out/all.json')), true) ?: [];
-$keep = ['family', 'title', 'company', 'location', 'url', 'posted', 'source', 'level', 'region', 'regionReason', 'score', 'ageDays'];
+$keep = ['family', 'title', 'company', 'location', 'url', 'posted', 'source', 'level', 'region', 'regionReason', 'score', 'ageDays', 'stackFit', 'stackReason'];
 $page = array_map(fn ($j) => array_intersect_key($j ?? [], array_flip($keep)), $jobs);
 $famLabel = fn ($f) => match ($f) {
     'ai' => 'AI / ML',
@@ -39,7 +39,7 @@ $regLabel = fn ($r) => match ($r) {
 $meta = json_decode(@file_get_contents(base_path('out/meta.json')) ?: '[]', true) ?: [];
 $fetched = (int)($meta['fetched'] ?? 0);
 $regionLocked = (int)($meta['regionLocked'] ?? 0);
-$skillLocked = (int)($meta['skillLocked'] ?? 0);
+$outsideStack = (int)($meta['outsideStack'] ?? $meta['skillLocked'] ?? 0);
 $reasonLine = function (array $reasons, int $limit = 5): string {
     $bits = [];
     foreach (array_slice($reasons, 0, $limit, true) as $reason => $count) {
@@ -48,7 +48,7 @@ $reasonLine = function (array $reasons, int $limit = 5): string {
     return implode(' · ', $bits);
 };
 $regionWhy = $reasonLine($meta['regionLockedReasons'] ?? []);
-$skillWhy = $reasonLine($meta['skillLockedReasons'] ?? []);
+$skillWhy = $reasonLine($meta['outsideStackReasons'] ?? $meta['skillLockedReasons'] ?? []);
 $openCount = ($regCount['africa'] ?? 0) + ($regCount['worldwide'] ?? 0);
 $verifyCount = $regCount['check'] ?? 0;
 $updatedAt = !empty($meta['generatedAt'])
@@ -354,6 +354,7 @@ $sources = [
     .hero-proof { margin-top: 14px; color: var(--muted); font-size: 0.82rem; }
     .sources-line { color: var(--muted); font-size: 0.9rem; line-height: 1.7; max-width: 860px; margin: 0; }
     .chip-new { background: var(--tint); color: var(--accent-2); border-color: #b3dcfc; }
+    .chip-outside { background: var(--chip); color: var(--ink-2); border-color: var(--border); }
     .metric-time { font-size: 0.72rem; color: var(--muted); font-weight: 500; margin-left: 6px; white-space: nowrap; }
 
     .search input:focus,
@@ -600,7 +601,7 @@ $sources = [
       can't take: roles that need US, Canadian or EU work authorization, and roles that need a stack
       outside PHP, Laravel, Node.js and TypeScript.
       <b>{{ count($jobs) }} roles left</b>, last refreshed <span id="updated-at" data-ts="{{ $updatedAt }}">{{ gmdate('j M Y, H:i', $updatedAt) }} UTC</span>.
-      <b><span id="lede-region-locked">{{ $regionLocked }}</span> region-locked</b> and <b><span id="lede-skill-locked">{{ $skillLocked }}</span> stack-mismatch</b> roles were removed.
+      <b><span id="lede-region-locked">{{ $regionLocked }}</span> region-locked roles were removed.</b>
     </p>
     <div class="hero-actions">
       <a class="btn primary" href="#roles">Browse {{ count($jobs) }} roles</a>
@@ -693,7 +694,7 @@ $sources = [
         <span class="sep">·</span>
         click a column to sort
         <span class="sep">·</span>
-        <span id="foot-region-locked">{{ $regionLocked }}</span> region-locked and <span id="foot-skill-locked">{{ $skillLocked }}</span> stack-mismatch roles were filtered out
+        <span id="foot-region-locked">{{ $regionLocked }}</span> region-locked and <span id="foot-outside-stack">{{ $outsideStack }}</span> outside-core-stack roles are ranked below core matches
       </div>
     </div>
   </section>
@@ -813,7 +814,7 @@ $sources = [
             <td><span class="chip chip-${fam}">${esc(FAMILY[fam])}</span></td>
             <td>
               <a class="role" href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>${isNew ? ' <span class="chip chip-new">New</span>' : ''}
-              <div class="role-sub">${esc(j.company)}${j.location ? ' · ' + esc(j.location) : ''}</div>
+              <div class="role-sub">${esc(j.company)}${j.location ? ' · ' + esc(j.location) : ''}${j.stackFit === 'outside' ? ' · <span class="chip chip-outside" title="' + esc(j.stackReason || '') + '">Other stack</span>' : ''}</div>
             </td>
             <td><span class="chip chip-${reg}" title="${esc(j.regionReason || '')}">${esc(REGION[reg])}</span></td>
             <td class="col-level">${esc(j.level || '—')}</td>
@@ -916,11 +917,9 @@ $sources = [
       }
       if (meta) {
         setText('metric-region-locked', meta.regionLocked);
-        setText('metric-skill-locked', meta.skillLocked);
         setText('lede-region-locked', meta.regionLocked);
-        setText('lede-skill-locked', meta.skillLocked);
         setText('foot-region-locked', meta.regionLocked);
-        setText('foot-skill-locked', meta.skillLocked);
+        setText('foot-outside-stack', meta.outsideStack);
         setText('proof-scanned', meta.fetched);
         if (meta.generatedAt) {
           localizeGeneratedAt(new Date(meta.generatedAt).getTime());

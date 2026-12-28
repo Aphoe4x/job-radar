@@ -91,19 +91,20 @@ has unit tests in `tests/Unit/RegionClassifierTest.php`.
 
 ## Stack fit
 
-This shortlist is for one stack: PHP/Laravel, Node.js, TypeScript/React,
-WordPress, MySQL/Postgres. `App\Support\RoleFit` drops postings that ask for a
-language outside it — Rust, Go, Scala, Kotlin, Java, C++, C#, .NET, Ruby,
-Elixir and similar — when the requirement is real:
+The core stack is PHP/Laravel, Node.js, TypeScript/React, WordPress,
+MySQL/Postgres. `App\Support\RoleFit` flags postings that ask for a language
+outside it — Rust, Go, Scala, Kotlin, Java, C++, C#, .NET, Ruby, Elixir and
+similar — when the requirement is real. Flagged roles are **kept**, ranked
+below core-stack matches with a score penalty, and badged "Other stack" in
+the UI with the reason on hover:
 
 - a language in the title ("Rust Engineer", "Backend (Go)") is decisive;
 - in the body it must be phrased as a requirement ("strong experience with
   Rust", "must know Go", "5+ years of Scala");
-- "Rust is a plus", "nice to have" and "Java or PHP" are not blockers.
+- "Rust is a plus", "nice to have" and "Java or PHP" are not flagged.
 
-Compiler, runtime and kernel roles are out of scope too ("Software Engineer,
-Compiler", "Deno runtime internals"): they are adjacent work, not this
-applicant's work.
+Compiler, runtime and kernel roles are likewise kept and badged rather than
+dropped ("Software Engineer, Compiler", "Deno runtime internals").
 
 ## Apply-page location
 

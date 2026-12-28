@@ -123,8 +123,8 @@ class RadarCommand extends Command
         $atsCache = $this->loadAtsCache();
         $regionLocked = 0;
         $regionReasons = [];
-        $skillLocked = 0;
-        $skillReasons = [];
+        $outsideStack = 0;
+        $outsideReasons = [];
         $atsChecked = 0;
         $atsRead = 0;
         foreach ($all as $job) {
@@ -159,12 +159,13 @@ class RadarCommand extends Command
                 continue;
             }
 
-            // A stack the applicant does not have is not a "verify" — it is a no.
+            // Outside the core PHP/Laravel/Node/TypeScript stack: keep the role,
+            // rank it below core matches, and badge it in the UI (see below).
             [$fitState, $fitReason] = $fit->classify($title, (string)($job['text'] ?? ''));
-            if ($fitState === RoleFit::MISMATCH) {
-                $skillLocked++;
-                $skillReasons[$fitReason] = ($skillReasons[$fitReason] ?? 0) + 1;
-                continue;
+            $outsideCore = $fitState === RoleFit::MISMATCH;
+            if ($outsideCore) {
+                $outsideStack++;
+                $outsideReasons[$fitReason] = ($outsideReasons[$fitReason] ?? 0) + 1;
             }
 
             // The feed's region is often vague ("Remote"). The apply page is the
@@ -191,6 +192,7 @@ class RadarCommand extends Command
             }
 
             $score = $this->scoreJob($job, $family, $level, $region);
+            if ($outsideCore) $score -= 15;
             if ($score < $minScore) continue;
 
             $job['family'] = $family;
@@ -199,6 +201,8 @@ class RadarCommand extends Command
             $job['regionReason'] = $reason;
             $job['score'] = $score;
             $job['ageDays'] = (int)round($age);
+            $job['stackFit'] = $outsideCore ? 'outside' : 'core';
+            $job['stackReason'] = $outsideCore ? $fitReason : '';
             $kept[] = $job;
         }
 
@@ -215,8 +219,8 @@ class RadarCommand extends Command
             'fetched' => count($all),
             'regionLocked' => $regionLocked,
             'regionReasons' => $regionReasons,
-            'skillLocked' => $skillLocked,
-            'skillReasons' => $skillReasons,
+            'outsideStack' => $outsideStack,
+            'outsideReasons' => $outsideReasons,
             'atsChecked' => $atsChecked,
             'atsRead' => $atsRead,
         ]);
@@ -224,7 +228,7 @@ class RadarCommand extends Command
         $this->line('');
         $this->line('Kept ' . count($kept) . ' roles.');
         $this->line('Dropped ' . $regionLocked . ' roles as region-locked.');
-        $this->line('Dropped ' . $skillLocked . ' roles as a stack or level mismatch.');
+        $this->line('Listed ' . $outsideStack . ' roles outside the core stack (ranked below core matches).');
         $this->line('Read the apply page for ' . $atsChecked . ' roles; ' . $atsRead . ' stated a location.');
         foreach (self::FAMILY_ORDER as $f) $this->line('  ' . self::FAMILY_LABEL[$f] . ': ' . $counts[$f]);
         $this->line('');
@@ -748,15 +752,15 @@ class RadarCommand extends Command
 
         // out/meta.json — how many roles were seen and why they were dropped.
         arsort($stats['regionReasons']);
-        arsort($stats['skillReasons']);
+        arsort($stats['outsideReasons']);
         file_put_contents("$out/meta.json", (string)(json_encode([
             'generatedAt' => gmdate('c'),
             'fetched' => $stats['fetched'],
             'kept' => count($kept),
             'regionLocked' => $stats['regionLocked'],
             'regionLockedReasons' => array_slice($stats['regionReasons'], 0, 8, true),
-            'skillLocked' => $stats['skillLocked'],
-            'skillLockedReasons' => array_slice($stats['skillReasons'], 0, 8, true),
+            'outsideStack' => $stats['outsideStack'],
+            'outsideStackReasons' => array_slice($stats['outsideReasons'], 0, 8, true),
             'atsChecked' => $stats['atsChecked'],
             'atsLocationRead' => $stats['atsRead'],
         ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)));
@@ -781,7 +785,7 @@ class RadarCommand extends Command
         $lines[] = 'Generated ' . gmdate('Y-m-d') . ' from ' . implode(', ', $sourceNames) . '.';
         $lines[] = count($kept) . ' roles kept: intern/junior/mid, worldwide/Africa/check-region, posted in the last ' . $maxAge . ' days.';
         $lines[] = $stats['regionLocked'] . ' roles were dropped because they require work authorization outside Africa.';
-        $lines[] = $stats['skillLocked'] . ' roles were dropped because they need a stack outside PHP/Laravel, Node.js and TypeScript (Rust, Go, Java, C++, …) or more experience than the CV has.';
+        $lines[] = $stats['outsideStack'] . ' roles are outside the core PHP/Laravel, Node.js and TypeScript stack and are ranked below core-stack matches.';
         $lines[] = '';
         $lines[] = 'Region key: **Africa** = explicitly open to Africa/Nigeria, **Worldwide** = anywhere, **Check** = region unclear — read before applying.';
         $lines[] = '';
