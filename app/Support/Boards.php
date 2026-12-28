@@ -87,6 +87,41 @@ final class Boards
         return $out;
     }
 
+    /**
+     * Normalize one Lever postings payload
+     * (GET /v0/postings/{slug}?mode=json) into radar job arrays.
+     */
+    public static function lever(array $payload, string $company): array
+    {
+        $out = [];
+        foreach ($payload as $job) {
+            if (!is_array($job)) {
+                continue;
+            }
+            $categories = is_array($job['categories'] ?? null) ? $job['categories'] : [];
+            $tags = array_filter([
+                trim((string)($categories['team'] ?? '')),
+                trim((string)($categories['department'] ?? '')),
+                trim((string)($categories['commitment'] ?? '')),
+            ]);
+            $createdAt = isset($job['createdAt']) ? (int)$job['createdAt'] : 0;
+            $out[] = [
+                'source' => $company,
+                'title' => trim((string)($job['text'] ?? '')),
+                'company' => $company,
+                'location' => trim((string)($categories['location'] ?? '')),
+                'url' => trim((string)($job['hostedUrl'] ?? $job['applyUrl'] ?? '')),
+                'posted' => $createdAt > 0 ? gmdate('c', intdiv($createdAt, 1000)) : null,
+                'tags' => implode(', ', $tags),
+                'text' => self::cleanText((string)($job['descriptionPlain'] ?? $job['description'] ?? '')),
+                'salary' => '',
+                'hq' => '',
+            ];
+        }
+
+        return $out;
+    }
+
     private static function cleanText(string $html): string
     {
         $text = strip_tags($html);

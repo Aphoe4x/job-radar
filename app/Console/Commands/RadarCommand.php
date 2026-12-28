@@ -94,6 +94,7 @@ class RadarCommand extends Command
             ['WordPress Jobs', fn () => $this->wordpressJobs()],
             ['LaraJobs', fn () => $this->laraJobs()],
             ['Greenhouse boards', fn () => $this->greenhouseBoards()],
+            ['Lever boards', fn () => $this->leverBoards()],
         ];
 
         $all = [];
@@ -324,6 +325,22 @@ class RadarCommand extends Command
                 $out = array_merge($out, Boards::greenhouse($payload, $company));
             } catch (\Throwable $err) {
                 $this->warn("  ! Greenhouse {$token}: " . $err->getMessage());
+            }
+        }
+
+        return $out;
+    }
+
+    /** Company career boards hosted on Lever (public postings API, no key). */
+    private function leverBoards(): array
+    {
+        $out = [];
+        foreach (Boards::LEVER as $slug => $company) {
+            try {
+                $payload = $this->getJson("https://api.lever.co/v0/postings/{$slug}?mode=json");
+                $out = array_merge($out, Boards::lever($payload, $company));
+            } catch (\Throwable $err) {
+                $this->warn("  ! Lever {$slug}: " . $err->getMessage());
             }
         }
 
