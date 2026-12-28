@@ -27,6 +27,7 @@ $regLabel = fn ($r) => match ($r) {
     default => $r,
 };
 $meta = json_decode(@file_get_contents(base_path('out/meta.json')) ?: '[]', true) ?: [];
+$fetched = (int)($meta['fetched'] ?? 0);
 $regionLocked = (int)($meta['regionLocked'] ?? 0);
 $skillLocked = (int)($meta['skillLocked'] ?? 0);
 $reasonLine = function (array $reasons, int $limit = 5): string {
@@ -330,7 +331,17 @@ $sources = [
       border: 1px solid var(--border);
       border-radius: 9px;
       min-width: 190px;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23686868' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 11px center;
     }
+
+    .panel-head .btn.small { height: 38px; }
+    .hero-proof { margin-top: 14px; color: var(--muted); font-size: 0.82rem; }
+    .sources-line { color: var(--muted); font-size: 0.9rem; line-height: 1.7; max-width: 860px; margin: 0; }
+    .chip-new { background: var(--tint); color: var(--accent-2); border-color: #b3dcfc; }
 
     .search input:focus,
     select:focus,
@@ -563,7 +574,6 @@ $sources = [
     <nav class="nav-links">
       <a href="#roles">Roles</a>
       <a href="#sources">Sources</a>
-      <a class="ghost" href="https://github.com/Aphoe4x/job-radar" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </div>
 </header>
@@ -577,12 +587,12 @@ $sources = [
       can't take: roles that need US, Canadian or EU work authorization, and roles that need a stack
       outside PHP, Laravel, Node.js and TypeScript.
       <b>{{ count($jobs) }} roles left</b>, last refreshed <span id="updated-at">{{ date('j M Y', $updatedAt) }}</span>.
-      <b>{{ $regionLocked }} region-locked</b> and <b>{{ $skillLocked }} stack-mismatch</b> roles were removed.
+      <b><span id="lede-region-locked">{{ $regionLocked }}</span> region-locked</b> and <b><span id="lede-skill-locked">{{ $skillLocked }}</span> stack-mismatch</b> roles were removed.
     </p>
     <div class="hero-actions">
       <a class="btn primary" href="#roles">Browse {{ count($jobs) }} roles</a>
-      <a class="btn" href="https://github.com/Aphoe4x/job-radar" target="_blank" rel="noopener">View the code</a>
     </div>
+    <p class="hero-proof"><span id="proof-scanned">{{ $fetched }}</span> roles scanned · <span id="proof-kept">{{ count($jobs) }}</span> kept · updated daily from public job boards</p>
   </section>
 
   <div class="metrics">
@@ -597,19 +607,9 @@ $sources = [
       <div class="s">worldwide or Africa-eligible</div>
     </div>
     <div class="metric">
-      <div class="k">Verify first</div>
-      <div class="v" id="metric-verify">{{ $verifyCount }}</div>
-      <div class="s">region unclear — read before applying</div>
-    </div>
-    <div class="metric" title="{{ $regionWhy }}">
-      <div class="k">Region-locked</div>
-      <div class="v" id="metric-region-locked">{{ $regionLocked }}</div>
-      <div class="s">needed work authorization elsewhere</div>
-    </div>
-    <div class="metric" title="{{ $skillWhy }}">
-      <div class="k">Stack mismatch</div>
-      <div class="v" id="metric-skill-locked">{{ $skillLocked }}</div>
-      <div class="s">needed Rust, Go, Java, C++…</div>
+      <div class="k">Last updated</div>
+      <div class="v" id="metric-updated">{{ date('j M Y', $updatedAt) }}</div>
+      <div class="s">fresh data every day</div>
     </div>
   </div>
 
@@ -683,23 +683,11 @@ $sources = [
       <h2>Where the roles come from</h2>
       <span class="hint">{{ count($sources) }} public feeds, no keys</span>
     </div>
-    <div class="source-grid">
-      @foreach ($sources as $source)
-        <div class="source-card">
-          <b>{{ $source[0] }}</b>
-          <span>{{ $source[1] }}</span>
-        </div>
-      @endforeach
-    </div>
+    <p class="sources-line">{{ implode(' · ', array_column($sources, 0)) }} — public feeds and company boards, no keys.</p>
   </section>
 
   <footer class="foot">
-    <span>Built with Laravel + FrankenPHP. No API keys, no paid services.</span>
-    <span>
-      <a href="https://github.com/Aphoe4x/job-radar" target="_blank" rel="noopener">Source</a> ·
-      <a href="https://github.com/Aphoe4x/job-radar/blob/main/app/Console/Commands/RadarCommand.php" target="_blank" rel="noopener">php artisan radar</a> ·
-      <a href="https://aphoe4x.github.io/job-radar/" target="_blank" rel="noopener">Static mirror</a>
-    </span>
+    <span>Free worldwide-remote roles filtered for Nigeria-based applicants. Updated daily from public job boards.</span>
   </footer>
 </main>
 
