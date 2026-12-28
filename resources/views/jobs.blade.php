@@ -34,6 +34,18 @@ $levelLabel = fn ($l) => match ($l) {
     'senior' => 'Senior',
     default => $l,
 };
+$stackCount = ['core' => 0, 'outside' => 0];
+$postedCounts = [1 => 0, 3 => 0, 7 => 0, 30 => 0];
+foreach ($jobs as $j) {
+    $fit = $j['stackFit'] ?? 'core';
+    $stackCount[$fit === 'outside' ? 'outside' : 'core']++;
+    $age = $j['ageDays'] ?? null;
+    if ($age !== null && $age !== '') {
+        foreach ([1, 3, 7, 30] as $d) {
+            if ((int)$age <= $d) $postedCounts[$d]++;
+        }
+    }
+}
 $famOrder = ['ai', 'fullstack', 'frontend', 'backend', 'wordpress'];
 $regLabel = fn ($r) => match ($r) {
     'africa' => 'Africa / Nigeria eligible',
@@ -383,6 +395,10 @@ $sources = [
     .active-row[hidden] { display: none; }
     .active-pill { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 0.79rem; font-weight: 600; color: var(--accent-2); background: var(--tint); border: 1px solid #b3dcfc; border-radius: 999px; padding: 5px 11px; cursor: pointer; }
     .active-pill:hover { background: #dceeff; }
+    .score-pill { display: inline-block; min-width: 36px; text-align: center; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; border: 1px solid; font-variant-numeric: tabular-nums; }
+    .score-hi { color: #187a42; background: #edf8f1; border-color: #cfe9d9; }
+    .score-mid { color: #086ccc; background: #eef8ff; border-color: #cfe6fa; }
+    .score-lo { color: #7a5a00; background: #fff8db; border-color: #f1dc8c; }
     .metric-time { font-size: 0.72rem; color: var(--muted); font-weight: 500; margin-left: 6px; white-space: nowrap; }
 
     .search input:focus,
@@ -670,7 +686,7 @@ $sources = [
             <circle cx="11" cy="11" r="7"></circle>
             <path d="m20 20-3.5-3.5"></path>
           </svg>
-          <input id="search" type="search" placeholder="Search roles, companies, locations…" aria-label="Search jobs">
+          <input id="search" type="search" placeholder="Search roles, companies, locations…  ( / )" aria-label="Search jobs">
         </div>
         <select id="region" aria-label="Filter by region">
           <option value="">All regions ({{ count($jobs) }})</option>
@@ -686,6 +702,21 @@ $sources = [
             @if (($levelCount[$l] ?? 0) > 0)
               <option value="{{ $l }}">{{ $levelLabel($l) }} ({{ $levelCount[$l] }})</option>
             @endif
+          @endforeach
+        </select>
+        <select id="stack" aria-label="Filter by stack fit">
+          <option value="">All stacks ({{ count($jobs) }})</option>
+          @if (($stackCount['core'] ?? 0) > 0)
+            <option value="core">Core stack ({{ $stackCount['core'] }})</option>
+          @endif
+          @if (($stackCount['outside'] ?? 0) > 0)
+            <option value="outside">Other stack ({{ $stackCount['outside'] }})</option>
+          @endif
+        </select>
+        <select id="posted" aria-label="Filter by posted date">
+          <option value="">Any time ({{ count($jobs) }})</option>
+          @foreach ([1, 3, 7, 30] as $d)
+            <option value="{{ $d }}">{{ $d === 1 ? 'Today' : 'Last ' . $d . ' days' }} ({{ $postedCounts[$d] }})</option>
           @endforeach
         </select>
         <button class="btn small" id="reset" type="button">Reset</button>
@@ -759,6 +790,8 @@ $sources = [
   const search = document.getElementById('search');
   const region = document.getElementById('region');
   const level = document.getElementById('level');
+  const stack = document.getElementById('stack');
+  const posted = document.getElementById('posted');
   const tbody = document.getElementById('jobs-tbody');
   const shown = document.getElementById('shown');
 
@@ -770,12 +803,19 @@ $sources = [
     const q = search.value.trim().toLowerCase();
     const r = region.value;
     const lv = level ? level.value : '';
-    return jobs.filter((j) =>
-      (!q || (j.title + ' ' + j.company + ' ' + (j.location || '')).toLowerCase().includes(q)) &&
-      (!familyFilter || j.family === familyFilter) &&
-      (!r || j.region === r) &&
-      (!lv || j.level === lv)
-    );
+    const st = stack ? stack.value : '';
+    const pd = posted ? posted.value : '';
+    return jobs.filter((j) => {
+      const ageOk = !pd || (j.ageDays !== null && j.ageDays !== undefined && j.ageDays !== '' && Number.isFinite(Number(j.ageDays)) && Number(j.ageDays) <= Number(pd));
+      return (
+        (!q || (j.title + ' ' + j.company + ' ' + (j.location || '')).toLowerCase().includes(q)) &&
+        (!familyFilter || j.family === familyFilter) &&
+        (!r || j.region === r) &&
+        (!lv || j.level === lv) &&
+        (!st || (j.stackFit === 'outside' ? 'outside' : 'core') === st) &&
+        ageOk
+      );
+    });
   };
 
   const sortValue = (j, col) => {
@@ -802,6 +842,8 @@ $sources = [
     search.value = '';
     region.value = '';
     if (level) level.value = '';
+    if (stack) stack.value = '';
+    if (posted) posted.value = '';
     familyFilter = '';
     sortCol = 'score';
     sortAsc = false;
@@ -829,6 +871,8 @@ $sources = [
     if (q) pills.push({ label: 'Search: "' + q + '"', clear: () => { search.value = ''; render(); } });
     if (region.value) pills.push({ label: region.options[region.selectedIndex].textContent.trim(), clear: () => { region.value = ''; render(); } });
     if (level && level.value) pills.push({ label: level.options[level.selectedIndex].textContent.trim(), clear: () => { level.value = ''; render(); } });
+    if (stack && stack.value) pills.push({ label: stack.options[stack.selectedIndex].textContent.trim(), clear: () => { stack.value = ''; render(); } });
+    if (posted && posted.value) pills.push({ label: posted.options[posted.selectedIndex].textContent.trim().replace(/\s*\(\d+\)$/, ''), clear: () => { posted.value = ''; render(); } });
     if (familyFilter) pills.push({ label: FAMILY[familyFilter] || familyFilter, clear: () => { familyFilter = ''; document.querySelectorAll('#family-chips .filter-chip').forEach((b) => b.classList.toggle('active', b.dataset.family === '')); render(); } });
     pills.forEach((p) => {
       const btn = document.createElement('button');
@@ -871,7 +915,7 @@ $sources = [
             </td>
             <td><span class="chip chip-${reg}" title="${esc(j.regionReason || '')}">${esc(REGION[reg])}</span></td>
             <td class="col-level">${esc(j.level || '—')}</td>
-            <td class="num score">${esc(j.score)}</td>
+            <td class="num"><span class="score-pill ${Number(j.score) >= 75 ? 'score-hi' : Number(j.score) >= 55 ? 'score-mid' : 'score-lo'}">${esc(j.score)}</span></td>
             <td class="col-posted posted" title="${esc(posted)}">${esc(ageLabel(j))}</td>
             <td class="col-source source">${esc(j.source || '—')}</td>
           </tr>`;
@@ -913,6 +957,15 @@ $sources = [
   search.addEventListener('input', render);
   region.addEventListener('change', render);
   if (level) level.addEventListener('change', render);
+  if (stack) stack.addEventListener('change', render);
+  if (posted) posted.addEventListener('change', render);
+  document.addEventListener('keydown', (e) => {
+    const el = document.activeElement;
+    const tag = el && el.tagName ? el.tagName : '';
+    const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag) || (el && el.isContentEditable);
+    if (e.key === '/' && !typing) { e.preventDefault(); search.focus(); }
+    if (e.key === 'Escape' && el === search) { search.value = ''; render(); search.blur(); }
+  });
   document.getElementById('reset').addEventListener('click', resetFilters);
 
   const refreshBtn = null; // No Refresh button: latest data auto-loads on page open.
@@ -1002,6 +1055,29 @@ $sources = [
             .map((l) => '<option value="' + l + '">' + levelLabels[l] + ' (' + levelCounts[l] + ')</option>')
             .join('');
         level.value = currentLevel;
+      }
+
+      if (stack) {
+        const sc = { core: 0, outside: 0 };
+        fresh.forEach((j) => { sc[j.stackFit === 'outside' ? 'outside' : 'core']++; });
+        const curStack = stack.value;
+        stack.innerHTML = '<option value="">All stacks (' + fresh.length + ')</option>' +
+          (sc.core ? '<option value="core">Core stack (' + sc.core + ')</option>' : '') +
+          (sc.outside ? '<option value="outside">Other stack (' + sc.outside + ')</option>' : '');
+        stack.value = curStack;
+      }
+
+      if (posted) {
+        const pc = { 1: 0, 3: 0, 7: 0, 30: 0 };
+        fresh.forEach((j) => {
+          const a = Number(j.ageDays);
+          if (j.ageDays === null || j.ageDays === undefined || j.ageDays === '' || !Number.isFinite(a)) return;
+          [1, 3, 7, 30].forEach((d) => { if (a <= d) pc[d]++; });
+        });
+        const curPosted = posted.value;
+        posted.innerHTML = '<option value="">Any time (' + fresh.length + ')</option>' +
+          [1, 3, 7, 30].map((d) => '<option value="' + d + '">' + (d === 1 ? 'Today' : 'Last ' + d + ' days') + ' (' + pc[d] + ')</option>').join('');
+        posted.value = curPosted;
       }
 
       document.querySelectorAll('#family-chips .filter-chip').forEach((b) => {
