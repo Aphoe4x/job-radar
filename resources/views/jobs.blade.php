@@ -599,7 +599,7 @@ $sources = [
       It pulls from public job APIs, reads each posting, and drops the ones a Nigeria-based applicant
       can't take: roles that need US, Canadian or EU work authorization, and roles that need a stack
       outside PHP, Laravel, Node.js and TypeScript.
-      <b>{{ count($jobs) }} roles left</b>, last refreshed <span id="updated-at">{{ gmdate('j M Y, H:i', $updatedAt) }} UTC</span>.
+      <b>{{ count($jobs) }} roles left</b>, last refreshed <span id="updated-at" data-ts="{{ $updatedAt }}">{{ gmdate('j M Y, H:i', $updatedAt) }} UTC</span>.
       <b><span id="lede-region-locked">{{ $regionLocked }}</span> region-locked</b> and <b><span id="lede-skill-locked">{{ $skillLocked }}</span> stack-mismatch</b> roles were removed.
     </p>
     <div class="hero-actions">
@@ -865,6 +865,25 @@ $sources = [
   const isPages = location.hostname.endsWith('github.io');
   const DATA_BASE = isPages ? 'out/' : 'https://raw.githubusercontent.com/Aphoe4x/job-radar/main/out/';
 
+  const setTextById = (id, v) => {
+    const el = document.getElementById(id);
+    if (el && v) el.textContent = v;
+  };
+  const fmtDay = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  const fmtTime = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' });
+  const fmtTz = new Intl.DateTimeFormat('en-GB', { timeZoneName: 'short' });
+  const localizeGeneratedAt = (ts) => {
+    const d = new Date(ts);
+    if (Number.isNaN(d.getTime())) return;
+    const tzPart = fmtTz.formatToParts(d).find((p) => p.type === 'timeZoneName');
+    const tz = tzPart && tzPart.value ? ' ' + tzPart.value : '';
+    const day = fmtDay.format(d);
+    const time = fmtTime.format(d);
+    setTextById('updated-at', day + ', ' + time + tz);
+    setTextById('metric-updated', day);
+    setTextById('metric-updated-time', time + tz);
+  };
+
   const refreshData = async () => {
     if (!refreshBtn) return;
     const oldLabel = refreshBtn.textContent;
@@ -904,14 +923,7 @@ $sources = [
         setText('foot-skill-locked', meta.skillLocked);
         setText('proof-scanned', meta.fetched);
         if (meta.generatedAt) {
-          const d = new Date(meta.generatedAt);
-          if (!Number.isNaN(d.getTime())) {
-            const label = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-            const time = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' });
-            setText('updated-at', label + ', ' + time + ' UTC');
-            setText('metric-updated', label);
-            setText('metric-updated-time', time + ' UTC');
-          }
+          localizeGeneratedAt(new Date(meta.generatedAt).getTime());
         }
       }
       setText('proof-kept', fresh.length);
@@ -968,6 +980,11 @@ $sources = [
   }
 
   render();
+
+  const updatedEl = document.getElementById('updated-at');
+  if (updatedEl && updatedEl.dataset.ts) {
+    localizeGeneratedAt(Number(updatedEl.dataset.ts) * 1000);
+  }
 })();
 </script>
 </body>
