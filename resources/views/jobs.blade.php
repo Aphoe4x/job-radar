@@ -100,7 +100,7 @@ $sources = [
   <meta property="og:type" content="website">
   <style>
     :root {
-      color-scheme: light;
+      color-scheme: light dark;
       --bg: #f5f5f5;
       --surface: #ffffff;
       --ink: #161616;
@@ -589,6 +589,41 @@ $sources = [
       font-size: 0.82rem;
     }
 
+    /* ---------- dark mode (follows system) ---------- */
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1116;
+        --surface: #161b23;
+        --ink: #e8eef7;
+        --ink-2: #c3cedd;
+        --muted: #8b98ab;
+        --border: #26303f;
+        --divider: #1e2632;
+        --chip: #1b222e;
+        --accent: #5ea2e6;
+        --accent-2: #8fc0f5;
+        --tint: #12283f;
+        --ok: #4cc483;
+        --ok-bg: #0f2b1b;
+        --warn: #e3b341;
+        --warn-bg: #2b2110;
+        --warn-bd: #57431c;
+        --bad: #ff8a75;
+        --bad-bg: #33150f;
+      }
+      .panel-head, .panel-foot, .chip-row, .active-row { background: #12161e; }
+      th { background: #12161e; }
+      tbody tr:hover td { background: #131922; }
+      .hero { background: #0b1220; border: 1px solid var(--border); }
+      .hero .btn.primary { background: #e8eef7; border-color: #e8eef7; color: #0b1220; }
+      .hero .btn.primary:hover { background: #cbd5e1; }
+      .active-pill:hover { background: #1c3a5c; }
+      .score-hi { color: #4cc483; background: #0f2b1b; border-color: #1d4a32; }
+      .score-mid { color: #8fc0f5; background: #12283f; border-color: #1d4568; }
+      .score-lo { color: #e3b341; background: #2b2110; border-color: #57431c; }
+    }
+
     /* ---------- responsive ---------- */
 
     @media (max-width: 980px) {
@@ -618,6 +653,15 @@ $sources = [
     @media (max-width: 420px) {
       .metrics, .source-grid { grid-template-columns: 1fr; }
     }
+    @media (max-width: 640px) {
+      table, tbody, tr, td { display: block; width: 100%; }
+      thead { display: none; }
+      tbody tr { padding: 10px 14px; border-bottom: 1px solid var(--divider); }
+      tbody tr:last-child { border-bottom: 0; }
+      tbody td { padding: 3px 0; border-bottom: 0; }
+      .num { text-align: left; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     }
