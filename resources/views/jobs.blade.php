@@ -399,6 +399,12 @@ $sources = [
     .score-hi { color: #187a42; background: #edf8f1; border-color: #cfe9d9; }
     .score-mid { color: #086ccc; background: #eef8ff; border-color: #cfe6fa; }
     .score-lo { color: #7a5a00; background: #fff8db; border-color: #f1dc8c; }
+    .role-wrap { display: flex; gap: 10px; align-items: flex-start; }
+    .co-tile { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; color: #fff; background: hsl(var(--h, 210) 45% 52%); margin-top: 1px; }
+    .star-btn { font: inherit; font-size: 0.95rem; line-height: 1; color: var(--muted); background: none; border: 0; padding: 2px 4px; cursor: pointer; vertical-align: middle; }
+    .star-btn:hover { color: #d97706; }
+    .star-btn.on { color: #d97706; }
+    .star-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
     .metric-time { font-size: 0.72rem; color: var(--muted); font-weight: 500; margin-left: 6px; white-space: nowrap; }
 
     .search input:focus,
@@ -771,6 +777,7 @@ $sources = [
         @foreach ($famOrder as $f)
           <button class="filter-chip" type="button" data-family="{{ $f }}">{{ $famLabel($f) }} <span>{{ $famCount[$f] ?? 0 }}</span></button>
         @endforeach
+        <button class="filter-chip" type="button" id="saved-chip">Saved <span id="saved-count">0</span></button>
       </div>
 
       <div class="active-row" id="active-filters" hidden></div>
@@ -840,6 +847,15 @@ $sources = [
   const shown = document.getElementById('shown');
 
   let familyFilter = '';
+  let savedOnly = false;
+  let savedSet = new Set();
+  try {
+    const rawSaved = localStorage.getItem('jr-saved');
+    if (rawSaved) savedSet = new Set(JSON.parse(rawSaved));
+  } catch (e) { savedSet = new Set(); }
+  const persistSaved = () => {
+    try { localStorage.setItem('jr-saved', JSON.stringify([...savedSet])); } catch (e) {}
+  };
   let sortCol = 'score';
   let sortAsc = false;
 
@@ -857,6 +873,7 @@ $sources = [
         (!r || j.region === r) &&
         (!lv || j.level === lv) &&
         (!st || (j.stackFit === 'outside' ? 'outside' : 'core') === st) &&
+        (!savedOnly || savedSet.has(safeUrl(j.url))) &&
         ageOk
       );
     });
@@ -894,6 +911,9 @@ $sources = [
     document.querySelectorAll('#family-chips .filter-chip').forEach((b) => {
       b.classList.toggle('active', b.dataset.family === '');
     });
+    savedOnly = false;
+    const savedChipEl = document.getElementById('saved-chip');
+    if (savedChipEl) savedChipEl.classList.remove('active');
     document.querySelectorAll('thead th.sortable').forEach((t) => {
       delete t.dataset.dir;
       t.removeAttribute('aria-sort');
@@ -918,6 +938,7 @@ $sources = [
     if (stack && stack.value) pills.push({ label: stack.options[stack.selectedIndex].textContent.trim(), clear: () => { stack.value = ''; render(); } });
     if (posted && posted.value) pills.push({ label: posted.options[posted.selectedIndex].textContent.trim().replace(/\s*\(\d+\)$/, ''), clear: () => { posted.value = ''; render(); } });
     if (familyFilter) pills.push({ label: FAMILY[familyFilter] || familyFilter, clear: () => { familyFilter = ''; document.querySelectorAll('#family-chips .filter-chip').forEach((b) => b.classList.toggle('active', b.dataset.family === '')); render(); } });
+    if (savedOnly) pills.push({ label: 'Saved only', clear: () => { savedOnly = false; const c = document.getElementById('saved-chip'); if (c) c.classList.remove('active'); render(); } });
     pills.forEach((p) => {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -950,12 +971,21 @@ $sources = [
         const posted = j.posted ? String(j.posted).slice(0, 10) : '';
         const ageNum = Number(j.ageDays);
         const isNew = j.ageDays !== null && j.ageDays !== undefined && j.ageDays !== '' && Number.isFinite(ageNum) && ageNum <= 1;
+        const coName = (j.company || j.title || '?').trim();
+        const initial = coName.charAt(0).toUpperCase() || '?';
+        const hue = [...coName].reduce((acc, ch) => acc + ch.charCodeAt(0), 0) % 360;
+        const isSaved = savedSet.has(safeUrl(j.url));
         return `
           <tr class="appearing">
             <td><span class="chip chip-${fam}">${esc(FAMILY[fam])}</span></td>
             <td>
-              <a class="role" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener">${esc(j.title)}</a>${isNew ? ' <span class="chip chip-new">New</span>' : ''}
-              <div class="role-sub">${esc(j.company)}${j.location ? ' · ' + esc(j.location) : ''}${j.stackFit === 'outside' ? ' · <span class="chip chip-outside" title="' + esc(j.stackReason || '') + '">Other stack</span>' : ''}</div>
+              <div class="role-wrap">
+                <span class="co-tile" style="--h:${hue}" aria-hidden="true">${esc(initial)}</span>
+                <div>
+                  <a class="role" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener">${esc(j.title)}</a>${isNew ? ' <span class="chip chip-new">New</span>' : ''} <button type="button" class="star-btn${isSaved ? ' on' : ''}" data-save="${esc(safeUrl(j.url))}" aria-label="Save role" title="Save role">${isSaved ? '★' : '☆'}</button>
+                  <div class="role-sub">${esc(j.company)}${j.location ? ' · ' + esc(j.location) : ''}${j.stackFit === 'outside' ? ' · <span class="chip chip-outside" title="' + esc(j.stackReason || '') + '">Other stack</span>' : ''}</div>
+                </div>
+              </div>
             </td>
             <td><span class="chip chip-${reg}" title="${esc(j.regionReason || '')}">${esc(REGION[reg])}</span></td>
             <td class="col-level">${esc(j.level || '—')}</td>
@@ -967,17 +997,37 @@ $sources = [
     }
 
     renderActivePills();
+    setTextById('saved-count', savedSet.size);
     shown.textContent = list.length;
   };
 
   document.querySelectorAll('#family-chips .filter-chip').forEach((btn) => {
     btn.addEventListener('click', () => {
+      if (btn.id === 'saved-chip') return;
       familyFilter = btn.dataset.family;
       document.querySelectorAll('#family-chips .filter-chip').forEach((b) => {
         b.classList.toggle('active', b === btn);
       });
       render();
     });
+  });
+
+  const savedChip = document.getElementById('saved-chip');
+  if (savedChip) {
+    savedChip.addEventListener('click', () => {
+      savedOnly = !savedOnly;
+      savedChip.classList.toggle('active', savedOnly);
+      render();
+    });
+  }
+
+  tbody.addEventListener('click', (e) => {
+    const btn = e.target.closest ? e.target.closest('[data-save]') : null;
+    if (!btn) return;
+    const url = btn.dataset.save;
+    if (savedSet.has(url)) savedSet.delete(url); else savedSet.add(url);
+    persistSaved();
+    render();
   });
 
   document.querySelectorAll('thead th.sortable').forEach((th) => {
