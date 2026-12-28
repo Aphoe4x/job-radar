@@ -1,0 +1,92 @@
+name: Refresh radar
+
+on:
+  schedule:
+    # Daily at 06:17 UTC. GitHub cron is best-effort and may drift.
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-radar
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Fetch, filter, publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mbstring, intl, pdo_sqlite, sqlite3
+          coverage: none
+
+      - name: Cache Composer packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
+
+      - name: Prepare the environment
+        run: |
+          cp .env.example .env
+          composer install --no-interaction --prefer-dist --no-progress
+          php artisan key:generate
+
+      - name: Run the radar
+        run: php artisan radar
+
+      - name: Commit fresh data to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add out/
+          if git diff --cached --quiet; then
+            echo "No data changes."
+          else
+            git commit -m "data: scheduled radar refresh"
+            git push
+          fi
+
+      - name: Check out gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: gh-pages-site
+
+      - name: Render the static view
+        run: |
+          php artisan serve --host=127.0.0.1 --port=8123 &
+          echo $! > /tmp/serve.pid
+          for i in $(seq 1 15); do
+            if curl -fsS http://127.0.0.1:8123/jobs -o gh-pages-site/index.html; then
+              break
+            fi
+            sleep 2
+          done
+          kill "$(cat /tmp/serve.pid)" || true
+          sed -i 's|href="/jobs"|href="/job-radar/"|g' gh-pages-site/index.html
+
+      - name: Publish the static view
+        working-directory: gh-pages-site
+        run: |
+          cp ../out/all.json ../out/meta.json ../out/shortlist.csv ../out/shortlist.md out/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Static view unchanged."
+          else
+            git commit -m "Refresh static view: scheduled radar refresh"
+            git push
+          fi
