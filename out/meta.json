@@ -1,30 +1,30 @@
 {
-    "generatedAt": "2026-12-28T09:42:02+00:00",
-    "fetched": 4544,
-    "kept": 27,
-    "regionLocked": 405,
+    "generatedAt": "2026-12-28T10:25:05+00:00",
+    "fetched": 11575,
+    "kept": 64,
+    "regionLocked": 756,
     "regionLockedReasons": {
-        "requires work authorization in the United States": 77,
-        "on-site or hybrid role": 21,
+        "requires work authorization in the United States": 139,
+        "on-site or hybrid role": 73,
+        "US state in the location": 55,
+        "location says “United States”": 20,
         "headquarters line says “United States”": 15,
         "location says “USA Only”": 15,
-        "US state in the location": 12,
-        "headquarters line says “San Francisco, CA, New York, NY, Port…”": 10,
-        "location says “US Only”": 8,
-        "location says “Amsterdam, Netherlands”": 8
+        "requires work authorization in Canada": 13,
+        "location says “Canada”": 13
     },
-    "outsideStack": 66,
+    "outsideStack": 157,
     "outsideStackReasons": {
-        "asks for 5+ years": 8,
-        "asks for 8+ years": 8,
-        "asks for 10+ years": 8,
-        "needs Python": 7,
-        "title asks for Python": 3,
-        "compiler or runtime work": 3,
-        "specialism outside the stack (ml)": 3,
-        "asks for 15+ years": 3
+        "asks for 5+ years": 22,
+        "asks for 10+ years": 19,
+        "asks for 8+ years": 17,
+        "specialism outside the stack (machine learning)": 9,
+        "needs Python": 9,
+        "asks for 6+ years": 9,
+        "specialism outside the stack (ml)": 6,
+        "asks for 12+ years": 6
     },
-    "seniorListed": 7,
+    "seniorListed": 10,
     "atsChecked": 40,
     "atsLocationRead": 0
 }
