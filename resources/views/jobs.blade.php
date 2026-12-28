@@ -666,7 +666,6 @@ $sources = [
           @endforeach
         </select>
         <button class="btn small" id="reset" type="button">Reset</button>
-        <button class="btn small primary" id="refresh" type="button">Refresh</button>
       </div>
 
       <div class="chip-row" id="family-chips">
@@ -696,7 +695,7 @@ $sources = [
       <div class="panel-foot">
         Showing <b id="shown">{{ count($jobs) }}</b> of <b>{{ count($jobs) }}</b> roles
         <span class="sep">·</span>
-        <span id="refresh-status">data as loaded</span>
+        <span id="refresh-status">auto-updating…</span>
         <span class="sep">·</span>
         click a column to sort
         <span class="sep">·</span>
@@ -868,7 +867,7 @@ $sources = [
   if (level) level.addEventListener('change', render);
   document.getElementById('reset').addEventListener('click', resetFilters);
 
-  const refreshBtn = document.getElementById('refresh');
+  const refreshBtn = null; // No Refresh button: latest data auto-loads on page open.
   const refreshStatus = document.getElementById('refresh-status');
   const isPages = location.hostname.endsWith('github.io');
   const DATA_BASE = isPages ? 'out/' : 'https://raw.githubusercontent.com/Aphoe4x/job-radar/main/out/';
@@ -893,10 +892,7 @@ $sources = [
   };
 
   const refreshData = async () => {
-    if (!refreshBtn) return;
-    const oldLabel = refreshBtn.textContent;
-    refreshBtn.disabled = true;
-    refreshBtn.textContent = 'Refreshing…';
+    // Auto-load on page open (no button).
     try {
       const ts = Date.now();
       const [jobsRes, metaRes] = await Promise.all([
@@ -971,13 +967,10 @@ $sources = [
       if (refreshStatus) refreshStatus.textContent = 'refreshed ' + new Date().toLocaleTimeString();
     } catch (e) {
       if (refreshStatus) refreshStatus.textContent = 'refresh failed, showing loaded data';
-    } finally {
-      refreshBtn.disabled = false;
-      refreshBtn.textContent = oldLabel;
     }
   };
 
-  if (refreshBtn) refreshBtn.addEventListener('click', refreshData);
+  refreshData();
 
   const scoreTh = document.querySelector('th[data-col="score"]');
   if (scoreTh) {
