@@ -354,6 +354,7 @@ $sources = [
     .hero-proof { margin-top: 14px; color: var(--muted); font-size: 0.82rem; }
     .sources-line { color: var(--muted); font-size: 0.9rem; line-height: 1.7; max-width: 860px; margin: 0; }
     .chip-new { background: var(--tint); color: var(--accent-2); border-color: #b3dcfc; }
+    .metric-time { font-size: 0.72rem; color: var(--muted); font-weight: 500; margin-left: 6px; white-space: nowrap; }
 
     .search input:focus,
     select:focus,
@@ -598,7 +599,7 @@ $sources = [
       It pulls from public job APIs, reads each posting, and drops the ones a Nigeria-based applicant
       can't take: roles that need US, Canadian or EU work authorization, and roles that need a stack
       outside PHP, Laravel, Node.js and TypeScript.
-      <b>{{ count($jobs) }} roles left</b>, last refreshed <span id="updated-at">{{ date('j M Y', $updatedAt) }}</span>.
+      <b>{{ count($jobs) }} roles left</b>, last refreshed <span id="updated-at">{{ gmdate('j M Y, H:i', $updatedAt) }} UTC</span>.
       <b><span id="lede-region-locked">{{ $regionLocked }}</span> region-locked</b> and <b><span id="lede-skill-locked">{{ $skillLocked }}</span> stack-mismatch</b> roles were removed.
     </p>
     <div class="hero-actions">
@@ -620,7 +621,7 @@ $sources = [
     </div>
     <div class="metric">
       <div class="k">Last updated</div>
-      <div class="v" id="metric-updated">{{ date('j M Y', $updatedAt) }}</div>
+      <div class="v"><span id="metric-updated">{{ gmdate('j M Y', $updatedAt) }}</span><span class="metric-time" id="metric-updated-time">{{ gmdate('H:i', $updatedAt) }} UTC</span></div>
       <div class="s">fresh data every day</div>
     </div>
   </div>
@@ -905,9 +906,11 @@ $sources = [
         if (meta.generatedAt) {
           const d = new Date(meta.generatedAt);
           if (!Number.isNaN(d.getTime())) {
-            const label = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-            setText('updated-at', label);
+            const label = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+            const time = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' });
+            setText('updated-at', label + ', ' + time + ' UTC');
             setText('metric-updated', label);
+            setText('metric-updated-time', time + ' UTC');
           }
         }
       }
