@@ -136,6 +136,10 @@ Notes:
   removed from projects at your instruction, portfolio link included.
 - Amplifirm WordPress Developer: SENT 28 Dec 2026 via website form
   (see section 4).
+- FansAPI Technical Support Engineer: SENT 28 Dec 2026 to
+  join@fansapi.com. Verified in Sent mail with Attachment: CV.pdf.
+  Draft researched in dec-28-extra-batch.md (53 words; Europe/Americas
+  preference noted, Worldwide sidebar, draft claims no location).
 
 Preferences noted 28 Dec for future applications:
 - Keep cover letters to 50 to 55 words total.
