@@ -308,10 +308,8 @@ $sources = [
 
     .panel {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 1px 2px rgba(21, 18, 31, 0.04), 0 12px 40px rgba(21, 18, 31, 0.05);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
     .panel-head {
       display: flex;
@@ -320,7 +318,7 @@ $sources = [
       flex-wrap: wrap;
       padding: 12px 14px;
       border-bottom: 1px solid var(--divider);
-      background: #fcfcfc;
+      background: #ffffff;
     }
     .search { position: relative; flex: 1 1 260px; }
     .search svg {
@@ -334,13 +332,13 @@ $sources = [
     .search input {
       width: 100%;
       height: 38px;
-      padding: 0 12px 0 36px;
+      padding: 0 16px 0 36px;
       font: inherit;
       font-size: 0.86rem;
       color: var(--ink);
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 9px;
+      border-radius: 999px;
     }
     .search input::placeholder { color: var(--muted); }
 
@@ -352,7 +350,7 @@ $sources = [
       color: var(--ink);
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 9px;
+      border-radius: 999px;
       min-width: 190px;
       appearance: none;
       -webkit-appearance: none;
@@ -363,7 +361,7 @@ $sources = [
 
     .panel-head .btn.small { height: 38px; }
     .hero-proof { margin-top: 14px; color: var(--muted); font-size: 0.82rem; }
-    .sources-line { color: var(--muted); font-size: 0.9rem; line-height: 1.7; max-width: 860px; margin: 0; }
+    .sources-line { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.02em; color: var(--muted); line-height: 1.9; margin: 0; }
     .chip-new { background: var(--tint); color: var(--accent-2); border-color: #b3dcfc; }
     .chip-outside { background: var(--chip); color: var(--ink-2); border-color: var(--border); }
     .metric-time { font-size: 0.72rem; color: var(--muted); font-weight: 500; margin-left: 6px; white-space: nowrap; }
@@ -382,7 +380,7 @@ $sources = [
       gap: 7px;
       padding: 11px 14px;
       border-bottom: 1px solid var(--divider);
-      background: #fcfcfc;
+      background: #ffffff;
     }
     .filter-chip {
       display: inline-flex;
@@ -406,12 +404,12 @@ $sources = [
     }
     .filter-chip:hover { background: var(--chip); }
     .filter-chip.active {
-      background: var(--tint);
-      border-color: #b3dcfc;
-      color: var(--accent-2);
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
       font-weight: 600;
     }
-    .filter-chip.active span { color: var(--accent-2); }
+    .filter-chip.active span { color: #a8b0bd; }
 
     /* ---------- table ---------- */
 
@@ -427,7 +425,7 @@ $sources = [
       position: sticky;
       top: 0;
       z-index: 1;
-      background: #fcfcfc;
+      background: #ffffff;
       color: var(--muted);
       font-size: 0.68rem;
       font-weight: 600;
@@ -452,14 +450,14 @@ $sources = [
 
     td { color: var(--ink-2); }
     tbody tr:last-child td { border-bottom: 0; }
-    tbody tr:hover td { background: #fafcff; }
+    tbody tr:hover td { background: #f7f7f7; }
     tr.appearing { animation: fadeIn 0.35s ease both; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: none; }
     }
 
-    .role { color: var(--accent); font-weight: 600; }
+    .role { color: var(--ink); font-weight: 600; }
     .role:hover { text-decoration: underline; }
     .role-sub { margin-top: 2px; color: var(--muted); font-size: 0.76rem; }
     .num { text-align: right; }
@@ -496,7 +494,7 @@ $sources = [
       border-top: 1px solid var(--divider);
       color: var(--muted);
       font-size: 0.78rem;
-      background: #fcfcfc;
+      background: #ffffff;
     }
     .panel-foot b { color: var(--ink); }
     .panel-foot .sep { color: var(--border); }
@@ -535,6 +533,7 @@ $sources = [
     .source-card span {
       display: block;
       margin-top: 1px;
+      font-family: var(--mono);
       font-size: 0.68rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -544,15 +543,17 @@ $sources = [
     /* ---------- footer ---------- */
 
     .foot {
-      margin-top: 64px;
-      padding-top: 22px;
+      margin-top: 48px;
+      padding-top: 18px;
       border-top: 1px solid var(--border);
       display: flex;
       gap: 14px;
       flex-wrap: wrap;
       justify-content: space-between;
       color: var(--muted);
-      font-size: 0.82rem;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.02em;
     }
 
     /* ---------- responsive ---------- */
@@ -564,7 +565,7 @@ $sources = [
     }
     @media (max-width: 760px) {
       .col-level, .col-posted, .col-source { display: none; }
-      .hero { padding-top: 44px; }
+      .hero { padding: 40px 0 20px; }
       .hero h1 { font-size: clamp(1.9rem, 8vw, 2.4rem); }
       .lede { font-size: 0.98rem; }
       .panel-head { align-items: stretch; }
@@ -691,7 +692,6 @@ $sources = [
 
   <section class="section" id="sources">
     <div class="section-head">
-      <span class="eyebrow">02 — sources</span>
       <h2>Where the roles come from</h2>
       <span class="hint">{{ count($sources) }} public feeds, no keys</span>
     </div>
