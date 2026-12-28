@@ -1,24 +1,26 @@
 {
-    "generatedAt": "2026-12-11T07:49:24+00:00",
-    "fetched": 752,
-    "kept": 5,
-    "regionLocked": 101,
+    "generatedAt": "2026-12-28T08:09:24+00:00",
+    "fetched": 853,
+    "kept": 11,
+    "regionLocked": 120,
     "regionLockedReasons": {
-        "requires work authorization in the United States": 10,
-        "headquarters line says “United States”": 4,
+        "requires work authorization in the United States": 13,
+        "headquarters line says “United States”": 5,
+        "location says “Bangkok, Bangkok, Thailand”": 5,
         "on-site or hybrid role": 4,
-        "location says “Jakarta, Indonesia”": 3,
-        "location says “India”": 3,
-        "location says “Katowice, Slaskie, Poland”": 3,
-        "headquarters line says “San Francisco, CA, New York, NY, Port…”": 2,
-        "location says “USA Only”": 2
+        "location says “Gurugram, Haryana, India”": 4,
+        "location says “USA Only”": 3,
+        "headquarters line says “Remote, Canada”": 3,
+        "location says “US Only”": 2
     },
-    "skillLocked": 4,
+    "skillLocked": 6,
     "skillLockedReasons": {
         "specialism outside the stack (ml)": 2,
+        "stack list needs Java": 1,
+        "title asks for Python": 1,
         "compiler or runtime work": 1,
         "stack list needs Python": 1
     },
-    "atsChecked": 7,
+    "atsChecked": 12,
     "atsLocationRead": 0
 }
