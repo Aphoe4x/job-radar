@@ -186,7 +186,21 @@ $sources = [
 
     /* ---------- hero ---------- */
 
-    .hero { text-align: center; padding: 64px 0 34px; }
+    .hero {
+      text-align: left;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 16px;
+      padding: 30px 30px 26px;
+      margin-top: 26px;
+    }
+    .hero .eyebrow { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.18); color: #cbd5e1; }
+    .hero h1 { color: #fff; }
+    .hero .lede { color: #cbd5e1; margin-left: 0; }
+    .hero .lede b { color: #fff; }
+    .hero .btn.primary { background: #fff; border-color: #fff; color: var(--ink); }
+    .hero .btn.primary:hover { background: #e2e8f0; }
+    .hero .hero-proof { color: #94a3b8; }
     .eyebrow {
       display: inline-block;
       font-size: 0.68rem;
@@ -305,16 +319,20 @@ $sources = [
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      overflow: hidden;
+      overflow: visible;
       box-shadow: 0 1px 2px rgba(21, 18, 31, 0.04), 0 12px 40px rgba(21, 18, 31, 0.05);
     }
     .panel-head {
+      position: sticky;
+      top: 60px;
+      z-index: 40;
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
       padding: 12px 14px;
       border-bottom: 1px solid var(--divider);
+      border-radius: 14px 14px 0 0;
       background: #fcfcfc;
     }
     .search { position: relative; flex: 1 1 260px; }
@@ -361,6 +379,10 @@ $sources = [
     .sources-line { color: var(--muted); font-size: 0.9rem; line-height: 1.7; max-width: 860px; margin: 0; }
     .chip-new { background: var(--tint); color: var(--accent-2); border-color: #b3dcfc; }
     .chip-outside { background: var(--chip); color: var(--ink-2); border-color: var(--border); }
+    .active-row { display: flex; flex-wrap: wrap; gap: 7px; padding: 0 14px 11px; background: #fcfcfc; }
+    .active-row[hidden] { display: none; }
+    .active-pill { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 0.79rem; font-weight: 600; color: var(--accent-2); background: var(--tint); border: 1px solid #b3dcfc; border-radius: 999px; padding: 5px 11px; cursor: pointer; }
+    .active-pill:hover { background: #dceeff; }
     .metric-time { font-size: 0.72rem; color: var(--muted); font-weight: 500; margin-left: 6px; white-space: nowrap; }
 
     .search input:focus,
@@ -489,6 +511,7 @@ $sources = [
       flex-wrap: wrap;
       padding: 11px 14px;
       border-top: 1px solid var(--divider);
+      border-radius: 0 0 14px 14px;
       color: var(--muted);
       font-size: 0.78rem;
       background: #fcfcfc;
@@ -559,7 +582,7 @@ $sources = [
     }
     @media (max-width: 760px) {
       .col-level, .col-posted, .col-source { display: none; }
-      .hero { padding-top: 44px; }
+      .hero { padding: 22px 18px 20px; }
       .hero h1 { font-size: clamp(1.9rem, 8vw, 2.4rem); }
       .lede { font-size: 0.98rem; }
       .panel-head { align-items: stretch; }
@@ -674,6 +697,8 @@ $sources = [
           <button class="filter-chip" type="button" data-family="{{ $f }}">{{ $famLabel($f) }} <span>{{ $famCount[$f] ?? 0 }}</span></button>
         @endforeach
       </div>
+
+      <div class="active-row" id="active-filters" hidden></div>
 
       <div class="table-wrap">
         <table>
@@ -795,6 +820,28 @@ $sources = [
     render();
   };
 
+  const renderActivePills = () => {
+    const wrap = document.getElementById('active-filters');
+    if (!wrap) return;
+    wrap.textContent = '';
+    const pills = [];
+    const q = search.value.trim();
+    if (q) pills.push({ label: 'Search: "' + q + '"', clear: () => { search.value = ''; render(); } });
+    if (region.value) pills.push({ label: region.options[region.selectedIndex].textContent.trim(), clear: () => { region.value = ''; render(); } });
+    if (level && level.value) pills.push({ label: level.options[level.selectedIndex].textContent.trim(), clear: () => { level.value = ''; render(); } });
+    if (familyFilter) pills.push({ label: FAMILY[familyFilter] || familyFilter, clear: () => { familyFilter = ''; document.querySelectorAll('#family-chips .filter-chip').forEach((b) => b.classList.toggle('active', b.dataset.family === '')); render(); } });
+    pills.forEach((p) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'active-pill';
+      btn.textContent = p.label + ' ×';
+      btn.title = 'Clear filter';
+      btn.addEventListener('click', p.clear);
+      wrap.appendChild(btn);
+    });
+    wrap.hidden = pills.length === 0;
+  };
+
   const render = () => {
     const list = filtered().slice().sort((a, b) => {
       const A = sortValue(a, sortCol);
@@ -831,6 +878,7 @@ $sources = [
       }).join('');
     }
 
+    renderActivePills();
     shown.textContent = list.length;
   };
 
