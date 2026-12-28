@@ -122,6 +122,44 @@ final class Boards
         return $out;
     }
 
+    /**
+     * Normalize one Ashby job-board payload
+     * (GET /posting-api/job-board/{name}) into radar job arrays.
+     */
+    public static function ashby(array $payload, string $company): array
+    {
+        $jobs = $payload['jobs'] ?? [];
+        if (!is_array($jobs)) {
+            return [];
+        }
+
+        $out = [];
+        foreach ($jobs as $job) {
+            if (!is_array($job)) {
+                continue;
+            }
+            $tags = array_filter([
+                trim((string)($job['team'] ?? '')),
+                trim((string)($job['department'] ?? '')),
+                trim((string)($job['employmentType'] ?? '')),
+            ]);
+            $out[] = [
+                'source' => $company,
+                'title' => trim((string)($job['title'] ?? '')),
+                'company' => $company,
+                'location' => trim((string)($job['location'] ?? '')),
+                'url' => trim((string)($job['jobUrl'] ?? $job['applyUrl'] ?? '')),
+                'posted' => $job['publishedAt'] ?? null,
+                'tags' => implode(', ', $tags),
+                'text' => self::cleanText((string)($job['descriptionPlain'] ?? $job['descriptionHtml'] ?? '')),
+                'salary' => '',
+                'hq' => '',
+            ];
+        }
+
+        return $out;
+    }
+
     private static function cleanText(string $html): string
     {
         $text = strip_tags($html);

@@ -95,6 +95,7 @@ class RadarCommand extends Command
             ['LaraJobs', fn () => $this->laraJobs()],
             ['Greenhouse boards', fn () => $this->greenhouseBoards()],
             ['Lever boards', fn () => $this->leverBoards()],
+            ['Ashby boards', fn () => $this->ashbyBoards()],
         ];
 
         $all = [];
@@ -341,6 +342,22 @@ class RadarCommand extends Command
                 $out = array_merge($out, Boards::lever($payload, $company));
             } catch (\Throwable $err) {
                 $this->warn("  ! Lever {$slug}: " . $err->getMessage());
+            }
+        }
+
+        return $out;
+    }
+
+    /** Company career boards hosted on Ashby (public posting API, no key). */
+    private function ashbyBoards(): array
+    {
+        $out = [];
+        foreach (Boards::ASHBY as $name => $company) {
+            try {
+                $payload = $this->getJson("https://api.ashbyhq.com/posting-api/job-board/{$name}");
+                $out = array_merge($out, Boards::ashby($payload, $company));
+            } catch (\Throwable $err) {
+                $this->warn("  ! Ashby {$name}: " . $err->getMessage());
             }
         }
 
