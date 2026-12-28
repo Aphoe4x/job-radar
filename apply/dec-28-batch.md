@@ -124,6 +124,24 @@ Notes:
 - Loxala WooCommerce block theme ($900): page returned no detail on fetch.
   Revisit only if a clear apply route appears.
 
+## Sent log, 28 December 2026
+
+- Vinyl-Fencing.ca: SENT 28 Dec 2026. Verified in Sent mail with
+  Attachment: CV.pdf. Artgidi bullet softened to a neutral portfolio
+  listing, portfolio link added.
+- Mimic Proxy: SENT 28 Dec 2026. Verified in Sent mail with
+  Attachment: CV.pdf.
+- Raptor Technologies: SENT 28 Dec 2026. Verified in Sent mail with
+  Attachment: CV.pdf. Final body was 53 words total. Shop website link
+  removed from projects at your instruction, portfolio link included.
+- Amplifirm WordPress Developer: SENT 28 Dec 2026 via website form
+  (see section 4).
+
+Preferences noted 28 Dec for future applications:
+- Keep cover letters to 50 to 55 words total.
+- Include portfolio: https://aphoe4x.github.io/aphoe/
+- Do not include the shop website in project links.
+
 ## Not sent yet
 
 - Upwork proposals: Connects purchase decision still pending. No spend.
