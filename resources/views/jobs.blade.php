@@ -690,11 +690,11 @@ $sources = [
 <main class="wrap">
   <section class="hero">
     <span class="eyebrow">PHP / Laravel · free · no keys</span>
-    <h1>Remote jobs,<br>filtered for Nigeria.</h1>
+    <h1>PHP &amp; Laravel remote jobs,<br>filtered for Nigeria.</h1>
     <p class="lede">
-      It pulls from public job APIs, reads each posting, and drops the ones a Nigeria-based applicant
-      can't take: roles that need US, Canadian or EU work authorization, and roles that need a stack
-      outside PHP, Laravel, Node.js and TypeScript.
+      PHP and Laravel roles rank first, then Node.js and TypeScript. It pulls from public job APIs,
+      reads each posting, and drops only the ones a Nigeria-based applicant cannot take: roles needing
+      US, Canadian or EU work authorization. Outside-stack roles are listed below, badged "Other stack".
       <b>{{ count($jobs) }} roles left</b>, last refreshed <span id="updated-at" data-ts="{{ $updatedAt }}">{{ gmdate('j M Y, H:i', $updatedAt) }} UTC</span>.
       <b><span id="lede-region-locked">{{ $regionLocked }}</span> region-locked roles were removed.</b>
     </p>
