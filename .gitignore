@@ -36,3 +36,8 @@ Thumbs.db
 
 # personal morning checklist
 /apply/morning.md
+
+# Application logs stay local: they contain personal contact details and
+# application strategy that should not live in a public repository.
+/apply/*-batch.md
+/apply/email-drafts.md

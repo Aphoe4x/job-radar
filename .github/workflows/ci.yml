@@ -37,6 +37,9 @@ jobs:
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
 
+      - name: Audit dependencies (fail on high or critical)
+        run: composer audit --locked --ignore-severity=low --ignore-severity=medium --abandoned=ignore
+
       - name: Generate an application key
         run: php artisan key:generate
 

@@ -149,3 +149,18 @@ Vercel's container runtime with FrankenPHP. `/health` returns
 Set `APP_KEY` in the Vercel project's environment before the first request.
 The container is stateless: cache and sessions use the `array` driver, and
 `out/` is baked into the image.
+
+Security notes:
+
+- Set `APP_DEBUG=false` in production.
+- The site is read-only: no forms, accounts, or public refresh triggers, so
+  there is no write surface to abuse. The in-page Refresh button only loads
+  the latest published `out/` data; re-fetching happens on a schedule.
+- Job URLs are restricted to http(s) both server-side and in the Refresh
+  renderer, and the Caddy config sets a strict CSP, anti-clickjacking,
+  nosniff, referrer and permissions policies.
+- CI fails on high or critical dependency advisories. Keep `composer.lock`
+  patched and run `composer audit` regularly.
+- Application logs (`apply/*-batch.md`) are git-ignored going forward
+  because they contain personal contact details. Older logs committed
+  before this note remain in git history.
