@@ -82,34 +82,38 @@ $sources = [
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Job radar — remote jobs for Nigeria-based applicants</title>
   <meta name="description" content="A free job radar for Nigeria-based applicants: worldwide-remote roles from public APIs, filtered by location and stack. Built with PHP/Laravel.">
-  <meta name="theme-color" content="#f5f5f5">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="Job radar">
   <meta property="og:description" content="Worldwide-remote roles filtered for Nigeria-based applicants — location and stack. {{ count($jobs) }} active roles, updated from public APIs.">
   <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..900&family=Geist+Mono:wght@400..700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
-      --bg: #f5f5f5;
+      --bg: #ffffff;
       --surface: #ffffff;
-      --ink: #161616;
-      --ink-2: #3f3f46;
-      --muted: #686868;
-      --border: #e8e8e8;
-      --divider: #f0f0f0;
-      --chip: #f5f5f5;
-      --accent: #0972d5;
-      --accent-2: #086ccc;
-      --tint: #eef8ff;
-      --ok: #187a42;
-      --ok-bg: #edf8f1;
+      --card: #f7f7f7;
+      --ink: #141414;
+      --ink-2: #3f3e3b;
+      --muted: #6f6e69;
+      --border: #e6e6e6;
+      --divider: #e6e6e6;
+      --chip: #f7f7f7;
+      --accent: #3fc168;
+      --accent-2: #141414;
+      --tint: #eafaf0;
+      --ok: #137333;
+      --ok-bg: #eafaf0;
       --warn: #7a5a00;
       --warn-bg: #fff8db;
       --warn-bd: #f1dc8c;
       --bad: #c4381f;
       --bad-bg: #fff1ee;
-      --radius: 12px;
-      --mono: "SFMono-Regular", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
-      --sans: "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --radius: 10px;
+      --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
 
     * { box-sizing: border-box; }
@@ -186,7 +190,7 @@ $sources = [
 
     /* ---------- hero ---------- */
 
-    .hero { text-align: center; padding: 64px 0 34px; }
+    .hero { text-align: left; padding: 64px 0 30px; }
     .eyebrow {
       display: inline-block;
       font-size: 0.68rem;
@@ -200,23 +204,24 @@ $sources = [
       background: var(--surface);
     }
     .hero h1 {
-      margin: 20px 0 0;
-      font-size: clamp(2.1rem, 5.2vw, 3.15rem);
-      line-height: 1.06;
-      letter-spacing: -0.045em;
-      font-weight: 600;
+      margin: 0;
+      font-size: clamp(2.5rem, 6vw, 4.3rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      font-weight: 500;
+      color: var(--ink);
     }
     .lede {
-      max-width: 650px;
-      margin: 16px auto 0;
+      max-width: 680px;
+      margin: 20px 0 0;
       color: var(--muted);
-      font-size: 1.03rem;
+      font-size: 1.06rem;
       line-height: 1.62;
     }
     .lede b { color: var(--ink); font-weight: 600; }
     .hero-actions {
       display: flex;
-      justify-content: center;
+      justify-content: flex-start;
       gap: 10px;
       margin-top: 26px;
       flex-wrap: wrap;
@@ -232,8 +237,8 @@ $sources = [
       font: inherit;
       font-size: 0.88rem;
       font-weight: 600;
-      padding: 10px 16px;
-      border-radius: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
       border: 1px solid rgba(24, 24, 27, 0.12);
       background: var(--surface);
       color: var(--ink);
@@ -588,7 +593,6 @@ $sources = [
 <header class="nav">
   <div class="nav-inner">
     <a class="brand" href="/jobs">
-      <span class="logo">JR</span>
       <span class="brand-text">Job radar</span>
     </a>
     <nav class="nav-links">
@@ -600,12 +604,11 @@ $sources = [
 
 <main class="wrap">
   <section class="hero">
-    <span class="eyebrow">PHP / Laravel · free · no keys</span>
     <h1>Remote jobs,<br>filtered for Nigeria.</h1>
     <p class="lede">
-      It pulls from public job APIs, reads each posting, and drops the ones a Nigeria-based applicant
-      can't take: roles that need US, Canadian or EU work authorization, and roles that need a stack
-      outside PHP, Laravel, Node.js and TypeScript.
+      PHP and Laravel roles first, then Node.js and TypeScript. Public job boards, read one by one,
+      dropped only when a Nigeria-based applicant cannot take the role: US, Canadian or EU work
+      authorization required. Everything else is listed, ranked by fit and recency.
       <b>{{ count($jobs) }} roles left</b>, last refreshed <span id="updated-at" data-ts="{{ $updatedAt }}">{{ gmdate('j M Y, H:i', $updatedAt) }} UTC</span>.
       <b><span id="lede-region-locked">{{ $regionLocked }}</span> region-locked roles were removed.</b>
     </p>
@@ -615,27 +618,8 @@ $sources = [
     <p class="hero-proof"><span id="proof-scanned">{{ $fetched }}</span> roles scanned · <span id="proof-kept">{{ count($jobs) }}</span> kept · updated daily from public job boards</p>
   </section>
 
-  <div class="metrics">
-    <div class="metric">
-      <div class="k">Active roles</div>
-      <div class="v" id="total">{{ count($jobs) }}</div>
-      <div class="s">ranked by fit and recency</div>
-    </div>
-    <div class="metric">
-      <div class="k">Open to Nigeria</div>
-      <div class="v" id="metric-open">{{ $openCount }}</div>
-      <div class="s">worldwide or Africa-eligible</div>
-    </div>
-    <div class="metric">
-      <div class="k">Last updated</div>
-      <div class="v"><span id="metric-updated">{{ gmdate('j M Y', $updatedAt) }}</span><span class="metric-time" id="metric-updated-time">{{ gmdate('H:i', $updatedAt) }} UTC</span></div>
-      <div class="s">fresh data every day</div>
-    </div>
-  </div>
-
   <section class="section" id="roles">
     <div class="section-head">
-      <span class="eyebrow">01 — shortlist</span>
       <h2>Ranked roles</h2>
       <span class="hint">search, filter, sort</span>
     </div>
