@@ -124,6 +124,7 @@ class RadarCommand extends Command
         $regionLocked = 0;
         $regionReasons = [];
         $outsideStack = 0;
+        $seniorListed = 0;
         $outsideReasons = [];
         $atsChecked = 0;
         $atsRead = 0;
@@ -145,7 +146,7 @@ class RadarCommand extends Command
             if (preg_match(self::TITLE_REGION_LOCK, $title)) continue;
 
             $level = $this->levelOf($title, (string)($job['text'] ?? ''));
-            if ($level === 'senior') continue;
+            // Senior roles are kept too; the score ranks them below junior/mid.
 
             [$region, $reason] = $classifier->classify(
                 (string)($job['location'] ?? ''),
@@ -203,6 +204,7 @@ class RadarCommand extends Command
             $job['ageDays'] = (int)round($age);
             $job['stackFit'] = $outsideCore ? 'outside' : 'core';
             $job['stackReason'] = $outsideCore ? $fitReason : '';
+            if ($level === 'senior') $seniorListed++;
             $kept[] = $job;
         }
 
@@ -221,6 +223,7 @@ class RadarCommand extends Command
             'regionReasons' => $regionReasons,
             'outsideStack' => $outsideStack,
             'outsideReasons' => $outsideReasons,
+            'seniorListed' => $seniorListed,
             'atsChecked' => $atsChecked,
             'atsRead' => $atsRead,
         ]);
@@ -229,6 +232,7 @@ class RadarCommand extends Command
         $this->line('Kept ' . count($kept) . ' roles.');
         $this->line('Dropped ' . $regionLocked . ' roles as region-locked.');
         $this->line('Listed ' . $outsideStack . ' roles outside the core stack (ranked below core matches).');
+        $this->line('Listed ' . $seniorListed . ' senior roles (ranked below junior/mid).');
         $this->line('Read the apply page for ' . $atsChecked . ' roles; ' . $atsRead . ' stated a location.');
         foreach (self::FAMILY_ORDER as $f) $this->line('  ' . self::FAMILY_LABEL[$f] . ': ' . $counts[$f]);
         $this->line('');
@@ -761,6 +765,7 @@ class RadarCommand extends Command
             'regionLockedReasons' => array_slice($stats['regionReasons'], 0, 8, true),
             'outsideStack' => $stats['outsideStack'],
             'outsideStackReasons' => array_slice($stats['outsideReasons'], 0, 8, true),
+            'seniorListed' => $stats['seniorListed'] ?? 0,
             'atsChecked' => $stats['atsChecked'],
             'atsLocationRead' => $stats['atsRead'],
         ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)));
@@ -783,7 +788,7 @@ class RadarCommand extends Command
         $lines[] = "# Worldwide remote roles — AI, full-stack, frontend, backend, WordPress, web design";
         $lines[] = '';
         $lines[] = 'Generated ' . gmdate('Y-m-d') . ' from ' . implode(', ', $sourceNames) . '.';
-        $lines[] = count($kept) . ' roles kept: intern/junior/mid, worldwide/Africa/check-region, posted in the last ' . $maxAge . ' days.';
+        $lines[] = count($kept) . ' roles kept: all levels, worldwide/Africa/check-region, posted in the last ' . $maxAge . ' days.';
         $lines[] = $stats['regionLocked'] . ' roles were dropped because they require work authorization outside Africa.';
         $lines[] = $stats['outsideStack'] . ' roles are outside the core PHP/Laravel, Node.js and TypeScript stack and are ranked below core-stack matches.';
         $lines[] = '';

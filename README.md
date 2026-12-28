@@ -64,7 +64,9 @@ Target families: **AI/ML** (ai, ml, llm, machine learning, data scientist,
 platform engineer, …), **full-stack**, **frontend** (react, vue, angular, …),
 **backend** (node, python, PHP, Java/.NET, …) and **WordPress**.
 
-Target levels: **intern / junior / mid** (and above).
+Target levels: **all levels listed** — junior and mid roles rank above senior
+roles through the score, so senior openings appear further down instead of
+being dropped.
 
 ## Eligibility filter
 

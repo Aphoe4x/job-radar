@@ -26,6 +26,7 @@ $levelLabel = fn ($l) => match ($l) {
     'intern' => 'Intern',
     'junior' => 'Junior',
     'mid' => 'Mid',
+    'senior' => 'Senior',
     default => $l,
 };
 $famOrder = ['ai', 'fullstack', 'frontend', 'backend', 'wordpress'];
@@ -653,7 +654,7 @@ $sources = [
         </select>
         <select id="level" aria-label="Filter by level">
           <option value="">All levels ({{ count($jobs) }})</option>
-          @foreach (['intern', 'junior', 'mid'] as $l)
+          @foreach (['intern', 'junior', 'mid', 'senior'] as $l)
             @if (($levelCount[$l] ?? 0) > 0)
               <option value="{{ $l }}">{{ $levelLabel($l) }} ({{ $levelCount[$l] }})</option>
             @endif
@@ -939,14 +940,14 @@ $sources = [
       region.value = currentRegion;
 
       if (level) {
-        const levelLabels = { intern: 'Intern', junior: 'Junior', mid: 'Mid' };
+        const levelLabels = { intern: 'Intern', junior: 'Junior', mid: 'Mid', senior: 'Senior' };
         const levelCounts = {};
         fresh.forEach((j) => {
           if (j.level) levelCounts[j.level] = (levelCounts[j.level] || 0) + 1;
         });
         const currentLevel = level.value;
         level.innerHTML = '<option value="">All levels (' + fresh.length + ')</option>' +
-          ['intern', 'junior', 'mid']
+          ['intern', 'junior', 'mid', 'senior']
             .filter((l) => levelCounts[l] > 0)
             .map((l) => '<option value="' + l + '">' + levelLabels[l] + ' (' + levelCounts[l] + ')</option>')
             .join('');
