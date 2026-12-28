@@ -7,7 +7,7 @@
   <meta name="description" content="A free job radar for Nigeria-based applicants: worldwide-remote roles from public APIs, filtered by location and stack. Built with PHP/Laravel.">
   <meta name="theme-color" content="#f5f5f5">
   <meta property="og:title" content="Job radar">
-  <meta property="og:description" content="Worldwide-remote roles filtered for Nigeria-based applicants — location and stack. 16 active roles, updated from public APIs.">
+  <meta property="og:description" content="Worldwide-remote roles filtered for Nigeria-based applicants — location and stack. 11 active roles, updated from public APIs.">
   <meta property="og:type" content="website">
   <style>
     :root {
@@ -498,7 +498,7 @@
 <body>
 <header class="nav">
   <div class="nav-inner">
-    <a class="brand" href="./">
+    <a class="brand" href="/job-radar/">
       <span class="logo">JR</span>
       <span class="brand-text">Job radar</span>
     </a>
@@ -518,11 +518,11 @@
       It pulls from public job APIs, reads each posting, and drops the ones a Nigeria-based applicant
       can't take: roles that need US, Canadian or EU work authorization, and roles that need a stack
       outside PHP, Laravel, Node.js and TypeScript.
-      <b>16 roles left</b>, last refreshed 4 Dec 2026.
-      <b>65 region-locked</b> and <b>5 stack-mismatch</b> roles were removed.
+      <b>11 roles left</b>, last refreshed <span id="updated-at">28 Dec 2026</span>.
+      <b>120 region-locked</b> and <b>6 stack-mismatch</b> roles were removed.
     </p>
     <div class="hero-actions">
-      <a class="btn primary" href="#roles">Browse 16 roles</a>
+      <a class="btn primary" href="#roles">Browse 11 roles</a>
       <a class="btn" href="https://github.com/Aphoe4x/job-radar" target="_blank" rel="noopener">View the code</a>
     </div>
   </section>
@@ -530,27 +530,27 @@
   <div class="metrics">
     <div class="metric">
       <div class="k">Active roles</div>
-      <div class="v" id="total">16</div>
+      <div class="v" id="total">11</div>
       <div class="s">ranked by fit and recency</div>
     </div>
     <div class="metric">
       <div class="k">Open to Nigeria</div>
-      <div class="v">10</div>
+      <div class="v" id="metric-open">5</div>
       <div class="s">worldwide or Africa-eligible</div>
     </div>
     <div class="metric">
       <div class="k">Verify first</div>
-      <div class="v">6</div>
+      <div class="v" id="metric-verify">6</div>
       <div class="s">region unclear — read before applying</div>
     </div>
-    <div class="metric" title="13 × requires work authorization in the United States · 4 × headquarters line says “United States” · 3 × requires work authorization in Canada · 3 × requires work authorization in another country · 3 × on-site or hybrid role">
+    <div class="metric" title="13 × requires work authorization in the United States · 5 × headquarters line says “United States” · 5 × location says “Bangkok, Bangkok, Thailand” · 4 × on-site or hybrid role · 4 × location says “Gurugram, Haryana, India”">
       <div class="k">Region-locked</div>
-      <div class="v">65</div>
+      <div class="v" id="metric-region-locked">120</div>
       <div class="s">needed work authorization elsewhere</div>
     </div>
-    <div class="metric" title="2 × needs Go · 2 × needs Solidity · 1 × needs Rust">
+    <div class="metric" title="2 × specialism outside the stack (ml) · 1 × stack list needs Java · 1 × title asks for Python · 1 × compiler or runtime work · 1 × stack list needs Python">
       <div class="k">Stack mismatch</div>
-      <div class="v">5</div>
+      <div class="v" id="metric-skill-locked">6</div>
       <div class="s">needed Rust, Go, Java, C++…</div>
     </div>
   </div>
@@ -572,21 +572,22 @@
           <input id="search" type="search" placeholder="Search roles, companies, locations…" aria-label="Search jobs">
         </div>
         <select id="region" aria-label="Filter by region">
-          <option value="">All regions (16)</option>
-                                    <option value="worldwide">Worldwide (9)</option>
-                                                <option value="africa">Africa / Nigeria eligible (1)</option>
+          <option value="">All regions (11)</option>
+                                    <option value="worldwide">Worldwide (3)</option>
+                                                <option value="africa">Africa / Nigeria eligible (2)</option>
                                                 <option value="check">Verify region (6)</option>
                                                     </select>
         <button class="btn small" id="reset" type="button">Reset</button>
+        <button class="btn small" id="refresh" type="button">Refresh</button>
       </div>
 
       <div class="chip-row" id="family-chips">
-        <button class="filter-chip active" type="button" data-family="">All <span>16</span></button>
-                  <button class="filter-chip" type="button" data-family="ai">AI / ML <span>6</span></button>
-                  <button class="filter-chip" type="button" data-family="fullstack">Full-stack <span>3</span></button>
-                  <button class="filter-chip" type="button" data-family="frontend">Frontend <span>1</span></button>
-                  <button class="filter-chip" type="button" data-family="backend">Backend <span>4</span></button>
-                  <button class="filter-chip" type="button" data-family="wordpress">WordPress <span>2</span></button>
+        <button class="filter-chip active" type="button" data-family="">All <span>11</span></button>
+                  <button class="filter-chip" type="button" data-family="ai">AI / ML <span>2</span></button>
+                  <button class="filter-chip" type="button" data-family="fullstack">Full-stack <span>2</span></button>
+                  <button class="filter-chip" type="button" data-family="frontend">Frontend <span>0</span></button>
+                  <button class="filter-chip" type="button" data-family="backend">Backend <span>2</span></button>
+                  <button class="filter-chip" type="button" data-family="wordpress">WordPress <span>4</span></button>
               </div>
 
       <div class="table-wrap">
@@ -607,11 +608,13 @@
       </div>
 
       <div class="panel-foot">
-        Showing <b id="shown">16</b> of <b>16</b> roles
+        Showing <b id="shown">11</b> of <b>11</b> roles
+        <span class="sep">·</span>
+        <span id="refresh-status">data as loaded</span>
         <span class="sep">·</span>
         click a column to sort
         <span class="sep">·</span>
-        65 region-locked and 5 stack-mismatch roles were filtered out
+        120 region-locked and 6 stack-mismatch roles were filtered out
       </div>
     </div>
   </section>
@@ -672,7 +675,7 @@
 (function () {
   'use strict';
 
-  const jobs = [{"source":"HN Who is hiring","title":"AI Engineer","company":"Mastra YC'25","location":"REMOTE (AMER or EMEA time zones) ","url":"https:\/\/news.ycombinator.com\/item?id=50717119","posted":"2026-12-01T16:35:07.000Z","family":"ai","level":"mid","region":"africa","regionReason":"open to Africa \/ Nigeria","score":85,"ageDays":3},{"source":"We Work Remotely","title":"Software Engineer Intern","company":"Ritual","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/ritual-software-engineer-intern","posted":"2026-11-24T18:32:09.000Z","family":"fullstack","level":"intern","region":"worldwide","regionReason":"location says \u201cAnywhere in the World\u201d","score":78,"ageDays":10},{"source":"We Work Remotely","title":"Software Engineer","company":"Carrot","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/carrot-software-engineer","posted":"2026-12-02T18:32:55.000Z","family":"fullstack","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere in the World\u201d","score":75,"ageDays":2},{"source":"Jobicy","title":"Engineering Productivity Engineer","company":"Supabase","location":"Anywhere","url":"https:\/\/jobicy.com\/jobs\/165136-engineering-productivity-engineer","posted":"2026-12-01T08:19:19.000Z","family":"backend","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere\u201d","score":72,"ageDays":3},{"source":"Jobicy","title":"Storage Platform Engineer","company":"Supabase","location":"Anywhere","url":"https:\/\/jobicy.com\/jobs\/165132-storage-platform-engineer","posted":"2026-12-01T08:19:09.000Z","family":"backend","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere\u201d","score":72,"ageDays":3},{"source":"Jobicy","title":"Software Engineer - Python and K8s","company":"Canonical","location":"Anywhere","url":"https:\/\/jobicy.com\/jobs\/165131-software-engineer-python-and-k8s","posted":"2026-12-01T08:19:06.000Z","family":"backend","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere\u201d","score":72,"ageDays":3},{"source":"Jobicy","title":"Software Engineer, Cloud - Sustaining Engineering","company":"Canonical","location":"Anywhere","url":"https:\/\/jobicy.com\/jobs\/165128-software-engineer-cloud-sustaining-engineering","posted":"2026-12-01T08:18:59.000Z","family":"ai","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere\u201d","score":72,"ageDays":3},{"source":"Remotive","title":"Full-Stack Developer","company":"Fluence International, Inc.","location":"Worldwide","url":"https:\/\/remotive.com\/remote-jobs\/software-development\/full-stack-developer-2091165","posted":"2026-11-29T18:56:57.000Z","family":"fullstack","level":"mid","region":"worldwide","regionReason":"location says \u201cWorldwide\u201d","score":72,"ageDays":5},{"source":"We Work Remotely","title":"Machine Learning Engineer","company":"Ritual","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/ritual-machine-learning-engineer","posted":"2026-11-21T18:31:57.000Z","family":"ai","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere in the World\u201d","score":68,"ageDays":13},{"source":"We Work Remotely","title":"Frontend Engineer","company":"Ritual","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/ritual-frontend-engineer","posted":"2026-11-21T06:02:45.000Z","family":"frontend","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere in the World\u201d","score":68,"ageDays":13},{"source":"HN Who is hiring","title":"AI Engineer \/ Founding Engineer","company":"StaysUp","location":"REMOTE (2h CET overlap) ","url":"https:\/\/news.ycombinator.com\/item?id=50742258","posted":"2026-12-03T07:54:32.000Z","family":"ai","level":"mid","region":"check","regionReason":"location says \u201cREMOTE (2h CET overlap)\u201d","score":45,"ageDays":1},{"source":"HN Who is hiring","title":"AI\/ML Developer","company":"Springshare","location":"Remote","url":"https:\/\/news.ycombinator.com\/item?id=50737649","posted":"2026-12-02T22:48:22.000Z","family":"ai","level":"mid","region":"check","regionReason":"location says \u201cRemote\u201d","score":45,"ageDays":1},{"source":"HN Who is hiring","title":"Founding ML & computational leads","company":"Covenant Biosciences","location":"REMOTE or hybrid ","url":"https:\/\/news.ycombinator.com\/item?id=50724170","posted":"2026-12-02T02:19:07.000Z","family":"ai","level":"mid","region":"check","regionReason":"location says \u201cREMOTE or hybrid\u201d","score":45,"ageDays":2},{"source":"HN Who is hiring","title":"Software Engineer","company":"Grist Labs","location":"REMOTE ","url":"https:\/\/news.ycombinator.com\/item?id=50716993","posted":"2026-12-01T16:25:07.000Z","family":"backend","level":"mid","region":"check","regionReason":"location says \u201cREMOTE\u201d","score":45,"ageDays":3},{"source":"WordPress Jobs","title":"[Astra] DevOps Engineer (WordPress & Hosting)","company":"","location":"Remote","url":"https:\/\/jobs.wordpress.net\/job\/astra-devops-engineer-wordpress-hosting\/","posted":"2026-11-18T18:57:08.000Z","family":"wordpress","level":"mid","region":"check","regionReason":"location says \u201cRemote\u201d","score":37,"ageDays":16},{"source":"WordPress Jobs","title":"Web Developer\/Partner","company":"","location":"","url":"https:\/\/jobs.wordpress.net\/job\/web-developer-partner\/","posted":"2026-11-17T19:13:29.000Z","family":"wordpress","level":"mid","region":"check","regionReason":"no region stated","score":37,"ageDays":17}];
+  let jobs = [{"title":"PHP Developer","company":"Network Finance","location":"Nigeria","url":"https:\/\/larajobs.com\/jobs\/network-finance-php-developer-11034","posted":"2026-12-24T00:00:00.000Z","source":"LaraJobs","family":"backend","level":"mid","region":"africa","regionReason":"open to Africa \/ Nigeria","score":92,"ageDays":4},{"source":"Jobicy","title":"Alliances Field Engineer","company":"Canonical","location":"Anywhere","url":"https:\/\/jobicy.com\/jobs\/171838-alliances-field-engineer-2","posted":"2026-12-26T13:30:34.000Z","family":"backend","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere\u201d","score":75,"ageDays":2},{"source":"HN Who is hiring","title":"AI Engineer","company":"Mastra YC'25","location":"REMOTE (AMER or EMEA time zones) ","url":"https:\/\/news.ycombinator.com\/item?id=50717119","posted":"2026-12-01T16:35:07.000Z","family":"ai","level":"mid","region":"africa","regionReason":"open to Africa \/ Nigeria","score":74,"ageDays":27},{"source":"We Work Remotely","title":"Software Engineer","company":"Carrot","location":"Anywhere in the World","url":"https:\/\/weworkremotely.com\/remote-jobs\/carrot-software-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-full-stack-programming-jobs","posted":"2026-12-02T18:32:55.000Z","family":"fullstack","level":"mid","region":"worldwide","regionReason":"location says \u201cAnywhere in the World\u201d","score":64,"ageDays":26},{"source":"Remotive","title":"Full-Stack Developer","company":"Fluence International, Inc.","location":"Worldwide","url":"https:\/\/remotive.com\/remote-jobs\/software-development\/full-stack-developer-2091165","posted":"2026-11-29T18:56:57.000Z","family":"fullstack","level":"mid","region":"worldwide","regionReason":"location says \u201cWorldwide\u201d","score":64,"ageDays":29},{"source":"WordPress Jobs","title":"Website developer freelancer","company":"","location":"remote","url":"https:\/\/jobs.wordpress.net\/job\/website-developer-freelancer\/","posted":"2026-12-18T06:22:35.000Z","family":"web","level":"mid","region":"check","regionReason":"location says \u201cremote\u201d","score":43,"ageDays":10},{"title":"AI Engineer, Retrieval (RAG)","company":"Cortextual","location":"Kosovo Polje, Pristina District, Kosovo","url":"https:\/\/larajobs.com\/jobs\/cortextual-ai-engineer-retrieval-rag-9162","posted":"2026-12-25T00:00:00.000Z","source":"LaraJobs","family":"ai","level":"mid","region":"check","regionReason":"location says \u201cKosovo Polje, Pristina District, Kosovo\u201d","score":42,"ageDays":3},{"source":"WordPress Jobs","title":"Brazilian Portuguese (pt_BR) translator: post-edit a plugin readme on translate.WordPress.org","company":"","location":"","url":"https:\/\/jobs.wordpress.net\/job\/brazilian-portuguese-pt_br-translator-post-edit-a-plugin-readme-on-translate-wordpress-org\/","posted":"2026-12-14T06:30:13.000Z","family":"wordpress","level":"mid","region":"check","regionReason":"no region stated","score":37,"ageDays":14},{"source":"WordPress Jobs","title":"Gravity form specific and WordPress specific","company":"","location":"","url":"https:\/\/jobs.wordpress.net\/job\/gravity-form-specific-and-word-press-specific\/","posted":"2026-12-12T16:14:36.000Z","family":"wordpress","level":"mid","region":"check","regionReason":"no region stated","score":37,"ageDays":16},{"source":"WordPress Jobs","title":"WordPress & Elementor Developer for VPS Hosting Website","company":"","location":"remote","url":"https:\/\/jobs.wordpress.net\/job\/wordpress-elementor-developer-for-vps-hosting-website\/","posted":"2026-12-08T20:19:10.000Z","family":"wordpress","level":"mid","region":"check","regionReason":"location says \u201cremote\u201d","score":37,"ageDays":19},{"source":"WordPress Jobs","title":"German (de_DE) translator: post-edit a plugin readme on translate.WordPress.org (110 strings)","company":"","location":"","url":"https:\/\/jobs.wordpress.net\/job\/german-de_de-translator-post-edit-a-plugin-readme-on-translate-wordpress-org-110-strings\/","posted":"2026-12-08T19:59:44.000Z","family":"wordpress","level":"mid","region":"check","regionReason":"no region stated","score":37,"ageDays":20}];
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const FAMILY = { ai: 'AI / ML', fullstack: 'Full-stack', frontend: 'Frontend', backend: 'Backend', wordpress: 'WordPress' };
@@ -808,6 +811,82 @@
   search.addEventListener('input', render);
   region.addEventListener('change', render);
   document.getElementById('reset').addEventListener('click', resetFilters);
+
+  const refreshBtn = document.getElementById('refresh');
+  const refreshStatus = document.getElementById('refresh-status');
+  const isPages = location.hostname.endsWith('github.io');
+  const DATA_BASE = isPages ? 'out/' : 'https://raw.githubusercontent.com/Aphoe4x/job-radar/main/out/';
+
+  const refreshData = async () => {
+    if (!refreshBtn) return;
+    const oldLabel = refreshBtn.textContent;
+    refreshBtn.disabled = true;
+    refreshBtn.textContent = 'Refreshing…';
+    try {
+      const ts = Date.now();
+      const [jobsRes, metaRes] = await Promise.all([
+        fetch(DATA_BASE + 'all.json?' + ts, { cache: 'no-store' }),
+        fetch(DATA_BASE + 'meta.json?' + ts, { cache: 'no-store' }).catch(() => null),
+      ]);
+      if (!jobsRes.ok) throw new Error('HTTP ' + jobsRes.status);
+      const fresh = await jobsRes.json();
+      if (!Array.isArray(fresh)) throw new Error('Unexpected data shape');
+      jobs = fresh;
+
+      const setText = (id, v) => {
+        const el = document.getElementById(id);
+        if (el && v !== undefined && v !== null && v !== '') el.textContent = v;
+      };
+      const open = fresh.filter((j) => j.region === 'africa' || j.region === 'worldwide').length;
+      const verify = fresh.filter((j) => j.region === 'check').length;
+      setText('total', fresh.length);
+      setText('metric-open', open);
+      setText('metric-verify', verify);
+
+      let meta = null;
+      if (metaRes && metaRes.ok) {
+        try { meta = await metaRes.json(); } catch (e) { meta = null; }
+      }
+      if (meta) {
+        setText('metric-region-locked', meta.regionLocked);
+        setText('metric-skill-locked', meta.skillLocked);
+        if (meta.generatedAt) {
+          const d = new Date(meta.generatedAt);
+          if (!Number.isNaN(d.getTime())) {
+            setText('updated-at', d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }));
+          }
+        }
+      }
+
+      const counts = {};
+      fresh.forEach((j) => { counts[j.region] = (counts[j.region] || 0) + 1; });
+      const regionLabels = { worldwide: 'Worldwide', africa: 'Africa / Nigeria eligible', check: 'Verify region', no: 'Region locked' };
+      const currentRegion = region.value;
+      region.innerHTML = '<option value="">All regions (' + fresh.length + ')</option>' +
+        ['worldwide', 'africa', 'check', 'no']
+          .filter((r) => counts[r] > 0)
+          .map((r) => '<option value="' + r + '">' + regionLabels[r] + ' (' + counts[r] + ')</option>')
+          .join('');
+      region.value = currentRegion;
+
+      document.querySelectorAll('#family-chips .filter-chip').forEach((b) => {
+        const span = b.querySelector('span');
+        if (!span) return;
+        const f = b.dataset.family;
+        span.textContent = f ? fresh.filter((j) => j.family === f).length : fresh.length;
+      });
+
+      render();
+      if (refreshStatus) refreshStatus.textContent = 'refreshed ' + new Date().toLocaleTimeString();
+    } catch (e) {
+      if (refreshStatus) refreshStatus.textContent = 'refresh failed, showing loaded data';
+    } finally {
+      refreshBtn.disabled = false;
+      refreshBtn.textContent = oldLabel;
+    }
+  };
+
+  if (refreshBtn) refreshBtn.addEventListener('click', refreshData);
 
   const scoreTh = document.querySelector('th[data-col="score"]');
   if (scoreTh) {
