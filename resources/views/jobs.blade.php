@@ -1,7 +1,12 @@
 @php
 $jobs = json_decode(file_get_contents(base_path('out/all.json')), true) ?: [];
 $keep = ['family', 'title', 'company', 'location', 'url', 'posted', 'source', 'level', 'region', 'regionReason', 'score', 'ageDays', 'stackFit', 'stackReason'];
-$page = array_map(fn ($j) => array_intersect_key($j ?? [], array_flip($keep)), $jobs);
+$page = array_map(function ($j) use ($keep) {
+    $row = array_intersect_key(is_array($j) ? $j : [], array_flip($keep));
+    $url = trim((string)($row['url'] ?? ''));
+    $row['url'] = preg_match('#^https?://#i', $url) ? $url : '#';
+    return $row;
+}, $jobs);
 $famLabel = fn ($f) => match ($f) {
     'ai' => 'AI / ML',
     'fullstack' => 'Full-stack',
@@ -720,6 +725,7 @@ $sources = [
 
   let jobs = {!! json_encode($page, JSON_HEX_TAG) !!};
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const safeUrl = (v) => { const s = String(v ?? '').trim(); return /^https?:\/\//i.test(s) ? s : '#'; };
 
   const FAMILY = { ai: 'AI / ML', fullstack: 'Full-stack', frontend: 'Frontend', backend: 'Backend', wordpress: 'WordPress' };
   const REGION = { worldwide: 'Worldwide', africa: 'Africa', check: 'Verify', no: 'Locked' };
@@ -814,7 +820,7 @@ $sources = [
           <tr class="appearing">
             <td><span class="chip chip-${fam}">${esc(FAMILY[fam])}</span></td>
             <td>
-              <a class="role" href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>${isNew ? ' <span class="chip chip-new">New</span>' : ''}
+              <a class="role" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener">${esc(j.title)}</a>${isNew ? ' <span class="chip chip-new">New</span>' : ''}
               <div class="role-sub">${esc(j.company)}${j.location ? ' · ' + esc(j.location) : ''}${j.stackFit === 'outside' ? ' · <span class="chip chip-outside" title="' + esc(j.stackReason || '') + '">Other stack</span>' : ''}</div>
             </td>
             <td><span class="chip chip-${reg}" title="${esc(j.regionReason || '')}">${esc(REGION[reg])}</span></td>
