@@ -70,9 +70,9 @@ $sources = [
     ['HN Who is hiring', 'Algolia'],
     ['WordPress Jobs', 'RSS'],
     ['LaraJobs', 'Feed'],
-    ['Greenhouse boards', '9 company boards'],
+    ['Greenhouse boards', '38 company boards'],
     ['Lever boards', 'Company boards'],
-    ['Ashby boards', '10 company boards'],
+    ['Ashby boards', '43 company boards'],
 ];
 @endphp
 <!DOCTYPE html>

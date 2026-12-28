@@ -246,9 +246,9 @@ class RadarCommand extends Command
     /* Sources                                                             */
     /* ------------------------------------------------------------------ */
 
-    private function getJson(string $url): array
+    private function getJson(string $url, int $timeout = 25): array
     {
-        $res = Http::timeout(25)->withHeaders(['User-Agent' => self::UA, 'Accept' => 'application/json'])->get($url);
+        $res = Http::timeout($timeout)->withHeaders(['User-Agent' => self::UA, 'Accept' => 'application/json'])->get($url);
         if (!$res->ok()) throw new \RuntimeException('HTTP ' . $res->status());
         $data = $res->json();
         return is_array($data) ? $data : [];
@@ -330,7 +330,7 @@ class RadarCommand extends Command
         $out = [];
         foreach (Boards::GREENHOUSE as $token => $company) {
             try {
-                $payload = $this->getJson("https://boards-api.greenhouse.io/v1/boards/{$token}/jobs?content=true");
+                $payload = $this->getJson("https://boards-api.greenhouse.io/v1/boards/{$token}/jobs?content=true", 90);
                 $out = array_merge($out, Boards::greenhouse($payload, $company));
             } catch (\Throwable $err) {
                 $this->warn("  ! Greenhouse {$token}: " . $err->getMessage());
@@ -346,7 +346,7 @@ class RadarCommand extends Command
         $out = [];
         foreach (Boards::LEVER as $slug => $company) {
             try {
-                $payload = $this->getJson("https://api.lever.co/v0/postings/{$slug}?mode=json");
+                $payload = $this->getJson("https://api.lever.co/v0/postings/{$slug}?mode=json", 90);
                 $out = array_merge($out, Boards::lever($payload, $company));
             } catch (\Throwable $err) {
                 $this->warn("  ! Lever {$slug}: " . $err->getMessage());
@@ -362,7 +362,7 @@ class RadarCommand extends Command
         $out = [];
         foreach (Boards::ASHBY as $name => $company) {
             try {
-                $payload = $this->getJson("https://api.ashbyhq.com/posting-api/job-board/{$name}");
+                $payload = $this->getJson("https://api.ashbyhq.com/posting-api/job-board/{$name}", 90);
                 $out = array_merge($out, Boards::ashby($payload, $company));
             } catch (\Throwable $err) {
                 $this->warn("  ! Ashby {$name}: " . $err->getMessage());

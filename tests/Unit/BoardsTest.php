@@ -111,8 +111,8 @@ class BoardsTest extends TestCase
 
     public function test_board_lists_match_probed_boards(): void
     {
-        $this->assertCount(9, Boards::GREENHOUSE);
-        $this->assertCount(2, Boards::LEVER);
-        $this->assertCount(10, Boards::ASHBY);
+        $this->assertCount(38, Boards::GREENHOUSE);
+        $this->assertCount(5, Boards::LEVER);
+        $this->assertCount(43, Boards::ASHBY);
     }
 }

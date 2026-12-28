@@ -49,9 +49,9 @@ public.
 - HN "Who is hiring?" (via Algolia)
 - WordPress Jobs (wordpress.net)
 - LaraJobs (embedded homepage feed)
-- Greenhouse company boards (public board API, 9 boards)
-- Lever company boards (public postings API, 2 boards)
-- Ashby company boards (public posting API, 10 boards)
+- Greenhouse company boards (public board API, 38 boards)
+- Lever company boards (public postings API, 5 boards)
+- Ashby company boards (public posting API, 43 boards)
 
 The company boards come from the employers' own public Greenhouse, Lever
 and Ashby APIs, so the raw pool covers thousands of live postings before
