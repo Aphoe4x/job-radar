@@ -48,6 +48,15 @@ public.
 - We Work Remotely (RSS)
 - HN "Who is hiring?" (via Algolia)
 - WordPress Jobs (wordpress.net)
+- LaraJobs (embedded homepage feed)
+- Greenhouse company boards (public board API, 9 boards)
+- Lever company boards (public postings API, 2 boards)
+- Ashby company boards (public posting API, 10 boards)
+
+The company boards come from the employers' own public Greenhouse, Lever
+and Ashby APIs, so the raw pool covers thousands of live postings before
+the region, stack and level filters run. Board tokens live in
+`App\Support\Boards` and each board fails soft on its own.
 
 ## Roles and levels
 
@@ -118,6 +127,15 @@ under `regionLockedReasons` and `skillLockedReasons`.
 Re-run `php artisan radar` to re-fetch. The GitHub Pages site
 (`gh-pages` branch) renders `out/all.json`; to point it at new data, push the
 fresh `out/` files.
+
+On the live sites, the **Refresh** button fetches the latest published
+`out/all.json` and `out/meta.json` and re-renders the table in place, so
+visitors always see the newest shortlist without a full page reload.
+
+A scheduled GitHub Action (`.github/workflows/refresh-radar.yml`, daily
+cron plus manual dispatch) re-runs the radar, commits fresh `out/` data to
+`main` (which redeploys the Laravel app), and re-renders and pushes the
+`gh-pages` static view.
 
 ## Deploy
 

@@ -50,6 +50,10 @@ $sources = [
     ['We Work Remotely', 'RSS'],
     ['HN Who is hiring', 'Algolia'],
     ['WordPress Jobs', 'RSS'],
+    ['LaraJobs', 'Feed'],
+    ['Greenhouse boards', '9 company boards'],
+    ['Lever boards', 'Company boards'],
+    ['Ashby boards', '10 company boards'],
 ];
 @endphp
 <!DOCTYPE html>
@@ -677,7 +681,7 @@ $sources = [
     <div class="section-head">
       <span class="eyebrow">02 — sources</span>
       <h2>Where the roles come from</h2>
-      <span class="hint">8 public feeds, no keys</span>
+      <span class="hint">{{ count($sources) }} public feeds, no keys</span>
     </div>
     <div class="source-grid">
       @foreach ($sources as $source)

@@ -75,7 +75,7 @@ class RadarCommand extends Command
 
     protected $signature = 'radar {--days=30} {--score=35}';
 
-    protected $description = 'Free worldwide-remote job radar for Nigeria-based applicants (Remotive, RemoteOK, Jobicy, Working Nomads, Himalayas, We Work Remotely, HN Who is hiring, WordPress Jobs, LaraJobs)';
+    protected $description = 'Free worldwide-remote job radar for Nigeria-based applicants (Remotive, RemoteOK, Jobicy, Working Nomads, Himalayas, We Work Remotely, HN Who is hiring, WordPress Jobs, LaraJobs, Greenhouse, Lever and Ashby company boards)';
 
     public function handle(): int
     {
