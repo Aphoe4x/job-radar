@@ -1,30 +1,30 @@
 {
-    "generatedAt": "2026-12-31T14:29:59+00:00",
-    "fetched": 11429,
-    "kept": 40,
-    "regionLocked": 749,
+    "generatedAt": "2027-01-01T14:56:29+00:00",
+    "fetched": 11369,
+    "kept": 38,
+    "regionLocked": 699,
     "regionLockedReasons": {
-        "requires work authorization in the United States": 133,
-        "on-site or hybrid role": 72,
-        "US state in the location": 54,
-        "location says “United States”": 29,
-        "location says “USA Only”": 16,
-        "headquarters line says “United States”": 16,
+        "requires work authorization in the United States": 125,
+        "on-site or hybrid role": 69,
+        "US state in the location": 51,
+        "location says “United States”": 28,
+        "headquarters line says “United States”": 15,
+        "location says “USA Only”": 14,
         "location says “Canada”": 12,
-        "location says “US Only”": 11
+        "requires work authorization in another country": 12
     },
-    "outsideStack": 157,
+    "outsideStack": 155,
     "outsideStackReasons": {
-        "asks for 5+ years": 24,
+        "asks for 5+ years": 26,
         "asks for 10+ years": 18,
-        "asks for 8+ years": 16,
-        "needs Python": 10,
+        "asks for 8+ years": 17,
         "asks for 6+ years": 10,
         "specialism outside the stack (machine learning)": 9,
-        "asks for 12+ years": 6,
-        "specialism outside the stack (infrastructure engineer)": 5
+        "needs Python": 8,
+        "specialism outside the stack (site reliability)": 5,
+        "asks for 12+ years": 5
     },
-    "seniorListed": 7,
+    "seniorListed": 8,
     "atsChecked": 40,
     "atsLocationRead": 0
 }
