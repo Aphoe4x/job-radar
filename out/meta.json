@@ -1,19 +1,19 @@
 {
-    "generatedAt": "2027-01-01T14:56:29+00:00",
-    "fetched": 11369,
-    "kept": 38,
-    "regionLocked": 699,
+    "generatedAt": "2027-01-02T13:39:51+00:00",
+    "fetched": 11349,
+    "kept": 34,
+    "regionLocked": 684,
     "regionLockedReasons": {
-        "requires work authorization in the United States": 125,
+        "requires work authorization in the United States": 115,
         "on-site or hybrid role": 69,
         "US state in the location": 51,
-        "location says “United States”": 28,
-        "headquarters line says “United States”": 15,
-        "location says “USA Only”": 14,
-        "location says “Canada”": 12,
-        "requires work authorization in another country": 12
+        "location says “United States”": 29,
+        "requires work authorization in another country": 13,
+        "headquarters line says “United States”": 13,
+        "location says “USA Only”": 13,
+        "location says “US Only”": 12
     },
-    "outsideStack": 155,
+    "outsideStack": 153,
     "outsideStackReasons": {
         "asks for 5+ years": 26,
         "asks for 10+ years": 18,
